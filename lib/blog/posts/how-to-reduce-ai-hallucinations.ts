@@ -115,7 +115,7 @@ export const post: Post = {
     },
     {
       type: 'p',
-      text: 'We build [AI knowledge assistants](/services/knowledge-rag) and [chatbots](/services/chatbots) that answer from your approved information, cite sources, fetch live data through tools and hand over when unsure. If your current bot is inventing answers, the free [48-hour AI business audit](/packages/audit) will show where the gaps are.',
+      text: 'We build [AI knowledge assistants](/services/knowledge-rag) and [chatbots](/services/chatbots) that answer from your approved information, cite sources, fetch live data through tools and hand over when unsure. If agents are escalating chats because [the bot said something nobody approved](/blog/chatbot-giving-unapproved-answers), start with a cause review. If your current bot is inventing answers, the free [48-hour AI business audit](/packages/audit) will show where the gaps are.',
     },
   ],
   faq: [

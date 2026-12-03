@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { BlogArt } from '@/components/blog/blog-art';
+import { BlogCover } from '@/components/blog/blog-cover';
 import { blogAuthor, formatDate, type PostCard as Card } from '@/lib/blog';
 import { cn } from '@/lib/utils';
 
@@ -36,7 +36,7 @@ export function FeaturedPostCard({ post }: { post: Card }) {
       className="group grid overflow-hidden rounded-[28px] border border-ink/10 bg-white shadow-[0_30px_80px_-50px_rgba(10,10,11,0.35)] transition-shadow hover:shadow-[0_40px_90px_-40px_rgba(232,79,61,0.35)] lg:grid-cols-[1.25fr_1fr]"
     >
       <div className="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[420px]">
-        <BlogArt art={post.cover} className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.03]" />
+        <BlogCover cover={post.cover} sizes="(min-width: 1024px) 700px, 100vw" priority className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.03]" />
       </div>
       <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
         <div className="flex flex-wrap items-center gap-3">
@@ -65,7 +65,7 @@ export function PostCard({ post, headingLevel = 'h2' }: { post: Card; headingLev
       className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-ink/10 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-signal/30 hover:shadow-[0_30px_60px_-35px_rgba(232,79,61,0.45)]"
     >
       <div className="relative aspect-[16/10] overflow-hidden border-b border-ink/[0.06]">
-        <BlogArt art={post.cover} className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.04]" />
+        <BlogCover cover={post.cover} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.04]" />
       </div>
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center justify-between gap-3">

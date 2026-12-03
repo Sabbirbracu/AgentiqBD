@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { AlertTriangle, Info, Lightbulb } from 'lucide-react';
 import { BlogArt } from '@/components/blog/blog-art';
+import { BarsBlock, CompareBlock, FlowBlock, MatrixBlock, PhotoBlock, StatsBlock, TimelineBlock } from '@/components/blog/blog-visuals';
 import { isLiveHref, slugify, type Block } from '@/lib/blog';
 import { cn } from '@/lib/utils';
 
@@ -178,6 +179,20 @@ function BlockView({ b }: { b: Block }) {
           <figcaption className="mt-3 text-[13.5px] leading-relaxed text-ink/55">{b.caption}</figcaption>
         </figure>
       );
+    case 'photo':
+      return <PhotoBlock b={b} />;
+    case 'bars':
+      return <BarsBlock b={b} />;
+    case 'stats':
+      return <StatsBlock b={b} />;
+    case 'flow':
+      return <FlowBlock b={b} />;
+    case 'timeline':
+      return <TimelineBlock b={b} />;
+    case 'matrix':
+      return <MatrixBlock b={b} />;
+    case 'compare':
+      return <CompareBlock b={b} />;
   }
 }
 

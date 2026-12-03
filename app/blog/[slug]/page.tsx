@@ -7,7 +7,8 @@ import { Navbar } from '@/components/sections/navbar';
 import { Footer } from '@/components/sections/footer';
 import { ArticleBody, ArticleFaq } from '@/components/blog/article-body';
 import { ArticleToc, MobileToc } from '@/components/blog/article-toc';
-import { BlogArt } from '@/components/blog/blog-art';
+import { BlogCover } from '@/components/blog/blog-cover';
+import { PhotoCredit } from '@/components/blog/blog-visuals';
 import { Byline, CategoryPill, PostCard } from '@/components/blog/post-card';
 import { JsonLd } from '@/components/seo/json-ld';
 import { blogAuthor, blogCategories, faqHeading, getPosts, headings, plain, postBySlug, readMinutes, relatedPosts, toCard, wordCount } from '@/lib/blog';
@@ -46,7 +47,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       authors: [blogAuthor.name],
       section: p.category,
       tags: p.tags,
+      // Illustrated posts fall back to the site-wide opengraph-image.
+      ...(typeof p.cover !== 'string' && { images: [{ url: absoluteUrl(p.cover.src), width: p.cover.width, height: p.cover.height, alt: p.cover.alt }] }),
     },
+    ...(typeof p.cover !== 'string' && { twitter: { card: 'summary_large_image' as const, title: `${title} · Agentiq BD`, description: p.excerpt, images: [absoluteUrl(p.cover.src)] } }),
   };
 }
 
@@ -81,6 +85,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             section: post.category,
             keywords: post.keywords,
             words: wordCount(post),
+            image: typeof post.cover === 'string' ? undefined : post.cover.src,
           }),
           breadcrumbJsonLd([
             { name: 'Home', path: '/' },
@@ -139,7 +144,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
             {/* The card border is the separator from the side columns; on phones there are none, so it drops away */}
             <article id="article" className="min-w-0 sm:rounded-[28px] sm:border sm:border-ink/10 sm:p-8 lg:p-10 xl:p-12">
-              <BlogArt art={post.cover} className="mb-10 aspect-video rounded-[20px] border border-ink/10" />
+              <div className="mb-10">
+                <BlogCover cover={post.cover} sizes="(min-width: 1280px) 780px, 100vw" priority className="aspect-video rounded-[20px] border border-ink/10" />
+                {typeof post.cover !== 'string' && (
+                  <p className="mt-2.5 text-[12.5px] text-ink/50">
+                    <PhotoCredit photo={post.cover} />
+                  </p>
+                )}
+              </div>
 
               <MobileToc items={toc} />
 
@@ -184,7 +196,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   {related.map((r) => (
                     <li key={r.slug}>
                       <Link href={`/blog/${r.slug}`} className="group flex gap-3.5 py-3.5 first:pt-0 last:pb-0">
-                        <BlogArt art={r.cover} className="aspect-[16/10] w-[88px] shrink-0 rounded-lg border border-ink/10" />
+                        <BlogCover cover={r.cover} sizes="96px" className="aspect-[16/10] w-[88px] shrink-0 rounded-lg border border-ink/10" />
                         <div className="min-w-0">
                           <p className="line-clamp-3 text-[14px] font-semibold leading-snug text-ink transition-colors group-hover:text-signal-600">{r.title}</p>
                           <p className="mt-1.5 text-[12px] text-ink/45">

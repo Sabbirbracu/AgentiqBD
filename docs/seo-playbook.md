@@ -107,6 +107,38 @@ US had impressions but ~0 clicks: the site sits on page 2 for broad terms that b
 | 2026-11-24 | voice AI latency / reduce voice agent latency | `/blog/voice-ai-agent-latency` |
 | 2026-11-25 | how to build an MCP server / MCP server TypeScript tutorial | `/blog/build-mcp-server-typescript` |
 
+### Blog cluster: hook titles (added 2026-12-03, live 2026-12-04 to 12-10)
+The owner changed the strategy to get clicks: curiosity titles built on true stories, with a useful payoff (test, checklist, script to copy). Rules: the first paragraph answers the title, the story is sourced, nothing is invented. A title cannot fix a position-50 ranking, so these posts depend on sharing: captions are in `docs/social-captions-2026-12.md`.
+
+| Live date | Hook | Page |
+|---|---|---|
+| 2026-12-04 | Chatbot agreed to a $1 car | `/blog/chatbot-agreed-one-dollar-car` |
+| 2026-12-05 | Your Facebook page could vanish tonight (Bangladesh) | `/blog/facebook-page-hacked-business-plan` |
+| 2026-12-06 | AI agent deleted a live database | `/blog/ai-agent-deleted-production-database` |
+| 2026-12-07 | You probably don't need an AI agent | `/blog/you-probably-dont-need-an-ai-agent` |
+| 2026-12-08 | Everyone else on the video call was fake | `/blog/deepfake-video-call-25-million` |
+| 2026-12-09 | Klarna: 700 agents, then hiring humans | `/blog/klarna-ai-700-agents-hiring-humans` |
+| 2026-12-10 | Call your own business at 9pm | `/blog/call-your-own-business-tonight` |
+
+### Blog cluster: client problems (added 2026-12-03, scheduled daily)
+Search Console export of 2026-12-03 (first 6 weeks): 21 clicks, about 1,050 impressions. Bangladesh 20 clicks / 215 impressions at position 11; US 318 impressions / 0 clicks at position 46. "AI receptionist" is the biggest theme (the post has 267 impressions at position 51), followed by golden dataset, knowledge assistant and processes to automate. Companies are also emailing about partnerships. So each post starts from a problem a buyer has, not from a technology.
+
+| Live date | Target phrase | Why (from the export) | Page |
+|---|---|---|---|
+| 2026-12-03 | white label AI development / AI partner for agencies | partnership emails | `/blog/white-label-ai-development-for-agencies` |
+| 2026-12-11 | how does an AI receptionist work / implementing AI receptionist | about 45 impressions, positions 24 to 41 | `/blog/how-does-an-ai-receptionist-work` |
+| 2026-12-12 | missed calls cost / missed call text back | feeds the receptionist cluster | `/blog/missed-calls-cost-small-business` |
+| 2026-12-13 | Facebook / WhatsApp order management Bangladesh, COD returns | almost all clicks are from Bangladesh | `/blog/facebook-whatsapp-order-management-bangladesh` |
+| 2026-12-14 | HR knowledge base AI / IT knowledge assistant | positions 34 to 36 | `/blog/ai-knowledge-base-for-hr-and-it` |
+| 2026-12-15 | chatbot giving unapproved answers | a long query at position 4 | `/blog/chatbot-giving-unapproved-answers` |
+| 2026-12-16 | which marketing processes to automate first | position 61 | `/blog/which-marketing-processes-to-automate-first` |
+| 2026-12-17 | developer disappeared / software project rescue | high-intent buyer problem | `/blog/developer-disappeared-software-project-rescue` |
+
+**Pictures from now on (owner's rule, 2026-12-03):** new posts use real photos for covers and scenes, and charts, diagrams or infographics where they explain something. Older posts keep their drawn art.
+- Photos: free-license Unsplash only, saved in `public/blog`, registered with the photographer's name in `lib/blog/photos.ts`. Never Google Images, Unsplash+ or iStock.
+- Visual blocks (data only, no drawing needed): `bars`, `stats`, `flow`, `timeline`, `matrix`, `compare`, `photo`. Types in `lib/blog/types.ts`, rendering in `components/blog/blog-visuals.tsx`.
+- Every number has a `source`, or the note says it is an example.
+
 ### Blog cluster: business solutions (added 2026-11-06)
 Owner asked for a post on every day and chose to **backdate** six of these to the empty days (30 Oct–5 Nov); all went live 2026-11-06.
 

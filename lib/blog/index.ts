@@ -40,8 +40,23 @@ import { post as homeServices } from './posts/ai-answering-service-home-services
 import { post as goldenDataset } from './posts/golden-dataset-ai-evaluation';
 import { post as voiceLatency } from './posts/voice-ai-agent-latency';
 import { post as mcpServer } from './posts/build-mcp-server-typescript';
+import { post as whiteLabel } from './posts/white-label-ai-development-for-agencies';
+import { post as receptionistWorks } from './posts/how-does-an-ai-receptionist-work';
+import { post as missedCalls } from './posts/missed-calls-cost-small-business';
+import { post as fcommerce } from './posts/facebook-whatsapp-order-management-bangladesh';
+import { post as hrItKnowledge } from './posts/ai-knowledge-base-for-hr-and-it';
+import { post as unapproved } from './posts/chatbot-giving-unapproved-answers';
+import { post as marketingFirst } from './posts/which-marketing-processes-to-automate-first';
+import { post as rescue } from './posts/developer-disappeared-software-project-rescue';
+import { post as dollarCar } from './posts/chatbot-agreed-one-dollar-car';
+import { post as pageVanish } from './posts/facebook-page-hacked-business-plan';
+import { post as deletedDb } from './posts/ai-agent-deleted-production-database';
+import { post as noAgent } from './posts/you-probably-dont-need-an-ai-agent';
+import { post as deepfake } from './posts/deepfake-video-call-25-million';
+import { post as klarna } from './posts/klarna-ai-700-agents-hiring-humans';
+import { post as callTonight } from './posts/call-your-own-business-tonight';
 
-export type { Block, BlogArtId, BlogCategory, Post } from './types';
+export type { Block, BlogArtId, BlogCategory, BlogCover, BlogPhoto, Post, VisualSource } from './types';
 
 /**
  * Every written post, including scheduled ones. Put the newest first when adding one: /blog sorts by date
@@ -49,6 +64,23 @@ export type { Block, BlogArtId, BlogCategory, Post } from './types';
  */
 const allPosts: Post[] = [
   // One post per day from 2026-10-29. US click-focused batch: 2026-11-16 → 2026-11-25 (see `date` in each file).
+  // Client-problem batch with photo covers and data visuals: 2026-12-03, then 2026-12-11 → 2026-12-17.
+  rescue,
+  marketingFirst,
+  unapproved,
+  hrItKnowledge,
+  fcommerce,
+  missedCalls,
+  receptionistWorks,
+  // Hook-title batch (true stories, honest payoff): 2026-12-04 → 2026-12-10.
+  callTonight,
+  klarna,
+  deepfake,
+  noAgent,
+  deletedDb,
+  pageVanish,
+  dollarCar,
+  whiteLabel,
   mcpServer,
   voiceLatency,
   goldenDataset,
@@ -177,6 +209,20 @@ function blockText(b: Block): string {
       return b.code;
     case 'figure':
       return b.caption;
+    case 'photo':
+      return b.caption ?? '';
+    case 'bars':
+      return `${b.title} ${b.items.map((i) => `${i.label} ${i.value}`).join(' ')}`;
+    case 'stats':
+      return `${b.title} ${b.items.map((i) => `${i.value} ${i.label}`).join(' ')}`;
+    case 'flow':
+      return `${b.title} ${b.nodes.map((n) => `${n.title} ${n.text}`).join(' ')} ${(b.outcomes ?? []).map((o) => `${o.when} ${o.then}`).join(' ')}`;
+    case 'timeline':
+      return `${b.title} ${b.rows.map((r) => r.label).join(' ')}`;
+    case 'matrix':
+      return `${b.title} ${b.points.map((i) => i.label).join(' ')}`;
+    case 'compare':
+      return `${b.title} ${[b.left, b.right].map((c) => `${c.title} ${c.items.join(' ')}`).join(' ')}`;
   }
 }
 

@@ -92,7 +92,7 @@ export const post: Post = {
     },
     {
       type: 'p',
-      text: 'To check quality before launch, we test the assistant against a set of real questions with known answers, as described in [RAG evaluation](/blog/rag-evaluation). Knowledge assistants are part of our [AI & Workflow Automation](/packages/automation) package, and the free [48-hour AI business audit](/packages/audit) will tell you whether your documents are ready.',
+      text: 'To check quality before launch, we test the assistant against a set of real questions with known answers, as described in [RAG evaluation](/blog/rag-evaluation). If HR or IT is your first department, we have a separate plan for [an AI knowledge base for HR and IT](/blog/ai-knowledge-base-for-hr-and-it). Knowledge assistants are part of our [AI & Workflow Automation](/packages/automation) package, and the free [48-hour AI business audit](/packages/audit) will tell you whether your documents are ready.',
     },
   ],
   faq: [

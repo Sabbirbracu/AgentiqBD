@@ -72,7 +72,7 @@ export const post: Post = {
     },
     {
       type: 'p',
-      text: 'The part callers notice most is speed. A pause of a few seconds feels broken on the phone, so the whole chain has to respond fast, and it has to cope with interruptions. That is why voice agents need their own testing, covered in [how to test a voice AI agent](/blog/testing-voice-ai-agents).',
+      text: 'The part callers notice most is speed. A pause of a few seconds feels broken on the phone, so the whole chain has to respond fast, and it has to cope with interruptions. That is why voice agents need their own testing, covered in [how to test a voice AI agent](/blog/testing-voice-ai-agents). To follow a whole call, see [how an AI receptionist works, second by second](/blog/how-does-an-ai-receptionist-work).',
     },
     { type: 'h2', text: 'Setting one up: the checklist' },
     {
@@ -112,7 +112,7 @@ export const post: Post = {
     },
     {
       type: 'p',
-      text: 'We build [AI voice agents](/services/voice) and receptionists connected to the calendars, CRMs and phone systems businesses already use, with handover to staff and full transcripts. If you are not sure whether your call volume justifies one, our [ROI guide](/blog/ai-agent-roi) shows how to work it out, or start with the free [48-hour AI business audit](/packages/audit).',
+      text: 'We build [AI voice agents](/services/voice) and receptionists connected to the calendars, CRMs and phone systems businesses already use, with handover to staff and full transcripts. If you are not sure whether your call volume justifies one, our [ROI guide](/blog/ai-agent-roi) and [missed-call formula](/blog/missed-calls-cost-small-business) show how to work it out, or start with the free [48-hour AI business audit](/packages/audit).',
     },
   ],
   faq: [

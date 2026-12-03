@@ -279,6 +279,8 @@ export function blogPostingJsonLd(p: {
   section: string;
   keywords: string[];
   words: number;
+  /** Cover photo path; illustrated posts use the site image. */
+  image?: string;
 }) {
   const url = absoluteUrl(p.path);
   return {
@@ -295,7 +297,7 @@ export function blogPostingJsonLd(p: {
     keywords: p.keywords.join(', '),
     wordCount: p.words,
     inLanguage: 'en',
-    image: absoluteUrl('/opengraph-image'),
+    image: absoluteUrl(p.image ?? '/opengraph-image'),
     author: { '@type': 'Person', '@id': founderId, name: founder.name, url: absoluteUrl('/#why') },
     publisher: { '@id': orgId },
     isPartOf: { '@type': 'Blog', '@id': `${absoluteUrl('/blog')}#blog` },
