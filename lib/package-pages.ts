@@ -62,6 +62,8 @@ import {
 /** A section title: `title` then `accent` (drawn in the accent serif), with an optional lead paragraph. */
 export type Heading = { title: string; accent: string; lead?: string };
 
+export type Scene = { src: string; alt: string; caption: string };
+
 export type PackagePage = {
   id: string;
   metaTitle: string;
@@ -96,6 +98,16 @@ export type PackagePage = {
    * losing control, disrupting the business). Shown as the stacked deck under the deliverables.
    */
   included?: { heading: Heading; badge: string; items: { Icon: LucideIcon; title: string; text: string }[] };
+  /**
+   * Optional picture beside the hero text on large screens (below it on phones). 16:11 JPG in public/packages, built from
+   * an HTML file in `Brand Graphics/Menu Thumbnails/` (audit: audit-banner.html). Pages without one keep the centred hero.
+   */
+  banner?: { src: string; alt: string; width: number; height: number };
+  /**
+   * Photos beside the "problem" and "how it works" headings: the pain today, then the result. Free-licence Unsplash photos
+   * already in public/blog (credits in lib/blog/photos.ts) or public/packages.
+   */
+  scenes?: { problem: Scene; result: Scene };
   /** Only for the free audit: what it deliberately leaves to a paid package. */
   notIncluded?: string[];
   /** Only for the free audit: why it is free, and what we need from the client. */
@@ -125,11 +137,21 @@ export const packagePages: PackagePage[] = [
   {
     id: 'audit',
     metaTitle: 'Free AI Business Audit & Readiness Assessment',
+    scenes: {
+      problem: { src: '/blog/tired-at-computer.jpg', alt: 'Tired man at a computer in a busy office', caption: 'Busy all day, unsure where the hours go' },
+      result: { src: '/blog/writing-a-list.jpg', alt: 'Woman writing a short list of priorities at her desk', caption: 'Three clear priorities, in writing' },
+    },
     metaDescription:
       'Free AI business audit and readiness assessment: we review your workflows, find the top 3 AI and automation opportunities, and send a roadmap in 48 hours.',
     keywords: ['free AI audit', 'AI business audit', 'AI readiness assessment', 'free AI consultation', 'AI consulting Bangladesh', 'business process audit', 'automation opportunities assessment', 'AI strategy for small business'],
     h1: 'Find what to fix first, free, in 48 hours.',
     heroAccent: 'free, in 48 hours.',
+    banner: {
+      src: '/packages/audit-banner.jpg',
+      alt: 'Example audit report listing the top 3 opportunities, marked 100% free and back to you in 48 hours, beside a smiling woman pointing at it',
+      width: 1600,
+      height: 1100,
+    },
     intro:
       'A free AI readiness assessment for your business: we look at how you run today, find three practical opportunities for AI, automation or custom software, and give you a prioritised roadmap. No cost and no obligation.',
     answer:
@@ -244,6 +266,16 @@ export const packagePages: PackagePage[] = [
   {
     id: 'commerce',
     metaTitle: 'E-commerce Website Development in Bangladesh',
+    banner: {
+      src: '/packages/commerce-banner.jpg',
+      alt: 'Example order feed showing new orders paid with bKash or cash on delivery, a booked courier and an AI-answered question overnight, beside a man cheering',
+      width: 1600,
+      height: 1100,
+    },
+    scenes: {
+      problem: { src: '/blog/seller-stressed-orders.jpg', alt: 'Stressed online seller at a laptop surrounded by parcels', caption: 'Every order copied by hand' },
+      result: { src: '/blog/online-shop-owner-laptop.jpg', alt: 'Clothing shop owner celebrating at her laptop beside parcels', caption: 'Orders, payments and couriers in one place' },
+    },
     metaDescription:
       'E-commerce website development in Bangladesh with bKash, Nagad and courier integration, AI product search and AI support. From $800, live in 2–6 weeks.',
     keywords: ['ecommerce website development in Bangladesh', 'ecommerce website price in Bangladesh', 'ecommerce website with AI', 'AI ecommerce Bangladesh', 'online store development Bangladesh', 'bKash payment gateway integration', 'Nagad payment integration', 'courier API integration Pathao Steadfast RedX', 'Facebook seller website', 'Shopify WooCommerce developer Bangladesh'],
@@ -394,6 +426,16 @@ export const packagePages: PackagePage[] = [
   {
     id: 'saas-mvp',
     metaTitle: 'SaaS & MVP Development Company in Bangladesh',
+    banner: {
+      src: '/packages/saas-mvp-banner.jpg',
+      alt: 'App window labelled your first version, with design, build and launch steps, beside a man pointing upwards',
+      width: 1600,
+      height: 1100,
+    },
+    scenes: {
+      problem: { src: '/blog/owner-reading-laptop.jpg', alt: 'Business owner reading on a laptop, thinking', caption: 'A clear idea, but no tech team' },
+      result: { src: '/blog/team-testing-laptops.jpg', alt: 'Three colleagues building and testing on laptops side by side', caption: 'Built in sprints you can see' },
+    },
     metaDescription:
       'SaaS and MVP development in Bangladesh: web apps, SaaS platforms, portals, internal tools and APIs, scoped to launch fast. From $1,500, in 4–12 weeks.',
     keywords: ['MVP development company', 'SaaS development company', 'SaaS MVP development cost', 'MVP development services', 'custom software development company in Bangladesh', 'web application development Bangladesh', 'startup software development', 'SaaS product development', 'internal tools development'],
@@ -529,6 +571,16 @@ export const packagePages: PackagePage[] = [
   {
     id: 'automation',
     metaTitle: 'AI Workflow Automation Services in Bangladesh',
+    banner: {
+      src: '/packages/automation-banner.jpg',
+      alt: 'Card showing email to sheet, form to CRM, invoice to accounts and data to weekly report running automatically, beside a man celebrating',
+      width: 1600,
+      height: 1100,
+    },
+    scenes: {
+      problem: { src: '/blog/typing-from-paper.jpg', alt: 'Office worker typing figures from a paper document into a computer', caption: 'Reading here, typing there' },
+      result: { src: '/blog/smiling-front-desk-staff.jpg', alt: 'Smiling staff member with time to help a customer', caption: 'Time back for the work that matters' },
+    },
     metaDescription:
       'AI workflow automation: connect your tools, automate data entry and documents, and add an AI knowledge base for staff. From $500, live in 1–4 weeks.',
     keywords: ['AI workflow automation', 'workflow automation services', 'AI automation agency', 'AI automation agency Bangladesh', 'business process automation Bangladesh', 'document processing automation', 'AI knowledge base for employees', 'automate data entry', 'CRM automation', 'WhatsApp automation for business'],
@@ -671,6 +723,16 @@ export const packagePages: PackagePage[] = [
   {
     id: 'business-software',
     metaTitle: 'Custom ERP & Inventory Software in Bangladesh',
+    banner: {
+      src: '/packages/business-software-banner.jpg',
+      alt: 'Dashboard for stock, purchase, production and sales across branches with an early stock warning, beside a smiling man in a suit',
+      width: 1600,
+      height: 1100,
+    },
+    scenes: {
+      problem: { src: '/packages/paper-stacks-office.jpg', alt: 'Tall stacks of paper files in an office', caption: 'Records spread across paper, sheets and chats' },
+      result: { src: '/blog/team-at-task-board.jpg', alt: 'Colleagues discussing a shared task board', caption: 'Every branch on the same page' },
+    },
     metaDescription:
       'Custom ERP and inventory software in Bangladesh for manufacturing, procurement, logistics and multi-branch teams. From $3,000, rolled out in phases.',
     keywords: ['ERP software in Bangladesh', 'custom ERP development Bangladesh', 'ERP software price in Bangladesh', 'inventory management software Bangladesh', 'manufacturing ERP software Bangladesh', 'procurement software', 'multi-branch business software', 'warehouse management software', 'AI ERP'],

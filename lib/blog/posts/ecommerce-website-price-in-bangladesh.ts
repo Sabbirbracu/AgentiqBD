@@ -9,13 +9,15 @@ import type { Post } from '../types';
  */
 export const post: Post = {
   slug: 'ecommerce-website-price-in-bangladesh',
-  title: '৳15,000 or ৳80,000? The real ecommerce website price in Bangladesh (2026)',
-  metaTitle: 'Ecommerce Website Price in Bangladesh: 5x Gap',
+  title: 'E-commerce website price in Bangladesh 2026: ৳15,000 or ৳3 lakh?',
+  metaTitle: 'E-commerce Website Price in Bangladesh 2026',
   excerpt:
-    'Ecommerce website price in Bangladesh, checked with 6 providers: ৳15,000 to ৳80,000 to start. See what you get, the hidden costs and what to ask first.',
+    'E-commerce website price in Bangladesh 2026, checked with 6 providers: ৳15,000 to ৳80,000 to start. What you get, hidden costs and what to ask first.',
   category: 'Guides',
   tags: ['Bangladesh', 'Ecommerce', 'Pricing'],
   keywords: [
+    'e-commerce site price in Bangladesh 2026',
+    'e-commerce website price in Bangladesh 2026',
     'ecommerce website price in Bangladesh',
     'website price in Bangladesh',
     'e-commerce website development cost in Bangladesh',
@@ -36,7 +38,7 @@ export const post: Post = {
   body: [
     {
       type: 'p',
-      text: '**An ecommerce website in Bangladesh costs from about ৳15,000 for a ready-made template store to ৳3,00,000 or more for a custom build.** Most small sellers will see quotes between ৳15,000 and ৳80,000. Domain, hosting, payment fees and maintenance come on top, and in the first year they can cost more than the website itself.',
+      text: '**In 2026, an e-commerce website in Bangladesh costs from about ৳15,000 for a ready-made template store to ৳3,00,000 or more for a custom build.** Most small sellers will see quotes between ৳15,000 and ৳80,000. Domain, hosting, payment fees and maintenance come on top, and in the first year they can cost more than the website itself.',
     },
     {
       type: 'p',

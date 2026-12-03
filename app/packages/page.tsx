@@ -1,7 +1,7 @@
+import Image from 'next/image';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { packageArt } from '@/components/brand/package-art';
 import { PackageCards } from '@/components/sections/package-landing';
 import { SolutionShell } from '@/components/sections/solution-shell';
 import { JsonLd } from '@/components/seo/json-ld';
@@ -76,8 +76,8 @@ export default function PackagesIndex() {
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
             </span>
           </div>
-          <div aria-hidden className="relative rounded-[20px] border border-white/10 bg-[#141416] p-3 sm:p-4">
-            {packageArt[audit.id]?.()}
+          <div aria-hidden className="relative aspect-video overflow-hidden rounded-[20px] border border-white/10 bg-[#141416]">
+            <Image src={`/menu/packages-${audit.id}.jpg`} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
           </div>
         </Link>
 

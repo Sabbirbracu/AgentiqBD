@@ -18,14 +18,13 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { packageArt } from '@/components/brand/package-art';
 import { Footer } from '@/components/sections/footer';
 import { Navbar } from '@/components/sections/navbar';
 import { CtaButtons, Section, auditMail, bookingMail, emphasize, external, whatsappHref } from '@/components/sections/service-landing';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { coreServices, packages, projects, site } from '@/lib/content';
-import type { Heading, PackagePage } from '@/lib/package-pages';
+import type { Heading, PackagePage, Scene } from '@/lib/package-pages';
 import { promises } from '@/lib/package-pages';
 import { cn } from '@/lib/utils';
 
@@ -56,8 +55,12 @@ function Tick() {
   );
 }
 
-/** Centred, text-only hero sized to fit one screen, with the page's jump links pinned to the bottom. */
+/**
+ * Hero sized to fit one screen, with the page's jump links pinned to the bottom. Centred text only, or, when the page
+ * has a `banner`, text on the left and the picture on the right (picture under the text on smaller screens).
+ */
 function Hero({ pkg, page }: { pkg: Pkg; page: PackagePage }) {
+  const banner = page.banner;
   const facts = [
     // Paid packages only; the free audit's badge and title already say "free" and "48 hours".
     { Icon: Clock, label: 'Typical timeline', value: pkg.timeline },
@@ -78,26 +81,39 @@ function Hero({ pkg, page }: { pkg: Pkg; page: PackagePage }) {
 
       <div className="container-x relative flex flex-1 flex-col pt-20 lg:pt-24">
         {/* Short laptop screens get tighter spacing so the whole hero, jump links included, fits one screen. */}
-        <div className="mx-auto flex max-w-7xl flex-1 flex-col items-center justify-center py-12 text-center sm:py-12 [@media(max-height:820px)]:sm:py-4 [@media(max-height:700px)]:sm:!py-3">
+        <div
+          className={cn(
+            'mx-auto flex max-w-7xl flex-1 flex-col items-center justify-center py-12 text-center sm:py-12 [@media(max-height:820px)]:sm:py-4 [@media(max-height:700px)]:sm:!py-3',
+            banner && 'w-full gap-10 lg:grid lg:grid-cols-[1fr_1.02fr] lg:gap-12 lg:text-left xl:gap-16',
+          )}
+        >
+          <div className={cn(banner && 'lg:[&_.mx-auto]:mx-0')}>
           <Reveal>
             {pkg.free && (
               <p className="mx-auto mb-6 w-fit rounded-full bg-signal px-4 py-1.5 [@media(max-height:820px)]:mb-5 [@media(max-height:700px)]:!mb-4 font-mono text-[12px] font-bold uppercase tracking-wider text-paper shadow-[0_10px_30px_-10px_rgba(232,79,61,0.9)]">
                 100% free · No obligation
               </p>
             )}
-            <h1 className="display text-balance text-[2.8rem] font-semibold leading-[1.02] tracking-[-0.025em] sm:text-[3.9rem] xl:text-[4.75rem] [@media(max-height:820px)]:sm:text-[3.4rem] [@media(max-height:820px)]:xl:text-[4.375rem] [@media(max-height:700px)]:xl:!text-[3.9rem]">
+            <h1 className={cn('display text-balance text-[2.8rem] font-semibold leading-[1.02] tracking-[-0.025em] sm:text-[3.9rem] xl:text-[4.75rem] [@media(max-height:820px)]:sm:text-[3.4rem] [@media(max-height:820px)]:xl:text-[4.375rem] [@media(max-height:700px)]:xl:!text-[3.9rem]', banner && 'lg:!text-[3rem] xl:!text-[3.4rem] [@media(max-height:820px)]:lg:!text-[2.6rem]')}>
               {emphasize(page.h1, [page.heroAccent], (part, i) => (
-                <span key={i} className="accent-serif block text-signal">
+                <span key={i} className={cn('accent-serif text-signal', banner ? 'lg:block' : 'block')}>
                   {part}
                 </span>
               ))}
             </h1>
           </Reveal>
           <Reveal delay={0.08}>
-            <p className="mx-auto mt-10 max-w-3xl text-pretty text-lg leading-relaxed text-paper/65 sm:text-xl [@media(max-height:820px)]:mt-7 [@media(max-height:820px)]:sm:text-lg [@media(max-height:700px)]:!mt-5">{page.intro}</p>
+            <p
+              className={cn(
+                'mx-auto mt-10 max-w-3xl text-pretty text-lg leading-relaxed text-paper/65 sm:text-xl [@media(max-height:820px)]:mt-7 [@media(max-height:820px)]:sm:text-lg [@media(max-height:700px)]:!mt-5',
+                banner && 'lg:mt-6 lg:!text-[17px] [@media(max-height:820px)]:lg:mt-4 [@media(max-height:820px)]:lg:line-clamp-2',
+              )}
+            >
+              {page.intro}
+            </p>
           </Reveal>
           <Reveal delay={0.12}>
-            <ul className="mx-auto mt-8 flex w-fit flex-col items-start gap-2.5 text-left [@media(max-height:820px)]:mt-5 [@media(max-height:820px)]:gap-1.5 [@media(max-height:700px)]:!mt-4" aria-label="What you get">
+            <ul className={cn('mx-auto mt-8 flex w-fit flex-col items-start gap-2.5 text-left [@media(max-height:820px)]:mt-5 [@media(max-height:820px)]:gap-1.5 [@media(max-height:700px)]:!mt-4', banner && 'lg:mt-5')} aria-label="What you get">
               {page.outcomes.map((o) => (
                 <li key={o} className="flex items-center gap-2.5 text-[15px] font-medium text-paper/90">
                   <Tick />
@@ -108,25 +124,43 @@ function Hero({ pkg, page }: { pkg: Pkg; page: PackagePage }) {
           </Reveal>
           {!pkg.free && (
           <Reveal delay={0.16}>
-              <dl className="mx-auto mt-9 [@media(max-height:820px)]:mt-5 [@media(max-height:700px)]:!mt-5 flex w-fit flex-col divide-y divide-white/10 rounded-2xl border border-white/12 bg-white/[0.04] sm:flex-row sm:divide-x sm:divide-y-0">
+              <dl className={cn('mx-auto mt-9 [@media(max-height:820px)]:mt-5 [@media(max-height:700px)]:!mt-5 flex w-fit flex-col divide-y divide-white/10 rounded-2xl border border-white/12 bg-white/[0.04] sm:flex-row sm:divide-x sm:divide-y-0', banner && 'lg:mt-6')}>
                 {facts.map((f) => (
                   <div key={f.label} className="flex items-center gap-3 px-5 py-3">
                     <f.Icon className="h-4 w-4 text-signal-300" aria-hidden />
                     <dt className="font-mono text-[11px] uppercase tracking-wider text-paper/50">{f.label}</dt>
-                    <dd className="display text-lg font-semibold">{f.value}</dd>
+                    <dd className="display whitespace-nowrap text-lg font-semibold">{f.value}</dd>
                   </div>
                 ))}
               </dl>
             </Reveal>
           )}
           <Reveal delay={0.2}>
-            <CtaButtons service={pkg.title} primary={pkg.free ? auditCta : undefined} className="mt-9 justify-center [@media(max-height:820px)]:mt-6 [@media(max-height:700px)]:!mt-5" />
+            <CtaButtons
+              service={pkg.title}
+              primary={pkg.free ? auditCta : undefined}
+              className={cn('mt-9 justify-center [@media(max-height:820px)]:mt-6 [@media(max-height:700px)]:!mt-5', banner && 'lg:justify-start')}
+            />
             {!pkg.free && (
               <p className="mt-5 text-sm text-paper/45 [@media(max-height:820px)]:mt-2 [@media(max-height:700px)]:hidden">
                 Free call first. You approve a fixed scope and quote before any work starts.
               </p>
             )}
           </Reveal>
+          </div>
+          {banner && (
+            <Reveal delay={0.12} className="w-full max-w-[640px] lg:max-w-none">
+              <Image
+                src={banner.src}
+                alt={banner.alt}
+                width={banner.width}
+                height={banner.height}
+                priority
+                sizes="(min-width: 1024px) 46vw, 92vw"
+                className="w-full rounded-[28px] border border-white/10 shadow-[0_40px_100px_-40px_rgba(232,79,61,0.6)]"
+              />
+            </Reveal>
+          )}
         </div>
       </div>
 
@@ -226,15 +260,35 @@ function Audience({ pkg, page }: { pkg: Pkg; page: PackagePage }) {
   );
 }
 
+/** A section heading with an optional photo beside it on large screens (below it on smaller ones). */
+function HeadingWithScene({ scene, children }: { scene?: Scene; children: ReactNode }) {
+  if (!scene) return <>{children}</>;
+  return (
+    <div className="lg:flex lg:items-end lg:justify-between lg:gap-12">
+      {children}
+      <Reveal delay={0.1} className="mt-10 w-full shrink-0 lg:mt-0 lg:w-[440px] xl:w-[480px]">
+        <figure className="relative aspect-[16/10] overflow-hidden rounded-[24px] border border-ink/10 shadow-[0_30px_60px_-40px_rgba(10,10,11,0.5)]">
+          <Image src={scene.src} alt={scene.alt} fill sizes="(min-width: 1280px) 480px, (min-width: 1024px) 440px, 100vw" className="object-cover" />
+          <figcaption className="absolute bottom-3 left-3 right-3 w-fit rounded-full bg-ink/80 px-4 py-2 text-[13.5px] font-medium text-paper backdrop-blur-sm">
+            {scene.caption}
+          </figcaption>
+        </figure>
+      </Reveal>
+    </div>
+  );
+}
+
 /** Today vs. after: each problem with what it costs, next to what changes. */
 function Problems({ pkg, page }: { pkg: Pkg; page: PackagePage }) {
   const h = page.headings.problems;
   const after = pkg.free ? 'After the audit' : `With ${pkg.title}`;
   return (
     <Section id="problem" tone="tint">
-      <SectionHeading label="The problem" title={title(h)}>
-        {h.lead}
-      </SectionHeading>
+      <HeadingWithScene scene={page.scenes?.problem}>
+        <SectionHeading label="The problem" title={title(h)}>
+          {h.lead}
+        </SectionHeading>
+      </HeadingWithScene>
       <Reveal delay={0.08}>
         <div className="mt-14 overflow-hidden rounded-[28px] border border-ink/10 shadow-[0_40px_80px_-50px_rgba(10,10,11,0.35)]">
           <div className="hidden md:grid md:grid-cols-2">
@@ -544,7 +598,9 @@ function Pricing({ pkg, page, tone }: { pkg: Pkg; page: PackagePage; tone: 'pape
 function Steps({ page, tone }: { page: PackagePage; tone: 'paper' | 'tint' }) {
   return (
     <Section id="how" tone={tone}>
-      <SectionHeading label="How it works" title={title(page.headings.steps)} />
+      <HeadingWithScene scene={page.scenes?.result}>
+        <SectionHeading label="How it works" title={title(page.headings.steps)} />
+      </HeadingWithScene>
       <div className="relative mt-14">
         <span aria-hidden className="absolute left-6 right-6 top-6 hidden h-px bg-gradient-to-r from-signal via-signal/40 to-ink/10 lg:block" />
         <ol className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
@@ -621,7 +677,7 @@ function Faq({ pkg, items, related, tone }: { pkg: Pkg; items: { q: string; a: s
   );
 }
 
-/** Cards for packages, each with its menu graphic, price and timeline. */
+/** Cards for packages, each with its menu thumbnail (public/menu, built by Brand Graphics/Menu Thumbnails/build.py), price and timeline. */
 export function PackageCards({ items, className }: { items: Pkg[]; className?: string }) {
   return (
     <ul className={cn('grid gap-5 md:grid-cols-2', items.length % 3 === 0 && 'lg:grid-cols-3', className)}>
@@ -631,8 +687,14 @@ export function PackageCards({ items, className }: { items: Pkg[]; className?: s
             href={`/packages/${p.id}`}
             className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-ink/10 bg-paper-50 transition-colors hover:border-ink/25"
           >
-            <div aria-hidden className="bg-ink p-4 text-paper sm:p-5">
-              {packageArt[p.id]?.()}
+            <div aria-hidden className="relative aspect-video overflow-hidden bg-ink">
+              <Image
+                src={`/menu/packages-${p.id}.jpg`}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
             </div>
             <div className="flex flex-1 flex-col p-6 sm:p-7">
               <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider">
