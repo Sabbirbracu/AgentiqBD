@@ -8,7 +8,6 @@ import { Footer } from '@/components/sections/footer';
 import { ArticleBody, ArticleFaq } from '@/components/blog/article-body';
 import { ArticleToc, MobileToc } from '@/components/blog/article-toc';
 import { BlogCover } from '@/components/blog/blog-cover';
-import { PhotoCredit } from '@/components/blog/blog-visuals';
 import { Byline, CategoryPill, PostCard } from '@/components/blog/post-card';
 import { JsonLd } from '@/components/seo/json-ld';
 import { blogAuthor, blogCategories, faqHeading, getPosts, headings, plain, postBySlug, readMinutes, relatedPosts, toCard, wordCount } from '@/lib/blog';
@@ -146,17 +145,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <article id="article" className="min-w-0 sm:rounded-[28px] sm:border sm:border-ink/10 sm:p-8 lg:p-10 xl:p-12">
               <div className="mb-10">
                 <BlogCover cover={post.cover} sizes="(min-width: 1280px) 780px, 100vw" priority className="aspect-video rounded-[20px] border border-ink/10" />
-                {typeof post.cover !== 'string' && (
-                  <p className="mt-2.5 text-[12.5px] text-ink/50">
-                    <PhotoCredit photo={post.cover} />
-                  </p>
-                )}
               </div>
 
               <MobileToc items={toc} />
 
-              <section aria-label="In short" className="mb-12 rounded-[22px] border border-signal/20 bg-signal/[0.04] p-6 sm:p-7">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-signal-600">In short</p>
+              <section aria-label="Summary" className="mb-12 rounded-[22px] border border-signal/20 bg-signal/[0.04] p-6 sm:p-7">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-signal-600">Summary</p>
                 <ul className="mt-4 space-y-3">
                   {post.takeaways.map((t) => (
                     <li key={t} className="flex gap-3 text-[16px] leading-relaxed text-ink/80">

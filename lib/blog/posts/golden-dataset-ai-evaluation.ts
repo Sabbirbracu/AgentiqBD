@@ -1,4 +1,5 @@
 import type { Post } from '../types';
+import { photos } from '../photos';
 
 export const post: Post = {
   slug: 'golden-dataset-ai-evaluation',
@@ -18,7 +19,15 @@ export const post: Post = {
     'eval dataset template',
   ],
   date: '2026-11-23',
-  cover: 'checklist',
+  cover: {
+    src: '/blog/golden-dataset-ai-evaluation-cover.jpg',
+    alt: 'Can you trust your AI? Golden dataset test cases with pass and fail checks connected to agent evaluation.',
+    width: 1600,
+    height: 900,
+    credit: 'Agentiq BD · AI-generated editorial illustration',
+    creditUrl: '/blog/golden-dataset-ai-evaluation',
+    source: 'OpenAI image generation',
+  },
   takeaways: [
     'A golden dataset is a versioned set of realistic inputs, each with an agreed expected outcome, that you run against every new version of an AI agent.',
     'Build it from real conversations and tickets first, then add edge cases, unanswerable questions and attacks on purpose. Synthetic cases fill gaps; they should not be the base.',
@@ -36,6 +45,11 @@ export const post: Post = {
       text: 'Most AI agent projects that disappoint in production had either no test set or one written in an afternoon from the developer’s imagination. This guide shows how to build one that reflects real users. It is the foundation for everything in [how to test AI agents](/blog/testing-ai-agents-before-go-live).',
     },
     { type: 'h2', text: 'Where the cases should come from' },
+    {
+      type: 'photo',
+      photo: photos.supportAgent,
+      caption: 'Start with real support conversations. They reveal the wording, missing details and unexpected requests that invented test cases tend to miss.',
+    },
     {
       type: 'table',
       head: ['Source', 'What it gives you', 'Share of the set'],
@@ -97,6 +111,11 @@ export const post: Post = {
     },
     { type: 'h2', text: 'Building it step by step' },
     {
+      type: 'photo',
+      photo: photos.teamLaptops,
+      caption: 'Agree on expected outcomes with the people who own the process. A useful golden dataset combines engineering checks with business judgement.',
+    },
+    {
       type: 'steps',
       items: [
         { title: 'List the agent’s tasks and risks', text: 'For example: order status, returns, product questions, complaints, out-of-scope requests, injection attempts. These become categories.' },
@@ -107,6 +126,11 @@ export const post: Post = {
       ],
     },
     { type: 'h2', text: 'Keeping it honest over time' },
+    {
+      type: 'photo',
+      photo: photos.codeReview,
+      caption: 'Review failures after every change to a prompt, model or tool. Turn production mistakes into regression cases and version the dataset alongside your code.',
+    },
     {
       type: 'list',
       items: [

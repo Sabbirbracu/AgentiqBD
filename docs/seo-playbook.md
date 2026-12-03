@@ -126,6 +126,7 @@ Search Console export of 2026-12-03 (first 6 weeks): 21 clicks, about 1,050 impr
 | Live date | Target phrase | Why (from the export) | Page |
 |---|---|---|---|
 | 2026-12-03 | white label AI development / AI partner for agencies | partnership emails | `/blog/white-label-ai-development-for-agencies` |
+| 2026-12-03 | ecommerce website price in Bangladesh / website making cost in Bangladesh | Google suggestions (3 December 2026) show strong buyer searches; Bangladesh already gives 20 of 21 clicks | `/blog/ecommerce-website-price-in-bangladesh` |
 | 2026-12-11 | how does an AI receptionist work / implementing AI receptionist | about 45 impressions, positions 24 to 41 | `/blog/how-does-an-ai-receptionist-work` |
 | 2026-12-12 | missed calls cost / missed call text back | feeds the receptionist cluster | `/blog/missed-calls-cost-small-business` |
 | 2026-12-13 | Facebook / WhatsApp order management Bangladesh, COD returns | almost all clicks are from Bangladesh | `/blog/facebook-whatsapp-order-management-bangladesh` |

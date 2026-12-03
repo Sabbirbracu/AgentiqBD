@@ -2,7 +2,7 @@ import type { BlogPhoto } from './types';
 
 /**
  * Photos used on the blog. All are free-license Unsplash photos (https://unsplash.com/license: commercial use allowed,
- * credit not required but we show it). Never add Unsplash+ / iStock images or pictures found through image search:
+ * credit not required, so it is kept here as our record and not shown on the site). Never add Unsplash+ / iStock images or pictures found through image search:
  * those are copyrighted. To add one: save it to public/blog at about 1600px wide, then register it here.
  */
 const unsplash = (file: string, alt: string, width: number, height: number, credit: string, page: string): BlogPhoto => ({
@@ -38,4 +38,59 @@ export const photos = {
   videoCall: unsplash('video-call-and-coffee', 'Laptop showing a blurred group video call beside a coffee mug', 1425, 1067, 'Compare Fibre', 'laptop-video-conference-and-coffee-mug-fRGoTJFQAHM'),
   emptyOffice: unsplash('empty-office-desks', 'Office with rows of empty desks and chairs', 1600, 860, 'Bernd Dittrich', 'an-office-with-a-lot-of-desks-and-chairs-pYlBAu3de0w'),
   nightPhone: unsplash('desk-phone-in-the-dark', 'Old desk phone sitting in the dark', 1600, 1067, 'Giorgio Trovato', 'white-and-black-ip-desk-phone-_geAgtjqLzY'),
+  clientQuestions: unsplash('client-questions-developer', 'Client asking a developer questions across an office desk', 1600, 1218, 'Mina Rad', 'a-man-sitting-at-a-desk-talking-to-a-woman-FAWfiEh096E'),
+  codeReview: unsplash('developers-reviewing-code', 'Two developers pointing at code on a laptop and a monitor', 1600, 900, 'Shamin Haky', 'two-men-working-on-computers-in-an-office-RIk-i9rXPao'),
+  contractSigning: unsplash('signing-contract-at-table', 'Three business people at a table while one signs a contract', 1600, 900, 'Vitaly Gariev', 'business-people-signing-a-contract-at-a-table-iPheGw7_UaI'),
+  checklist: unsplash('ticking-checklist-in-notebook', 'Hand ticking boxes on a handwritten checklist in a notebook', 1600, 1044, 'Jakub Żerdzicki', 'someone-is-checking-items-off-a-checklist-weJ7qyjHYwk'),
+  electricianHardHat: unsplash('electrician-hard-hat', 'Electrician in a hard hat and gloves wiring an electrical box on a wall', 1600, 1068, 'Emmanuel Ikwuegbu', 'electrician-installing-wiring-with-yellow-hardhat-_2AlIm-F6pw'),
+  hvacTechnician: unsplash('hvac-technician-outdoor-unit', 'HVAC technician connecting a gauge hose to an outdoor air conditioning unit', 1600, 1067, 'Joel Muniz', 'technician-servicing-outdoor-air-conditioning-unit-8RbiLgfqoqQ'),
+  panelTest: unsplash('testing-electrical-panel', 'Gloved hands testing an electrical panel with multimeter probes', 1600, 1200, 'Toolmash Expo', 'electrician-testing-electrical-panel-with-multimeter-PkHf7BUWbtk'),
+  scheduleLaptop: unsplash('scheduling-calendar-laptop', 'Appointment calendar open on a laptop and a phone', 1600, 1067, 'Vagaro', 'laptop-and-smartphone-with-scheduling-calendar-tDiKyOkmv-s'),
+  officePhone: unsplash('office-staff-on-phone', 'Office worker taking a phone call behind computer monitors', 1600, 1067, 'Berkeley Communications', 'man-using-ip-phone-inside-room-WEDDt-u3q3o'),
+  callerWaiting: unsplash('caller-waiting-on-phone', 'Woman on a phone call at a cafe table, waiting for a reply', 1600, 900, 'Gabriel Gonzalez', 'woman-talking-on-phone-outdoor-in-front-of-store-LCqbUcMUO0c'),
+  developerMonitors: unsplash('developer-three-monitors', 'Developer working on code across several screens at night', 1600, 1200, 'Abu Saeid', 'a-man-sitting-in-front-of-three-computer-monitors-fdGTi4IcaJc'),
+  mobileCall: unsplash('mobile-call-on-bench', 'Woman making a mobile phone call on a street bench', 1600, 1067, 'Sanket Mishra', 'a-woman-sitting-on-a-bench-talking-on-a-cell-phone--r9-vZI6QbY'),
+  officeCaller: unsplash('office-caller-on-hold', 'Woman at an office desk listening on a phone call', 1600, 900, 'Vitaly Gariev', 'woman-talking-on-phone-in-workspace-bJYtjUoqkVE'),
+  // Thumbnail-style cover made by us from a cut-out photo. Editable source: "Brand Graphics/Blog Thumbnails/prompt-injection.html".
+  thumbPromptInjection: unsplash('thumb-prompt-injection', 'Shocked person next to the words “1 email. AI hacked” and an email with a hidden instruction for an AI', 1600, 900, 'Afif Ramdhasuma', 'woman-in-black-and-gray-crew-neck-shirt-F3dFVKj6q8I'),
+  nightCoder: unsplash('coding-at-night-hood', 'Person in a hood typing code on a laptop at night, seen from behind', 1600, 1331, 'Chirayu Trivedi', 'a-person-is-coding-on-a-laptop-at-night-M1yPeeHZ08w'),
+  openPadlock: unsplash('open-padlock-keys', 'Open padlock lying among loose keyboard keys in red and green light', 1600, 1067, 'FlyD', 'open-padlock-with-scattered-keyboard-keys-zAhAUSdRLJ8'),
+  cafeReader: unsplash('reading-laptop-cafe', 'Man in glasses reading something on a laptop in a cafe', 1600, 1067, 'Arun K', 'man-works-on-a-laptop-at-a-cafe-XHRaxIB8IiY'),
+  testingTeam: unsplash('team-testing-laptops', 'Three colleagues working side by side on laptops', 1600, 1067, 'Van Tay Media', 'three-women-sitting-beside-laptop-computers-close-up-photography-SPdExUnQ1Qk'),
+  // Thumbnail made by us from two cut-outs (second photo: Gabriele Malaspina, a-white-robot-is-standing-in-front-of-a-black-background-CjWsslYVnPI).
+  thumbAgenticCommerce: unsplash('thumb-agentic-commerce', 'Shocked shop owner with a phone facing a robot, with the words “Your next buyer: not human” and a $120 order from an AI agent', 1600, 900, 'Sewupari Studio', 'a-woman-in-a-hijab-holding-a-cell-phone-4fX3ag9kB1g'),
+  robotStreet: unsplash('robot-in-shopping-street', 'Humanoid robot standing beside suitcases for sale in a Japanese shopping street', 1600, 1067, 'Lukas', 'robot-standing-near-luggage-bags-hND1OG3q67k'),
+  phoneAndCard: unsplash('shopper-phone-and-card', 'Young shopper holding a phone and a bank card', 1600, 844, 'Vitaly Gariev', 'a-man-sitting-at-a-table-looking-at-a-cell-phone-WcXI3zQMx10'),
+  shopOwnerLaptop: unsplash('online-shop-owner-laptop', 'Online clothing shop owner celebrating at a laptop beside parcels', 1600, 800, 'Rifki Kurniawan', 'a-woman-sitting-at-a-desk-in-front-of-a-laptop-computer-PY2vX1apH3U'),
+  phoneInStore: unsplash('shopper-phone-in-store', 'Shopper looking something up on a phone inside a store', 1600, 1170, 'Declan Sun', 'a-man-looking-at-a-cell-phone-in-a-store-4c4b7hmMT_U'),
+  // Thumbnail made by us from two photos (second photo: Franck V., white-robot-action-toy-zbLW0FG8XU8).
+  thumbAiReceptionist: unsplash('thumb-ai-receptionist', 'Screaming customer next to a robot wearing a receptionist headset, with the words “Don’t let AI answer this” and an incoming call from an angry customer', 1600, 900, 'Yogendra Singh', 'man-in-glasses-screaming-in-frustration-BxHnbYyNfTg'),
+  baristas: unsplash('two-baristas-counter', 'Two baristas in aprons standing behind a cafe counter', 1600, 1067, 'Vincent Leyva', 'two-baristas-smiling-behind-a-counter-fdUwaeewqt8'),
+  checkInDesk: unsplash('guest-at-check-in-desk', 'Guest being helped by a receptionist at a check-in desk', 1600, 1067, 'Helena Lopes', 'man-in-black-shirt-standing-beside-counter-yIcm3DWRz-c'),
+  smilingStaff: unsplash('smiling-front-desk-staff', 'Smiling staff member listening to a customer across a desk', 1600, 1067, 'MD Duran', 'womens-black-and-white-striped-top-gLAVdaai52o'),
+  officeDeskPhone: unsplash('office-desk-phone', 'Desk phone on a dark office table', 1600, 1067, 'Julian Hochgesang', 'black-ip-desk-phone-on-black-wooden-table-Dkn8-zPIbwo'),
+  // Thumbnail made by us. Editable source: "Brand Graphics/Blog Thumbnails/ai-testing-tools.html".
+  thumbTestingTools: unsplash('thumb-ai-testing-tools', 'Surprised woman next to the words “3 of 6 tools got sold”, with promptfoo, Langfuse and Phoenix stamped sold and DeepEval, Ragas and LangSmith unmarked', 1600, 900, 'Bangun Stock Production', 'a-woman-with-a-surprised-look-on-her-face-IB9kvC98IvM'),
+  clipboardCheck: unsplash('inspector-with-clipboard', 'Technician checking items on a clipboard in a workshop', 1600, 900, 'TruckRun', 'a-man-standing-in-a-room-holding-a-clipboard-8iDaJg7TPz4'),
+  twoScreens: unsplash('developer-at-two-screens', 'Developer writing code on a monitor and a laptop', 1600, 1200, 'Mimi Thian', 'woman-using-black-laptop-computer-near-turned-on-flat-screen-computer-monitor-5ZnS3wK6sUg'),
+  reviewingScreen: unsplash('colleagues-reviewing-screen', 'Two colleagues looking at results on a computer screen', 1600, 1200, 'Mimi Thian', 'two-women-smiling-in-front-of-computer-monitor-7b_9cHdKgFg'),
+  teamChoosing: unsplash('team-choosing-around-table', 'Young team discussing options around a table with laptops', 1600, 1067, 'Van Tay Media', 'group-of-people-with-laptops-Hh-PIe3qIug'),
+  // Thumbnail made by us from two cut-outs (second photo: Wesley Tingey, stacks-of-paper-documents-and-file-folders-snNHKZ-mGfE).
+  thumbBusinessProcesses: unsplash('thumb-business-processes', 'Stressed man gripping his hair in front of tall paper stacks, with the words “Stop doing this by hand” and a note saying 12 tasks', 1600, 900, 'Rifki Kurniawan', 'a-man-in-a-denim-jacket-is-holding-his-head-with-his-hands-GynzDJc44pE'),
+  typingFromPaper: unsplash('typing-from-paper', 'Office worker reading a paper document while working at a computer', 1600, 844, 'Vitaly Gariev', 'a-person-sitting-at-a-desk-with-a-computer-himaagZFgLo'),
+  tiredAtComputer: unsplash('tired-at-computer', 'Tired man at a computer in a busy open-plan office', 1600, 1065, 'blue sky', 'man-yawning-while-working-at-computer-in-office-NkhrHeESfak'),
+  stressedSeller: unsplash('seller-stressed-orders', 'Stressed online seller at a laptop surrounded by parcels', 1600, 1067, 'Rifki Kurniawan', 'a-man-sitting-in-front-of-a-laptop-computer-shV2KCBapjE'),
+  writingList: unsplash('writing-a-list', 'Woman in glasses writing notes at an office desk', 1600, 1067, 'Michelle Ding', 'woman-sitting-and-writing-on-table-eyEXCaFpvvU'),
+  // Thumbnail made by us from two cut-outs (second photo: Emilipothèse, blue-plastic-robot-toy-R4WCbazrD1g).
+  thumbAgentsVsRpa: unsplash('thumb-ai-agents-vs-rpa', 'Doubtful man looking at an old tin robot wearing a sticker that says “AI agent”, with the words “Is your AI agent fake?”', 1600, 900, 'Rifki Kurniawan', 'a-man-in-a-blue-shirt-is-holding-a-cell-phone-bQH4_LDfAms'),
+  watchingPresentation: unsplash('team-watching-presentation', 'Team clapping during a presentation with charts on a screen', 1600, 1067, 'Fiqih Alfarish', 'team-collaborates-during-a-business-presentation-with-data-on-screen-dz2ApK93Idc'),
+  factoryArms: unsplash('factory-robot-arms', 'Orange industrial robot arms working along a factory line', 1600, 1067, 'Simon Kadula', 'a-factory-filled-with-lots-of-orange-machines-8gr6bObQLOI'),
+  officeLaptopMan: unsplash('office-man-at-laptop', 'Man in glasses working on a laptop in an office', 1600, 1067, 'phyo min', 'a-man-sitting-at-a-desk-using-a-laptop-computer-KypgZEAIuio'),
+  taskBoard: unsplash('team-at-task-board', 'Four colleagues discussing a task board on an office wall', 1600, 1065, 'blue sky', 'men-looking-at-office-task-board-_cxTj2nGg80'),
+  // Thumbnail made by us. Editable source: "Brand Graphics/Blog Thumbnails/website-price.html".
+  thumbWebsitePrice: unsplash('thumb-website-price-bangladesh', 'Confused man shrugging next to two price tags, ৳15,000 and ৳80,000, with the words “Same website?”', 1600, 900, 'Fotos', 'a-man-wearing-glasses-IV77H7TwJto'),
+  clothesShop: unsplash('clothes-shop-customers', 'Customer checking the quality of a shirt in a clothes shop in Bangladesh', 1600, 1067, 'Bayzid Ahmmed', 'a-man-looking-at-a-shirt-on-a-rack-in-a-store-Gklygrxsisc'),
+  comparingLaptop: unsplash('man-comparing-on-laptop', 'Man reading carefully on a laptop at a desk', 1600, 1067, 'Kelum Chathuranga', 'a-man-sitting-in-front-of-a-laptop-computer-0m-6I48ChD8'),
+  budgetCalculator: unsplash('budget-calculator-notebook', 'Hands using a calculator and writing in a notebook', 1600, 1067, 'Jakub Żerdzicki', 'a-person-sitting-at-a-desk-with-a-calculator-and-a-notebook-LNnmSumlwO4'),
+  ownerReading: unsplash('owner-reading-laptop', 'Man with glasses and a grey beard reading on a laptop', 1600, 1067, 'litoon dev', 'man-wearing-glasses-looking-down-at-laptop-9LwA7kToz9g'),
 } satisfies Record<string, BlogPhoto>;

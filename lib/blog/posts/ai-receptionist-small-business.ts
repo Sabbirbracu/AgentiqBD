@@ -1,11 +1,12 @@
+import { photos } from '../photos';
 import type { Post } from '../types';
 
 export const post: Post = {
   slug: 'ai-receptionist-small-business',
-  title: 'AI receptionist for small business: what it can handle, what it cannot, and how to set one up',
-  metaTitle: 'AI Receptionist for Small Business: What It Can and Can’t Do',
+  title: 'An AI receptionist can answer every call. Here are 5 it should never handle alone',
+  metaTitle: 'AI Receptionist: 5 Calls It Should Never Take',
   excerpt:
-    'An AI receptionist answers every call, books appointments and takes messages around the clock. An honest look at what works today, where it still needs a human, and how to roll one out safely.',
+    'An AI receptionist for small business never misses a call. But 5 calls still need a person. See which ones, what it does well and how to set it up.',
   category: 'Guides',
   tags: ['Voice AI', 'AI agents', 'Small business'],
   keywords: [
@@ -17,7 +18,8 @@ export const post: Post = {
     'AI answering service',
   ],
   date: '2026-11-12',
-  cover: 'receptionist',
+  updated: '2026-12-03',
+  cover: photos.thumbAiReceptionist,
   takeaways: [
     'An AI receptionist is a voice AI agent that answers your phone line, handles routine requests and passes the rest to your team.',
     'It is strong at FAQs, booking and rescheduling, taking messages and routing calls; it is weak at emotional, complex or high-stakes calls.',
@@ -34,8 +36,26 @@ export const post: Post = {
       type: 'p',
       text: 'For a clinic, salon, law office, repair shop or agency, missed calls are missed customers. Many callers do not leave voicemail; they call the next business on the list. An AI receptionist exists to stop that, without pretending to be your whole front desk.',
     },
-    { type: 'figure', art: 'receptionist', caption: 'Every call answered: routine requests handled, the rest routed to a person with a summary.' },
+    { type: 'photo', photo: photos.baristas, caption: 'With two people behind a busy counter, the phone usually loses.' },
+    { type: 'h2', text: 'Do customers even want to talk to an AI?' },
+    {
+      type: 'p',
+      text: 'For simple things, many do. CallRail, which sells call software, surveyed 1,000 US consumers in 2025. 82% said they will call a competitor if you do not answer, and 41% hang up after one or two minutes on hold. Asked what they would use AI for, they were more open than many owners expect.',
+    },
+    {
+      type: 'bars',
+      title: 'What callers would use an AI for',
+      unit: '%',
+      items: [
+        { label: 'Check hours or location', value: 66, hot: true },
+        { label: 'Book an appointment', value: 50, hot: true },
+        { label: 'Nothing at all', value: 13 },
+      ],
+      note: 'US consumers, September 2025. The numbers are about simple tasks, which is the point of this guide.',
+      source: { label: 'CallRail', href: 'https://www.callrail.com/blog/missed-calls-cost-businesses-more-than-ever' },
+    },
     { type: 'h2', text: 'What can an AI receptionist handle well?' },
+    { type: 'photo', photo: photos.checkInDesk, caption: 'The guest at the desk gets full attention while the AI picks up the phone.' },
     {
       type: 'table',
       head: ['Task', 'How it works', 'Fit'],
@@ -48,17 +68,26 @@ export const post: Post = {
         ['After-hours triage', 'Separates urgent calls (forwarded to on-call staff) from ones that can wait', 'Good, with clear rules'],
       ],
     },
-    { type: 'h2', text: 'What it should not handle (yet)' },
+    { type: 'h2', text: '5 calls an AI receptionist should never handle alone' },
     {
       type: 'list',
+      ordered: true,
       items: [
         '**Upset or distressed callers.** Complaints and emotional calls deserve a person. The AI should notice and hand over quickly.',
-        '**Complex judgement.** Quotes for unusual jobs, legal or medical advice, negotiations.',
+        '**Calls that need judgement.** Quotes for unusual jobs, legal or medical advice, negotiations.',
         '**Card payments by voice.** Do not let the AI collect card numbers over the phone. Send a secure payment link by text instead.',
         '**Emergencies.** For anything that could be urgent, the AI should direct callers to emergency services or your on-call line, never try to assess the situation itself.',
-        '**Very noisy lines or uncommon names.** Speech recognition is good, not perfect. Critical details should always be read back and confirmed.',
+        '**Calls it cannot hear clearly.** Speech recognition is good, not perfect. On a very noisy line it should pass the call on or arrange a callback, and it should always read names and numbers back.',
       ],
     },
+    {
+      type: 'compare',
+      title: 'Who should take the call?',
+      leftIs: 'human',
+      left: { title: 'Pass to a person', items: ['Angry or upset callers', 'Unusual quotes, legal or medical questions', 'Card payments', 'Anything urgent or dangerous', 'Lines too noisy to understand'] },
+      right: { title: 'Let the AI take it', items: ['Opening hours, prices and directions', 'Booking, moving and cancelling', 'Taking messages', 'Routing to the right person', 'Simple questions after hours'] },
+    },
+    { type: 'photo', photo: photos.smilingStaff, caption: 'When the AI takes the routine calls, your team has time for the ones that need a human.' },
     { type: 'h2', text: 'How an AI receptionist works' },
     {
       type: 'steps',
@@ -75,6 +104,7 @@ export const post: Post = {
       text: 'The part callers notice most is speed. A pause of a few seconds feels broken on the phone, so the whole chain has to respond fast, and it has to cope with interruptions. That is why voice agents need their own testing, covered in [how to test a voice AI agent](/blog/testing-voice-ai-agents). To follow a whole call, see [how an AI receptionist works, second by second](/blog/how-does-an-ai-receptionist-work).',
     },
     { type: 'h2', text: 'Setting one up: the checklist' },
+    { type: 'photo', photo: photos.officeDeskPhone, caption: 'You keep your number. Calls forward to the AI only when you choose.' },
     {
       type: 'table',
       head: ['Item', 'Why it matters'],

@@ -1,0 +1,5 @@
+{
+  "tool": "Built-in image_gen",
+  "prompt": "Create a premium corporate technology blog thumbnail, 16:9 landscape. Topic: building a first MCP server in TypeScript that lets an AI assistant look up an order. Deep navy background, crisp white and TypeScript-blue typography, restrained electric cyan highlights. Exact large headline left: \"GIVE AI\" then \"REAL TOOLS\". Small eyebrow: \"BUILD YOUR FIRST MCP SERVER\". Small bottom label: \"TypeScript · Step-by-step\". Right: polished minimal 3D connected system, a chat card containing \"Order A-1042?\", a central blue glass MCP connector block, and an order result card saying \"SHIPPED\" with a small package icon. Clearly traceable connections from assistant to MCP to order data. Sophisticated enterprise editorial style, spacious clean composition, bold thumbnail readability, all important text inside 10 percent safe margins. No robots, no people, no fake statistics, no clutter, no watermark. Accurate legible text.",
+  "output": "build-mcp-server-typescript-cover.jpg"
+}

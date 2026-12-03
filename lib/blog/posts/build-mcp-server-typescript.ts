@@ -1,9 +1,10 @@
 import type { Post } from '../types';
+import { photos } from '../photos';
 
 export const post: Post = {
   slug: 'build-mcp-server-typescript',
-  title: 'How to build an MCP server in TypeScript: a step-by-step tutorial',
-  metaTitle: 'How to Build an MCP Server in TypeScript (Step by Step)',
+  title: 'Build your first MCP server in TypeScript—and let AI look up your orders',
+  metaTitle: 'Build Your First MCP Server in TypeScript (Working Example)',
   excerpt:
     'Build a small Model Context Protocol server that lets an AI assistant look up orders in your system: project setup, one tool, testing with MCP Inspector, connecting it to a desktop AI client, and making it safe for real data.',
   category: 'Engineering',
@@ -18,7 +19,15 @@ export const post: Post = {
     'MCP Inspector',
   ],
   date: '2026-11-25',
-  cover: 'mcp',
+  cover: {
+    src: '/blog/build-mcp-server-typescript-cover.jpg',
+    alt: 'Give AI real tools: a TypeScript MCP server connects an AI assistant to order data and returns a shipped status.',
+    width: 1600,
+    height: 900,
+    credit: 'Agentiq BD · AI-generated editorial illustration',
+    creditUrl: '/blog/build-mcp-server-typescript',
+    source: 'OpenAI image generation',
+  },
   takeaways: [
     'An MCP server exposes tools, data or prompts from your system in a standard format that MCP-compatible AI clients can use.',
     'With the official TypeScript SDK, a working server with one tool is about 40 lines: create the server, register a tool with an input schema, connect a transport.',
@@ -43,6 +52,11 @@ export const post: Post = {
     },
     { type: 'h2', text: 'What you will build' },
     {
+      type: 'photo',
+      photo: photos.parcels,
+      caption: 'The practical use case: answer “Where is my order?” from order data. This tutorial starts with sample records before you connect your own system. Illustrative photo.',
+    },
+    {
       type: 'table',
       head: ['Part', 'What it does'],
       rows: [
@@ -53,6 +67,11 @@ export const post: Post = {
       ],
     },
     { type: 'h2', text: 'Step 1: set up the project' },
+    {
+      type: 'photo',
+      photo: photos.codeLaptop,
+      caption: 'Start with a small Node.js project and one clearly defined tool. Illustrative development workspace; the tutorial code appears below.',
+    },
     {
       type: 'code',
       lang: 'bash',
@@ -135,6 +154,24 @@ console.error('order-status MCP server running on stdio');`,
     },
     { type: 'h2', text: 'Step 3: build and test with MCP Inspector' },
     {
+      type: 'photo',
+      fit: 'natural',
+      photo: {
+        src: '/blog/mcp-inspector-tools.png',
+        alt: 'MCP Inspector v0.11.0 showing a stdio connection, the Tools tab and a successful echo tool result.',
+        width: 2934,
+        height: 1550,
+        credit: 'Anthropic, PBC · MIT License',
+        creditUrl: 'https://github.com/modelcontextprotocol/inspector/tree/0.16.2',
+        source: 'Official MCP Inspector repository',
+      },
+      caption: 'Official repository screenshot of MCP Inspector v0.11.0, demonstrating the echo tool. Your installed version may look different; this is a reference interface, not output from the order-status example.',
+    },
+    {
+      type: 'p',
+      text: '[Open the full-size Inspector screenshot](/blog/mcp-inspector-tools.png). Source: [MCP Inspector repository](https://github.com/modelcontextprotocol/inspector/tree/0.16.2), reproduced under the [MIT License](/blog/mcp-inspector-LICENSE.txt).',
+    },
+    {
       type: 'code',
       lang: 'bash',
       code: `npm run build
@@ -145,6 +182,11 @@ npx @modelcontextprotocol/inspector node build/index.js`,
       text: 'MCP Inspector opens in your browser. Connect, open the Tools tab, and you should see `get_order_status` with its description and input field. Call it with `A-1042`, then with `A-9999` (not found) and `hello` (invalid format) to check the success, error and validation paths.',
     },
     { type: 'h2', text: 'Step 4: connect it to an AI client' },
+    {
+      type: 'figure',
+      art: 'mcp',
+      caption: 'MCP connects compatible AI clients to tools exposed by your systems. Here, the server provides one order-status lookup tool.',
+    },
     {
       type: 'p',
       text: 'Desktop MCP clients start local servers from a configuration file. In Claude Desktop, for example, you add the server to `claude_desktop_config.json` and restart the app:',

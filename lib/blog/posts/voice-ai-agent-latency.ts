@@ -1,11 +1,12 @@
+import { photos } from '../photos';
 import type { Post } from '../types';
 
 export const post: Post = {
   slug: 'voice-ai-agent-latency',
-  title: 'Voice AI agent latency: where the delay comes from and how to cut it',
-  metaTitle: 'Voice AI Agent Latency: How to Reduce Response Delay',
+  title: 'Your AI voice agent has a 2-second problem, and callers won’t wait',
+  metaTitle: 'Your AI Voice Agent Has a 2-Second Problem',
   excerpt:
-    'A voice agent that pauses too long feels broken, however smart it is. A breakdown of where the delay comes from in a voice pipeline, sensible targets, and the fixes that make the biggest difference.',
+    'Voice AI latency is the silence before your agent answers. See where those 2 seconds go, what a good response time is, and 7 fixes that cut the delay.',
   category: 'Engineering',
   tags: ['Voice AI', 'AI agents', 'Performance'],
   keywords: [
@@ -18,7 +19,8 @@ export const post: Post = {
     'voice bot delay',
   ],
   date: '2026-11-24',
-  cover: 'voice-test',
+  updated: '2026-12-03',
+  cover: photos.callerWaiting,
   takeaways: [
     'Latency is the time from when the caller stops speaking to when they hear the agent start replying. It is the main thing that makes a voice agent feel natural or robotic.',
     'In a typical pipeline the delay adds up from five places: detecting end of speech, speech-to-text, the language model, text-to-speech, and network and telephony.',
@@ -35,7 +37,7 @@ export const post: Post = {
       type: 'p',
       text: 'Latency is a pipeline problem: several systems each add a little delay. You cut it by finding which stage is slow and changing that stage, not by switching to “a faster AI” and hoping.',
     },
-    { type: 'h2', text: 'Where the delay comes from' },
+    { type: 'h2', text: 'Where voice AI latency comes from' },
     {
       type: 'table',
       head: ['Stage', 'What happens', 'Typical cause of slowness'],
@@ -47,7 +49,21 @@ export const post: Post = {
         ['Network and telephony', 'Audio travels between the phone network and your services', 'Services in different regions; extra hops between providers'],
       ],
     },
-    { type: 'figure', art: 'voice-test', caption: 'The caller hears the sum of every stage, so each one needs to stream and hand off early.' },
+    {
+      type: 'timeline',
+      title: 'Where 2.5 seconds of silence can go in one slow reply',
+      unit: 'seconds after the caller stops speaking',
+      total: 2.5,
+      ticks: [0, 0.5, 1, 1.5, 2, 2.5],
+      rows: [
+        { label: 'Waiting in silence “to be sure”', start: 0, end: 0.8, hot: true },
+        { label: 'Speech-to-text', start: 0.8, end: 1.1 },
+        { label: 'Language model thinks', start: 1.1, end: 1.9, hot: true },
+        { label: 'Text-to-speech', start: 1.9, end: 2.3 },
+        { label: 'Network and phone line', start: 2.3, end: 2.5 },
+      ],
+      note: 'An illustrative example, not a measurement. Every stage here waits for the one before it, which is exactly what streaming avoids.',
+    },
     {
       type: 'p',
       text: 'Some platforms replace the middle three stages with a single speech-to-speech model that listens and replies in audio directly. That can cut latency noticeably and sounds more natural, at the cost of less control over exactly what is said and, often, higher cost per minute. Both designs are valid; the fixes below apply to either.',
@@ -57,7 +73,22 @@ export const post: Post = {
       type: 'p',
       text: 'As a working guide, aim for the agent to start speaking within about one second of the caller finishing, most of the time, and treat anything regularly above two seconds as a problem. Exact numbers depend on the call type: a quick booking needs snappy replies, while a caller asking a complex question tolerates a short pause, especially if the agent acknowledges it. Measure the slow end too: if one reply in twenty takes four seconds, callers remember that one.',
     },
-    { type: 'h2', text: 'The fixes, in order of impact' },
+    {
+      type: 'bars',
+      title: 'How long people wait for an answer, next to a slow voice agent',
+      unit: ' s',
+      items: [
+        { label: 'Japanese speakers (fastest)', value: 0.007 },
+        { label: 'Average of ten languages', value: 0.21 },
+        { label: 'Danish speakers (slowest)', value: 0.47 },
+        { label: 'Our target for a voice agent', value: 1 },
+        { label: 'Where it feels broken', value: 2, hot: true },
+      ],
+      note: 'The first three bars are the average gap, in seconds, between a question and its answer in everyday conversation. The last two are our own working guide, not part of the study.',
+      source: { label: 'Stivers et al., PNAS, 2009', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2705608/' },
+    },
+    { type: 'h2', text: '7 fixes that cut voice AI latency, in order of impact' },
+    { type: 'photo', photo: photos.developerMonitors, caption: 'Most of the delay is fixed in the pipeline, not by buying “a faster AI”.' },
     { type: 'h3', text: '1. Stream everything' },
     {
       type: 'p',
@@ -78,6 +109,7 @@ export const post: Post = {
       type: 'p',
       text: 'Looking up an order or checking a calendar can take a second or more. Have the agent acknowledge first (“Let me check that for you”) and run the lookup while speaking. It is what a person would do, and callers accept it.',
     },
+    { type: 'photo', photo: photos.officeCaller, caption: '“Let me check that for you” buys the lookup a moment. Silence does not.' },
     { type: 'h3', text: '5. Keep services close together' },
     {
       type: 'p',
@@ -104,6 +136,7 @@ export const post: Post = {
       text: 'Log timestamps at every handoff: speech ended, transcript ready, first model token, first audio byte, audio played. Without this, you will guess which stage to fix, and usually guess wrong.',
     },
     { type: 'h2', text: 'How to measure latency properly' },
+    { type: 'photo', photo: photos.mobileCall, caption: 'Test the way customers call: on a mobile network, outside the office.' },
     {
       type: 'list',
       items: [

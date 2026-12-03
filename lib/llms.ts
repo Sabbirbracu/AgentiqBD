@@ -163,7 +163,7 @@ export function buildLlmsFullTxt() {
 
   out.push('## Blog articles', '');
   for (const p of getPosts()) {
-    out.push(`### ${p.title}`, `URL: ${absoluteUrl(`/blog/${p.slug}`)}`, `Topic: ${p.category}. Published: ${p.date}.`, '', p.excerpt, '', 'In short:', ...p.takeaways.map((t) => `- ${t}`), '');
+    out.push(`### ${p.title}`, `URL: ${absoluteUrl(`/blog/${p.slug}`)}`, `Topic: ${p.category}. Published: ${p.date}.`, '', p.excerpt, '', 'Summary:', ...p.takeaways.map((t) => `- ${t}`), '');
     if (p.faq?.length) out.push(...p.faq.flatMap((f) => [`**${f.q}**`, plain(f.a), '']));
   }
 

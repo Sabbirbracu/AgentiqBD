@@ -39,7 +39,7 @@ export type BlogArtId =
 
 /**
  * A real photo (cover or in-article). Register each one in lib/blog/photos.ts with its photographer and page, so the
- * credit under the picture is always right. Files live in public/blog.
+ * licence record is always right. Files live in public/blog.
  */
 export type BlogPhoto = {
   src: string;
@@ -47,7 +47,7 @@ export type BlogPhoto = {
   alt: string;
   width: number;
   height: number;
-  /** Photographer and the photo's page on the source site. */
+  /** Photographer and the photo's page on the source site. Our licence record only; not shown on the site. */
   credit: string;
   creditUrl: string;
   source: string;
@@ -74,7 +74,7 @@ export type Block =
   | { type: 'code'; lang: string; code: string; caption?: string }
   | { type: 'table'; head: string[]; rows: string[][]; caption?: string }
   | { type: 'figure'; art: BlogArtId; caption: string }
-  | { type: 'photo'; photo: BlogPhoto; caption?: string }
+  | { type: 'photo'; photo: BlogPhoto; caption?: string; fit?: 'natural' }
   /** Horizontal bar chart of one measure. `hot` marks the bars the story is about; the rest are grey. */
   | ({ type: 'bars'; unit?: string; prefix?: string; items: { label: string; value: number; hot?: boolean }[] } & Visual)
   /** Big-number infographic, 2 to 4 tiles. */
@@ -101,7 +101,7 @@ export type Post = {
   date: string;
   updated?: string;
   cover: BlogCover;
-  /** "In short" box at the top of the article; also used in llms-full.txt. */
+  /** "Summary" box at the top of the article; also used in llms-full.txt. */
   takeaways: string[];
   /** Service page ids (lib/service-pages.ts) this article supports; shown in the sidebar. */
   services: string[];

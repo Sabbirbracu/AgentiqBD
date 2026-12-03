@@ -1,3 +1,4 @@
+import { photos } from '../photos';
 import type { Post } from '../types';
 
 export const post: Post = {
@@ -17,7 +18,8 @@ export const post: Post = {
     'AI vendor evaluation',
   ],
   date: '2026-11-11',
-  cover: 'vetting',
+  updated: '2026-12-03',
+  cover: photos.clientQuestions,
   takeaways: [
     'A demo proves almost nothing. Ask how the team tests, what happens when the agent is unsure, and what it costs to run.',
     'Insist on ownership: your code repository, your cloud and AI accounts, your data, from day one.',
@@ -34,7 +36,17 @@ export const post: Post = {
       type: 'p',
       text: 'We sell AI development, so we have an obvious interest here. We still think these are the right questions to ask anyone, including us.',
     },
-    { type: 'figure', art: 'vetting', caption: 'Twelve questions, three groups: proof, ownership and how the system behaves when things go wrong.' },
+    {
+      type: 'flow',
+      title: 'How to choose, in four steps',
+      nodes: [
+        { title: 'Ask', text: 'Ask every vendor the same 12 things.' },
+        { title: 'Listen', text: 'Note clear answers and red flags.' },
+        { title: 'Score', text: 'Rate each team from 1 to 5 on five points.' },
+        { title: 'Try', text: 'Pay the best team for one small job first.', hot: true },
+      ],
+      note: 'The twelve questions come in three groups of four: proof, reliability, and ownership and money.',
+    },
     { type: 'h2', text: 'Proof: can they really build it?' },
     { type: 'h3', text: '1. Can you show me something live that you built?' },
     {
@@ -46,6 +58,7 @@ export const post: Post = {
       type: 'p',
       text: 'In many agencies the person who sells is not the person who designs. Find out who makes the technical decisions on your project and make sure you speak to them before signing.',
     },
+    { type: 'photo', photo: photos.codeReview, caption: 'Meet the people who will write the code, not only the person who sells it.' },
     { type: 'h3', text: '3. Would you recommend not using AI for any part of this?' },
     {
       type: 'p',
@@ -62,6 +75,7 @@ export const post: Post = {
       type: 'p',
       text: 'A good answer includes a written set of test scenarios built from real requests, difficult edge cases, grading criteria for facts and actions, and re-running the whole set after every change. If the answer is “we try it a lot”, keep looking. Our approach is described in [how to test an AI agent](/blog/testing-ai-agents-before-go-live).',
     },
+    { type: 'photo', photo: photos.checklist, caption: 'A serious team can show you its list of test scenarios.' },
     { type: 'h3', text: '6. What happens when the AI does not know the answer?' },
     {
       type: 'p',
@@ -77,7 +91,26 @@ export const post: Post = {
       type: 'p',
       text: 'Models change, documents go out of date, integrations break. Ask about logging, alerts and a review routine for flagged conversations. See [monitoring AI agents in production](/blog/monitoring-ai-agents-in-production).',
     },
+    {
+      type: 'compare',
+      title: 'The same four questions, two kinds of answer',
+      left: {
+        title: 'Weak answers',
+        items: ['Testing: “We try it a lot”', 'Unsure: “It always answers correctly”', 'Permissions: “The agent handles everything”', 'After launch: “Call us if something breaks”'],
+      },
+      right: {
+        title: 'Strong answers',
+        items: [
+          'Testing: written scenarios, re-run after every change',
+          'Unsure: it says so, asks, or hands over to a person',
+          'Permissions: limits, approval steps and audit logs',
+          'After launch: logging, alerts and a regular review',
+        ],
+      },
+      note: 'The quotes are examples of what to listen for, not statements from real vendors.',
+    },
     { type: 'h2', text: 'Ownership and money: what are you really buying?' },
+    { type: 'photo', photo: photos.contractSigning, caption: 'Settle ownership, running costs and the exit terms before anyone signs.' },
     { type: 'h3', text: '9. Whose accounts will everything run in?' },
     {
       type: 'p',
@@ -126,6 +159,7 @@ export const post: Post = {
         'Quality of questions they asked you.',
       ],
     },
+    { type: 'figure', art: 'vetting', caption: 'An example scorecard with three made-up vendors. Vendor B earns the small paid pilot.' },
     {
       type: 'p',
       text: 'Then give the best-scoring team a small, paid, clearly scoped first milestone. How they deliver it is the real interview. If you are comparing teams in different countries, our [guide to outsourcing AI development to Bangladesh](/blog/outsourcing-ai-development-to-bangladesh) covers time zones, contracts and IP.',

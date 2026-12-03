@@ -56,21 +56,23 @@ function Bg({ id, tone }: { id: string; tone: 'dark' | 'light' | 'red' }) {
         <pattern id={`${id}-dots`} width="22" height="22" patternUnits="userSpaceOnUse">
           <circle cx="2" cy="2" r="1.2" fill={dot} />
         </pattern>
-        <radialGradient id={`${id}-glow`} cx="92%" cy="100%" r="75%">
+        <radialGradient id={`${id}-glow`} gradientUnits="userSpaceOnUse" cx="0.92" cy="1" r="0.75" gradientTransform="scale(640 400)">
           <stop offset="0" stopColor={glow} />
           <stop offset="1" stopColor={glow} stopOpacity="0" />
         </radialGradient>
       </defs>
-      <rect width="640" height="400" fill={base} />
-      <rect width="640" height="400" fill={`url(#${id}-dots)`} />
-      <rect width="640" height="400" fill={`url(#${id}-glow)`} />
+      {/* Wider than the 640×400 canvas, so the background still fills frames that are not 16:10. */}
+      <rect x="-320" y="-200" width="1280" height="800" fill={base} />
+      <rect x="-320" y="-200" width="1280" height="800" fill={`url(#${id}-dots)`} />
+      <rect x="-320" y="-200" width="1280" height="800" fill={`url(#${id}-glow)`} />
     </>
   );
 }
 
+/** `meet` scales the whole drawing into the frame, so nothing is cropped; Bg covers the spare edges. */
 function Svg({ children }: { children: ReactNode }) {
   return (
-    <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" fill="none" aria-hidden>
+    <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet" className="absolute inset-0 h-full w-full" fill="none" aria-hidden>
       {children}
     </svg>
   );
@@ -881,7 +883,7 @@ function CommerceArt({ id }: { id: string }) {
 
 function RoiArt({ id }: { id: string }) {
   const X = (m: number) => 90 + m * 40;
-  const Y = (v: number) => 320 - v * 0.022;
+  const Y = (v: number) => 320 - v * 0.0092;
   const months = Array.from({ length: 13 }, (_, i) => i);
   const cost = months.map((m) => 2500 + m * 500);
   const value = months.map((m) => m * 2000);
@@ -898,8 +900,8 @@ function RoiArt({ id }: { id: string }) {
       <path d={path(cost)} stroke={INK} strokeWidth="2.4" />
       <path d={path(value)} stroke={RED} strokeWidth="2.6" />
       <circle cx={X(pay)} cy={Y(pay * 2000)} r="7" fill={RED} stroke="#fff" strokeWidth="3" />
-      <rect x={X(pay) + 12} y={Y(pay * 2000) - 44} width="132" height="30" rx="10" fill={INK} />
-      <text x={X(pay) + 78} y={Y(pay * 2000) - 24} textAnchor="middle" fontSize="11.5" className={mono} fill={PAPER}>payback ≈ 1.7 mo</text>
+      <rect x={X(pay) + 12} y={Y(pay * 2000) + 6} width="132" height="26" rx="9" fill={INK} />
+      <text x={X(pay) + 78} y={Y(pay * 2000) + 23} textAnchor="middle" fontSize="11.5" className={mono} fill={PAPER}>payback ≈ 1.7 mo</text>
       <text x={X(12) - 4} y={Y(value[12]) + 4} textAnchor="end" dy="-12" fontSize="12" className={mono} fill={RED}>value</text>
       <text x={X(12) - 4} y={Y(cost[12]) + 22} textAnchor="end" fontSize="12" className={mono} fill={INK}>total cost</text>
       {[0, 3, 6, 9, 12].map((m) => (

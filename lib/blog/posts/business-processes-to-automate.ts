@@ -1,11 +1,12 @@
+import { photos } from '../photos';
 import type { Post } from '../types';
 
 export const post: Post = {
   slug: 'business-processes-to-automate',
-  title: '12 business processes you can automate in 2026 (with real-world examples)',
-  metaTitle: '12 Business Processes to Automate in 2026, With Examples',
+  title: 'Stop paying people to copy and paste: 12 business processes to automate in 2026',
+  metaTitle: '12 Business Processes to Stop Doing by Hand',
   excerpt:
-    'A practical list of business processes that are worth automating now, across sales, operations, finance, HR and support, with what each automation does, the tools it connects and where AI actually helps.',
+    '12 business processes to automate in 2026, from lead follow-up to weekly reports. See which to start with, and when you need AI or just simple rules.',
   category: 'Guides',
   tags: ['Automation', 'Operations', 'AI agents'],
   keywords: [
@@ -17,7 +18,8 @@ export const post: Post = {
     'small business automation',
   ],
   date: '2026-11-06',
-  cover: 'automations',
+  updated: '2026-12-03',
+  cover: photos.thumbBusinessProcesses,
   takeaways: [
     'The best processes to automate are frequent, repetitive, rule-based and currently involve copying data between systems.',
     'Most automations are simple rules connecting tools you already use; AI is the right addition when inputs are free text, documents or conversations.',
@@ -34,7 +36,52 @@ export const post: Post = {
       type: 'p',
       text: 'A quick way to find your own candidates: ask each team which task they would happily never do again. Then check how often it happens and whether the rules are clear. Frequent + clear + boring = automate.',
     },
-    { type: 'figure', art: 'automations', caption: 'Trigger, rules, action: most automations follow the same simple shape.' },
+    { type: 'photo', photo: photos.typingFromPaper, caption: 'Reading from one place and typing into another is the clearest sign of a task to automate.' },
+    { type: 'h2', text: 'Where the working day really goes' },
+    {
+      type: 'p',
+      text: 'When Asana surveyed 9,615 office workers for its 2023 report, they said only a third of the day went to the skilled work they were hired for. Most of it went to “work about work”: chasing updates, meetings and moving between tools.',
+    },
+    {
+      type: 'bars',
+      title: 'How office workers say they spend the day',
+      unit: '%',
+      items: [
+        { label: 'Work about work', value: 58, hot: true },
+        { label: 'Skilled work', value: 33 },
+        { label: 'Strategic work', value: 9 },
+      ],
+      note: 'Six countries, 2023 report. Asana sells work management software. Automation will not remove all of the 58%, but the repetitive part is a good place to look.',
+      source: { label: 'Asana data, reported by Computerworld', href: 'https://www.computerworld.com/article/1620398/unnecessary-meetings-draining-employee-productivity-report.html' },
+    },
+    {
+      type: 'p',
+      text: 'Small business owners feel it too. In a [2026 survey of 1,000 US owners for Adobe Express](https://www.adobe.com/express/learn/blog/survey-small-business-owners-wear-many-hats), the average owner filled five different roles a day and worked more than 200 extra hours a year.',
+    },
+    { type: 'photo', photo: photos.tiredAtComputer, caption: 'Boring, repetitive work is also where tired people make mistakes.' },
+    { type: 'h2', text: 'Which of the 12 should you start with?' },
+    {
+      type: 'matrix',
+      title: 'Effort against payoff for all 12 processes',
+      x: ['Easy to set up', 'Hard to set up'],
+      y: ['Smaller payoff', 'Bigger payoff'],
+      quadrant: 'Start here',
+      points: [
+        { label: 'Lead capture and follow-up', x: 41, y: 88, hot: true },
+        { label: 'Quotes and proposals', x: 56, y: 60 },
+        { label: 'Customer onboarding', x: 38, y: 58, hot: true },
+        { label: 'Order processing', x: 72, y: 90 },
+        { label: 'Inventory alerts', x: 60, y: 38 },
+        { label: 'Appointment reminders', x: 10, y: 70, hot: true },
+        { label: 'Invoice processing', x: 64, y: 76 },
+        { label: 'Payment reminders', x: 20, y: 57, hot: true },
+        { label: 'Expense approvals', x: 38, y: 32 },
+        { label: 'Employee onboarding', x: 48, y: 16 },
+        { label: 'Support triage', x: 82, y: 70 },
+        { label: 'Weekly reporting', x: 28, y: 72, hot: true },
+      ],
+      note: 'Our own view for a typical small business, not survey data. Your order changes with your volume, so score your own list with the method below.',
+    },
     { type: 'h2', text: 'Sales and marketing' },
     { type: 'h3', text: '1. Lead capture and follow-up' },
     {
@@ -52,6 +99,7 @@ export const post: Post = {
       text: 'A signed deal triggers the welcome email, account setup, the kickoff booking and the internal task list. No step depends on someone remembering.',
     },
     { type: 'h2', text: 'Operations' },
+    { type: 'photo', photo: photos.stressedSeller, caption: 'More orders should be good news, not more typing.' },
     { type: 'h3', text: '4. Order processing and status updates' },
     {
       type: 'p',
@@ -116,6 +164,19 @@ export const post: Post = {
       text: 'For a deeper comparison, read [AI agent vs chatbot vs automation](/blog/ai-agent-vs-chatbot-vs-automation).',
     },
     { type: 'h2', text: 'How to choose your first automation' },
+    { type: 'photo', photo: photos.writingList, caption: 'The best list comes from the people who do the work every day.' },
+    {
+      type: 'bars',
+      title: 'What small business owners most want to hand off',
+      unit: '%',
+      items: [
+        { label: 'Bookkeeping and finance', value: 25, hot: true },
+        { label: 'Marketing', value: 21 },
+        { label: 'Social media', value: 18 },
+      ],
+      note: '1,000 US small business owners, April to May 2026.',
+      source: { label: 'Talker Research for Adobe Express', href: 'https://www.adobe.com/express/learn/blog/survey-small-business-owners-wear-many-hats' },
+    },
     {
       type: 'steps',
       items: [

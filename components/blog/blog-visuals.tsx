@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { ArrowDown, ArrowRight, Check, User, X } from 'lucide-react';
-import type { Block, BlogPhoto, VisualSource } from '@/lib/blog';
+import type { Block, VisualSource } from '@/lib/blog';
 import { cn } from '@/lib/utils';
 
 /**
@@ -40,18 +40,6 @@ function Frame({ kind, title, note, source, children }: { kind: string; title: s
   );
 }
 
-export function PhotoCredit({ photo }: { photo: BlogPhoto }) {
-  return (
-    <>
-      Photo:{' '}
-      <a href={photo.creditUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-ink/25 underline-offset-4 hover:text-ink">
-        {photo.credit}
-      </a>{' '}
-      / {photo.source}
-    </>
-  );
-}
-
 export function PhotoBlock({ b }: { b: Of<'photo'> }) {
   return (
     <figure className="my-12">
@@ -61,12 +49,9 @@ export function PhotoBlock({ b }: { b: Of<'photo'> }) {
         width={b.photo.width}
         height={b.photo.height}
         sizes="(min-width: 1280px) 720px, 100vw"
-        className="aspect-[16/10] w-full rounded-2xl border border-ink/10 object-cover"
+        className={b.fit === 'natural' ? 'h-auto w-full rounded-2xl border border-ink/10' : 'aspect-[16/10] w-full rounded-2xl border border-ink/10 object-cover'}
       />
-      <figcaption className="mt-3 text-[13.5px] leading-relaxed text-ink/55">
-        {b.caption ? `${b.caption} ` : ''}
-        <PhotoCredit photo={b.photo} />
-      </figcaption>
+      {b.caption && <figcaption className="mt-3 text-[13.5px] leading-relaxed text-ink/55">{b.caption}</figcaption>}
     </figure>
   );
 }

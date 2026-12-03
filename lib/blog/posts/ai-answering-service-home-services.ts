@@ -1,9 +1,10 @@
+import { photos } from '../photos';
 import type { Post } from '../types';
 
 export const post: Post = {
   slug: 'ai-answering-service-home-services',
-  title: 'AI answering service for HVAC, plumbing and electrical businesses: book more jobs without missing calls',
-  metaTitle: 'AI Answering Service for HVAC & Plumbing: A Practical Guide',
+  title: 'AI answering service for HVAC, plumbing and electrical companies: how it works',
+  metaTitle: 'AI Answering Service for HVAC & Plumbing: How It Works',
   excerpt:
     'For home service businesses, a missed call is often a lost job. How an AI answering service handles after-hours calls, emergencies and job booking for HVAC, plumbing and electrical companies, and where it must hand over to a person.',
   category: 'Guides',
@@ -18,7 +19,8 @@ export const post: Post = {
     'virtual receptionist for plumbing company',
   ],
   date: '2026-11-22',
-  cover: 'phone',
+  updated: '2026-12-03',
+  cover: photos.electricianHardHat,
   takeaways: [
     'Home service calls arrive when crews are on jobs, driving or off for the night, which is exactly when calls go unanswered and customers ring the next company.',
     'An AI answering service picks up every call, captures the job details, books into open slots and sends true emergencies straight to the on-call technician.',
@@ -35,6 +37,25 @@ export const post: Post = {
       type: 'p',
       text: 'A homeowner with no heat or a burst pipe does not leave a voicemail and wait. They call the next company on the search results. That is the case for answering every call. This guide covers what a good setup looks like, built for trades rather than a generic receptionist. For the general version, see [AI receptionist for small business](/blog/ai-receptionist-small-business).',
     },
+    { type: 'photo', photo: photos.hvacTechnician, caption: 'A technician in the middle of a repair cannot pick up the phone.' },
+    { type: 'h2', text: 'How an AI answering service works, step by step' },
+    {
+      type: 'flow',
+      title: 'From the first ring to a booked job',
+      nodes: [
+        { title: 'Customer calls', text: 'Day, night or weekend, even when several people call at once.' },
+        { title: 'AI answers', text: 'It greets the caller with your company name and says it is an AI assistant.' },
+        { title: 'Safety check', text: 'Gas, burning smells or sparking go straight to your fixed safety script.' },
+        { title: 'Job details', text: 'Name, address, phone number and the problem in the caller’s own words.' },
+        { title: 'Your rules decide', text: 'Emergency, regular job or something else, as you defined them.', hot: true },
+      ],
+      outcomes: [
+        { when: 'Emergency', then: 'The on-call technician is called or texted immediately.', hot: true },
+        { when: 'Regular job', then: 'An open slot is booked, or a callback window is promised.' },
+        { when: 'Anything else', then: 'Your approved answer is given, or a message is taken.' },
+      ],
+      note: 'After the call, your office gets a written summary.',
+    },
     { type: 'h2', text: 'What the AI handles on a typical call' },
     {
       type: 'table',
@@ -49,12 +70,12 @@ export const post: Post = {
         ['Sales calls and spam', 'Takes a message or ends the call, so they do not interrupt the office'],
       ],
     },
-    { type: 'figure', art: 'phone', caption: 'Every call answered: emergencies go to the on-call tech, routine jobs go on the schedule.' },
     { type: 'h2', text: 'Emergency and safety calls need fixed rules' },
     {
       type: 'p',
       text: 'This is the part to get right before anything else. The AI should never decide on its own whether a situation is safe. You write the rules; it follows them word for word.',
     },
+    { type: 'photo', photo: photos.panelTest, caption: 'Electrical faults are for a trained technician to judge, never for the AI.' },
     {
       type: 'list',
       items: [
@@ -75,6 +96,7 @@ export const post: Post = {
       type: 'p',
       text: 'An AI that only takes messages helps. One that books directly into your schedule helps much more. Most home service companies run on field service software, such as ServiceTitan, Housecall Pro or Jobber, or a shared calendar. The AI can check availability and create jobs where the software offers an API or integration access; some platforms require partner approval, so check this early.',
     },
+    { type: 'photo', photo: photos.scheduleLaptop, caption: 'The AI can only offer real open slots if it can see your schedule.' },
     {
       type: 'table',
       head: ['Setup', 'What the AI can do'],
@@ -97,6 +119,7 @@ export const post: Post = {
       ],
     },
     { type: 'h2', text: 'AI answering service vs a human answering service' },
+    { type: 'photo', photo: photos.officePhone, caption: 'People remain the better choice for difficult or emotional calls.' },
     {
       type: 'table',
       head: ['', 'Human answering service', 'AI answering service'],

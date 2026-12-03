@@ -1,11 +1,12 @@
+import { photos } from '../photos';
 import type { Post } from '../types';
 
 export const post: Post = {
   slug: 'agentic-commerce-ai-shopping-agents',
-  title: 'Agentic commerce: how to get your online store ready for AI shopping agents',
-  metaTitle: 'Agentic Commerce: Get Your Store Ready for AI Shopping Agents',
+  title: 'Your next customer isn’t human. Is your store ready for AI shopping agents?',
+  metaTitle: 'Agentic Commerce: Your Next Buyer Isn’t Human',
   excerpt:
-    'Shoppers are starting to ask AI assistants to find and buy products for them. What agentic commerce is, how AI agents choose a store, and a practical readiness checklist for online sellers.',
+    'Agentic commerce means AI agents find, compare and buy for shoppers. See how they pick a store, and use this 7-point checklist so yours isn’t skipped.',
   category: 'Strategy',
   tags: ['E-commerce', 'AI agents', 'AEO'],
   keywords: [
@@ -17,7 +18,8 @@ export const post: Post = {
     'optimize store for AI assistants',
   ],
   date: '2026-11-09',
-  cover: 'commerce',
+  updated: '2026-12-03',
+  cover: photos.thumbAgenticCommerce,
   takeaways: [
     'Agentic commerce means an AI agent searches, compares and sometimes completes a purchase on a shopper’s behalf.',
     'Agents choose stores they can read reliably: complete product data, live stock and price, and clear shipping and return policies.',
@@ -34,7 +36,25 @@ export const post: Post = {
       type: 'p',
       text: 'For a store owner, that changes who your first visitor is. Before a human sees your product page, an agent may have read it, judged it, and decided whether to show it at all. Stores that are easy for machines to understand get recommended. Stores that are vague, slow or inconsistent get skipped.',
     },
-    { type: 'figure', art: 'commerce', caption: 'The agent reads your catalogue, stock and policies before the shopper ever sees your store.' },
+    { type: 'photo', photo: photos.robotStreet, caption: 'The new shopper does not walk past your window. It reads your product data.' },
+    { type: 'h2', text: 'The numbers: AI is already sending buyers' },
+    {
+      type: 'p',
+      text: 'This shift is measurable. Adobe, which tracks visits to US retail sites, reported that [traffic from AI tools grew 693% in the 2025 holiday season](https://news.adobe.com/news/2026/01/adobe-holiday-shopping-season), from a small base. On Black Friday 2026 it doubled again, and those visitors were far more likely to buy than everyone else.',
+    },
+    {
+      type: 'bars',
+      title: 'How much better AI visitors converted than other visitors',
+      unit: '%',
+      items: [
+        { label: 'Cyber Monday 2025', value: 17 },
+        { label: 'Black Friday 2025', value: 38 },
+        { label: 'Black Friday 2026', value: 68, hot: true },
+        { label: 'Cyber Monday 2026', value: 72, hot: true },
+      ],
+      note: 'US retail sites, Adobe Analytics. These are people who clicked a link in an AI tool, so it shows AI choosing the store. The person still did the buying.',
+      source: { label: 'CMSWire', href: 'https://www.cmswire.com/digital-experience/who-won-black-friday-conversions-ai-in-a-landslide/' },
+    },
     { type: 'h2', text: 'How does an AI shopping agent choose a store?' },
     {
       type: 'p',
@@ -50,7 +70,19 @@ export const post: Post = {
         '**A checkout it can complete.** A supported agent checkout or, at minimum, a fast, simple checkout without surprises.',
       ],
     },
+    {
+      type: 'flow',
+      title: 'From one sentence to an order',
+      nodes: [
+        { title: 'Shopper asks', text: '“Waterproof trail shoes under $120, in Toronto by Friday.”' },
+        { title: 'Agent searches', text: 'It reads product data, feeds and pages from many stores.' },
+        { title: 'Agent compares', text: 'Price, stock, delivery time, returns and reviews.' },
+        { title: 'Agent picks a store', text: 'Missing or conflicting data is a reason to skip yours.', hot: true },
+        { title: 'Shopper approves', text: 'The order is placed, in the assistant or in your checkout.' },
+      ],
+    },
     { type: 'h2', text: 'The protocols behind agent checkout' },
+    { type: 'photo', photo: photos.phoneAndCard, caption: 'Typing in card details is the step agent checkout is designed to remove.' },
     {
       type: 'p',
       text: 'For an agent to buy on someone’s behalf, the store, the agent and the payment provider must agree on how an order is created and paid for, without exposing the shopper’s card details. Several open standards are competing to define that:',
@@ -69,7 +101,25 @@ export const post: Post = {
       type: 'p',
       text: 'You do not need to pick a winner now. Large platforms and payment providers are adding support so merchants can switch it on, and the groundwork underneath is the same for all of them. If MCP is new to you, read [what is MCP](/blog/what-is-mcp-model-context-protocol).',
     },
-    { type: 'h2', text: 'Readiness checklist for online stores' },
+    { type: 'h2', text: 'The 7-point readiness checklist for online stores' },
+    {
+      type: 'p',
+      text: 'Most stores have a gap here. When Adobe checked how much of US retail pages AI models can read, product pages, the ones that matter most, scored lowest.',
+    },
+    {
+      type: 'bars',
+      title: 'How much of a store’s pages AI can read',
+      unit: '%',
+      items: [
+        { label: 'Returns and exchanges', value: 82 },
+        { label: 'FAQ', value: 80 },
+        { label: 'Homepage', value: 75 },
+        { label: 'Category pages', value: 74 },
+        { label: 'Product pages', value: 66, hot: true },
+      ],
+      note: 'Average scores for US retail websites, April 2026.',
+      source: { label: 'Adobe', href: 'https://business.adobe.com/blog/ai-traffic-surge-retail-sites-not-machine-readable' },
+    },
     {
       type: 'table',
       head: ['Area', 'What good looks like', 'Quick check'],
@@ -90,6 +140,7 @@ export const post: Post = {
       text: 'Everything on the checklist helps humans and classic search too: rich results, fewer abandoned carts and fewer “where is my order” messages. Agentic commerce is one more reason to do work that was already worth doing.',
     },
     { type: 'h2', text: 'Being found by AI assistants (AEO for products)' },
+    { type: 'photo', photo: photos.phoneInStore, caption: 'Even inside a shop, people ask their phone which product to buy.' },
     {
       type: 'p',
       text: 'Before an agent buys, an assistant recommends. Answer engine optimisation for a store means making your products and your brand easy to cite:',
@@ -109,6 +160,7 @@ export const post: Post = {
       text: 'Agentic commerce is not only about outside agents visiting you. The same technology can run inside your store: a support agent that answers “where is my order” from the courier API, a product-finder that asks two questions and recommends the right item, or an automation that flags stock running low before a campaign. We cover the safe way to let an agent take actions in [guardrails for AI agents](/blog/ai-agent-guardrails).',
     },
     { type: 'h2', text: 'Where to start' },
+    { type: 'photo', photo: photos.shopOwnerLaptop, caption: 'Start with your ten best sellers, not the whole catalogue.' },
     {
       type: 'steps',
       items: [

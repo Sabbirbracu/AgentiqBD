@@ -1,7 +1,8 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import {
   ArrowUpRight,
@@ -22,9 +23,6 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { Logo } from '@/components/brand/logo';
-import { moreArt, moreArtDark } from '@/components/brand/more-art';
-import { packageArt } from '@/components/brand/package-art';
-import { serviceMenuArt } from '@/components/brand/service-menu-art';
 import { serviceIcons } from '@/components/brand/service-icons';
 import { coreServices, moreMenu, packages, site } from '@/lib/content';
 import { cn } from '@/lib/utils';
@@ -58,8 +56,8 @@ type PreviewItem = {
   description: string;
   tags: readonly string[];
   Icon: LucideIcon;
-  art: ReactNode;
-  dark: boolean;
+  /** 16:9 thumbnail in public/menu. Built by `Brand Graphics/Menu Thumbnails/build.py`; the words live in that file. */
+  thumb: string;
   /** Where the row links. Without it the row is "coming soon": hoverable for the preview, not clickable. */
   href?: string;
   /** Packages only: who it is for, and a CTA overriding the menu's. Prices stay off the menu (owner's call). */
@@ -84,8 +82,7 @@ const serviceItems: PreviewItem[] = menuServices.map((s) => ({
   description: s.description,
   tags: s.tags,
   Icon: serviceIcons[s.id],
-  art: serviceMenuArt[s.id]?.(),
-  dark: true,
+  thumb: `/menu/services-${s.id}.jpg`,
   href: `/services/${s.id}`,
 }));
 
@@ -96,8 +93,7 @@ const packageItems: PreviewItem[] = packages.map((p) => ({
   description: p.description,
   tags: p.tags,
   Icon: packageIcons[p.id],
-  art: packageArt[p.id]?.(),
-  dark: true,
+  thumb: `/menu/packages-${p.id}.jpg`,
   href: `/packages/${p.id}`,
   featured: p.free,
   audience: p.audience,
@@ -111,14 +107,28 @@ const moreItems: PreviewItem[] = moreMenu.map((m) => ({
   description: m.description,
   tags: m.tags,
   Icon: moreIcons[m.id],
-  art: moreArt[m.id]?.(),
-  dark: moreArtDark[m.id] ?? false,
+  thumb: `/menu/more-${m.id}.jpg`,
   href: moreHref(m.href),
 }));
 
 /** Brand gradient behind the mega menus: near-black with warm orange light from the corners. Fully opaque, so text stays readable. */
 const panelBg =
   'bg-ink [background-image:radial-gradient(60%_85%_at_100%_100%,rgba(232,79,61,0.34),transparent_70%),radial-gradient(45%_60%_at_0%_0%,rgba(232,79,61,0.12),transparent_70%)]';
+
+const thumbSizes = '620px';
+
+function ThumbFrame({ href, onNavigate, children }: { href?: string; onNavigate: () => void; children: React.ReactNode }) {
+  const cls = 'group/thumb relative mt-5 block aspect-video w-full overflow-hidden rounded-2xl border border-white/10 bg-[#141416]';
+  return href ? (
+    <a href={href} onClick={onNavigate} tabIndex={-1} aria-hidden className={cls}>
+      {children}
+    </a>
+  ) : (
+    <div aria-hidden className={cls}>
+      {children}
+    </div>
+  );
+}
 
 /** Two-pane mega menu: the list on the left, a live preview with a graphic on the right. */
 function PreviewMenu({
@@ -158,6 +168,8 @@ function PreviewMenu({
         'grid grid-cols-[1fr_1.05fr] border border-white/10 p-2 text-paper shadow-[0_40px_90px_-30px_rgba(0,0,0,0.7)]',
         panelBg,
         attached ? 'rounded-b-[28px] rounded-t-none border-t-0' : 'rounded-[28px]',
+        // Package descriptions differ in length; a fixed floor keeps the panel from growing and shrinking between rows.
+        items.some((i) => i.audience) && 'min-h-[590px]',
       )}
     >
       <div className="flex flex-col p-3">
@@ -214,6 +226,12 @@ function PreviewMenu({
 
       <div className="flex flex-col rounded-[22px] border border-white/10 bg-ink/50 p-6 backdrop-blur-sm">
         <p className="eyebrow text-paper/50">{previewLabel}</p>
+        {/* Loads the menu's other thumbnails once it opens, so moving down the list swaps pictures without a blank frame. */}
+        <div aria-hidden className="pointer-events-none absolute h-px w-px overflow-hidden opacity-0">
+          {items.map((it) => (
+            <Image key={it.id} src={it.thumb} alt="" width={1280} height={720} sizes={thumbSizes} loading="eager" />
+          ))}
+        </div>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={cur.id}
@@ -237,15 +255,17 @@ function PreviewMenu({
               </p>
             )}
 
-            <div
-              aria-hidden
-              className={cn(
-                'mt-5 flex min-h-[212px] flex-1 items-center justify-center overflow-hidden rounded-2xl border p-3',
-                cur.dark ? 'border-white/10 bg-[#141416] text-paper' : 'border-black/5 bg-paper text-ink',
-              )}
-            >
-              <div className="w-full">{cur.art}</div>
-            </div>
+            {/* The title and link beside it say the same thing, so the picture is decorative and skipped by keyboards. */}
+            <ThumbFrame href={cur.href} onNavigate={onNavigate}>
+              <Image
+                src={cur.thumb}
+                alt=""
+                fill
+                sizes={thumbSizes}
+                loading="eager"
+                className="object-cover transition-transform duration-500 group-hover/thumb:scale-[1.03]"
+              />
+            </ThumbFrame>
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
               <ul className="flex flex-wrap gap-1.5">
