@@ -1,8 +1,8 @@
 /**
  * Privacy policy and terms & conditions, rendered by components/sections/legal-page.tsx.
  *
- * Written on 2026-10-30 from what the site and business actually do: no forms, no analytics or tracking cookies,
- * enquiries by email / WhatsApp / phone / booking link, hosting on our own server, prices from lib/package-pages.ts.
+ * Written on 2026-10-30 from what the site and business actually do: no analytics or tracking cookies, enquiries by
+ * email / WhatsApp / phone / booking link, one form (the partner application on /partners, emailed via Resend since 2026-12-04), hosting on our own server, prices from lib/package-pages.ts.
  * Business policies the owner has not set yet are written as "stated in your quote" instead of a number.
  *
  * TODO(owner): have a lawyer in Bangladesh review both documents, add the registered legal name and trade licence
@@ -38,7 +38,7 @@ export const privacyPolicy: LegalDoc = {
   description:
     'How Agentiq BD collects, uses, shares and protects personal information when you visit agentiqbd.com, contact us, book a call or work with us.',
   effective: '2026-10-30',
-  updated: '2026-11-25',
+  updated: '2026-12-04',
   intro:
     'This policy explains what personal information Agentiq BD collects, why we collect it, who we share it with and the choices you have. It covers our website at agentiqbd.com, enquiries, discovery calls, the free AI Business Audit and the projects we deliver for clients.',
   summary: [
@@ -71,6 +71,7 @@ export const privacyPolicy: LegalDoc = {
           ],
         },
         'Job applications. If you apply for a role, we receive your CV, your note and anything else you send, such as work samples or a voice or video recording. We use these only to assess your application.',
+        'Partner applications. If you apply through the form on our partner page, we receive the answers you enter: your name, email address, country, and optionally your company, phone or WhatsApp number, website, the services your clients ask for and your message. The form sends them to us by email through our email delivery provider, Resend. Our website does not store them. We use them to assess your application and reply to you.',
         'Bookings. If you book a discovery call through our scheduling link, the scheduling provider shares your name, email address, the time you chose and any answers you give with us.',
         'Information collected automatically. Like almost every website, our server records basic technical details for each request: IP address, browser and device type, the page requested, the referring page, and the date and time. We use these logs to keep the site secure and to fix problems, not to build profiles of visitors.',
         // TODO(owner): confirm this matches how outreach is done.
@@ -83,6 +84,7 @@ export const privacyPolicy: LegalDoc = {
       title: 'Cookies and analytics',
       body: [
         'This website does not set advertising or analytics cookies and does not use tracking pixels. Fonts and images are served from our own server.',
+        'The partner application form keeps your unfinished answers in your own browser (local storage), so you do not lose them if you leave the page. They stay on your device until you submit the form, which clears them, and you can remove them at any time by clearing your browser data.',
         'If we add analytics in the future, we will update this policy first and, where the law requires it, ask for your consent.',
         'When you follow a link to another service, such as WhatsApp, our scheduling provider or our social media pages, that service may set its own cookies under its own privacy policy.',
       ],
@@ -145,7 +147,7 @@ export const privacyPolicy: LegalDoc = {
         'We do not sell or rent personal information. We share it only with:',
         {
           list: [
-            'service providers that help us run the business, such as our hosting provider, email provider, scheduling provider, messaging services and banks or payment services, each only for the job they do for us',
+            'service providers that help us run the business, such as our hosting provider, email provider and email delivery service (Resend, which delivers partner applications to us), scheduling provider, messaging services and banks or payment services, each only for the job they do for us',
             'outside services used in a client project, as agreed with that client',
             'professional advisers such as accountants and lawyers, under a duty of confidentiality',
             'public authorities, when the law requires it or to protect our rights, our clients or the public',

@@ -24,7 +24,7 @@ import {
 } from 'lucide-react';
 import { Logo } from '@/components/brand/logo';
 import { serviceIcons } from '@/components/brand/service-icons';
-import { coreServices, moreMenu, packages, site } from '@/lib/content';
+import { coreServices, moreMenu, packages } from '@/lib/content';
 import { cn } from '@/lib/utils';
 
 type MenuId = 'services' | 'packages' | 'more';
@@ -46,8 +46,7 @@ const moreIcons: Record<string, LucideIcon> = {
   products: Package,
 };
 
-const partnerMail = `mailto:${site.email}?subject=${encodeURIComponent('Partnership enquiry')}`;
-const moreHref = (href?: string) => (href === 'partner' ? partnerMail : href);
+const moreHref = (href?: string) => href;
 
 type PreviewItem = {
   id: string;

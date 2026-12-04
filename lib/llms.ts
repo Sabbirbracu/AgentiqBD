@@ -62,6 +62,7 @@ export function buildLlmsTxt() {
     `- [Home](${absoluteUrl('/')}): overview, FAQ and contact options`,
     `- [Services hub](${absoluteUrl('/services')})`,
     `- [Packages & pricing](${absoluteUrl('/packages')})`,
+    `- [Become a partner](${absoluteUrl('/partners')}): partner programme for agencies, consultants and technology companies (refer, co-deliver or white-label)`,
     `- [Careers](${absoluteUrl('/careers')}): open roles, salary ranges and how to apply`,
     `- [Privacy policy](${absoluteUrl('/privacy')})`,
     `- [Terms & conditions](${absoluteUrl('/terms')})`,

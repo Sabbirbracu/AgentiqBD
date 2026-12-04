@@ -372,7 +372,7 @@ export const moreMenu = [
     text: 'Agencies, consultants and technology partners',
     description: 'For agencies, consultants and technology providers who want to build and deliver with us.',
     tags: ['Agencies', 'Consultants', 'Technology'],
-    href: 'partner',
+    href: '/partners',
   },
   {
     id: 'blog',

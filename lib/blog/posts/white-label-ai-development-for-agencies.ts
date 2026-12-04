@@ -130,7 +130,7 @@ export const post: Post = {
       type: 'callout',
       tone: 'tip',
       title: 'Talk to us about a partnership',
-      text: 'We are an AI and software engineering company in Dhaka, and we welcome enquiries from agencies, consultants and technology providers. Email us at [sales@agentiqbd.com](mailto:sales@agentiqbd.com?subject=Partnership%20enquiry) with what your clients are asking for. You will talk to the engineer who would build it, and terms are agreed project by project.',
+      text: 'We are an AI and software engineering company in Dhaka, and we welcome enquiries from agencies, consultants and technology providers. [Apply on our partner page](/partners) or email [sales@agentiqbd.com](mailto:sales@agentiqbd.com?subject=Partnership%20enquiry) with what your clients are asking for. You will talk to the engineer who would build it, and terms are agreed project by project.',
     },
   ],
   faq: [

@@ -3,8 +3,7 @@ import { Logo } from '@/components/brand/logo';
 import { SocialIcon } from '@/components/ui/social-icon';
 import { coreServices, navLinks, packages, site } from '@/lib/content';
 
-const partnerHref = `mailto:${site.email}?subject=${encodeURIComponent('Partnership enquiry')}`;
-const companyLinks = [...navLinks, { label: 'Blog', href: '/blog' }, { label: 'Become a partner', href: partnerHref }, { label: 'Careers', href: '/careers' }];
+const companyLinks = [...navLinks, { label: 'Blog', href: '/blog' }, { label: 'Become a partner', href: '/partners' }, { label: 'Careers', href: '/careers' }];
 
 export function Footer() {
   return (

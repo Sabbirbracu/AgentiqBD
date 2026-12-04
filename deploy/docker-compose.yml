@@ -16,6 +16,13 @@ services:
     restart: unless-stopped
     expose:
       - "3000"
+
+    # Runtime secrets come from /opt/agentiqbd/.env on the VPS (never committed; the
+    # deploy workflow does not touch that file). See .env.example for the keys.
+    environment:
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      RESEND_FROM: ${RESEND_FROM:-Agentiq BD Website <noreply@agentiqbd.com>}
+      PARTNER_INBOX: ${PARTNER_INBOX:-sales@agentiqbd.com}
     networks:
       - edge
 

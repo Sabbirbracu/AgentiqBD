@@ -16,7 +16,7 @@ export const absoluteUrl = (path = '/') => new URL(path, site.url).toString();
  * Date the sitemap reports as "last modified". Search engines ignore lastmod when it is always "today", so
  * bump this only when page content really changes.
  */
-export const contentUpdated = '2026-11-25';
+export const contentUpdated = '2026-12-04';
 
 /**
  * Every public, indexable route. /brand/* is internal and is excluded here and in robots.ts. A function, so scheduled
@@ -36,6 +36,7 @@ export const sitemapRoutes = (): { path: string; priority: number; lastModified?
   { path: '/agenticore', priority: 0.6 },
   { path: '/ai-employees', priority: 0.6 },
   { path: '/workflows', priority: 0.5 },
+  { path: '/partners', priority: 0.7 },
   { path: '/careers', priority: 0.6 },
   ...jobs.filter((j) => j.open).map((j) => ({ path: `/careers/${j.id}`, priority: 0.6, lastModified: j.datePosted })),
   { path: '/privacy', priority: 0.2 },
