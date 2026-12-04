@@ -679,13 +679,15 @@ function Faq({ pkg, items, related, tone }: { pkg: Pkg; items: { q: string; a: s
 
 /** Cards for packages, each with its menu thumbnail (public/menu, built by Brand Graphics/Menu Thumbnails/build.py), price and timeline. */
 export function PackageCards({ items, className }: { items: Pkg[]; className?: string }) {
+  // Cards share row tracks through CSS subgrid, so the title, summary
+  // and link line up across a row whatever the text length.
   return (
     <ul className={cn('grid gap-5 md:grid-cols-2', items.length % 3 === 0 && 'lg:grid-cols-3', className)}>
       {items.map((p, i) => (
-        <Reveal key={p.id} as="li" delay={i * 0.06} className="min-w-0">
+        <Reveal key={p.id} as="li" delay={i * 0.06} className="row-span-4 grid min-w-0 grid-rows-subgrid gap-0">
           <Link
             href={`/packages/${p.id}`}
-            className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-ink/10 bg-paper-50 transition-colors hover:border-ink/25"
+            className="group row-span-4 grid grid-rows-subgrid gap-0 overflow-hidden rounded-[22px] border border-ink/10 bg-paper-50 transition-colors hover:border-ink/25"
           >
             <div aria-hidden className="relative aspect-video overflow-hidden bg-ink">
               <Image
@@ -696,18 +698,12 @@ export function PackageCards({ items, className }: { items: Pkg[]; className?: s
                 className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </div>
-            <div className="flex flex-1 flex-col p-6 sm:p-7">
-              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider">
-                <span className={cn('rounded-full px-2.5 py-1', p.free ? 'bg-signal text-paper' : 'bg-ink/[0.06] text-ink/70')}>{p.price}</span>
-                <span className="rounded-full bg-ink/[0.06] px-2.5 py-1 text-ink/70">{p.timeline}</span>
-              </div>
-              <h3 className="display mt-4 text-xl font-semibold">{p.title}</h3>
-              <p className="mt-2 flex-1 text-pretty text-[15px] leading-relaxed text-ink/60">{p.short}</p>
-              <span className="mt-5 inline-flex items-center gap-2 text-[15px] font-medium text-signal">
-                View package
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
-              </span>
-            </div>
+            <h3 className="display px-6 pt-6 text-xl font-semibold sm:px-7 sm:pt-7">{p.title}</h3>
+            <p className="px-6 pt-2 text-pretty text-[15px] leading-relaxed text-ink/60 sm:px-7">{p.short}</p>
+            <span className="inline-flex items-center gap-2 self-end px-6 pb-6 pt-5 text-[15px] font-medium text-signal sm:px-7 sm:pb-7">
+              View package
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+            </span>
           </Link>
         </Reveal>
       ))}
