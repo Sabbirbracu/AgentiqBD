@@ -708,7 +708,7 @@ function ClosingCta({ core }: { core: Core }) {
               Not sure where to start?{' '}
               <a
                 href={site.auditUrl || auditMail}
-                {...(site.auditUrl ? external : {})}
+                {...(site.auditUrl.startsWith('http') ? external : {})}
                 className="inline-flex items-center gap-1.5 text-paper/75 underline-offset-4 hover:text-paper hover:underline"
               >
                 <ScanSearch className="h-3.5 w-3.5" aria-hidden />

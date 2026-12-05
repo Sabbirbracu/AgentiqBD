@@ -16,8 +16,8 @@ export const site = {
   /** International format, digits only (01304867542 → +880 1304 867542). */
   whatsapp: '8801304867542',
   bookingUrl: 'https://calendly.com/sabbirahmad653/agentiqbd-discovery-call',
-  /** TODO(owner): link for the "AI Business Audit" button (a booking page or form). Empty → opens a pre-filled email to `email`. */
-  auditUrl: '',
+  /** Where every "AI Business Audit" button goes: the booking form on the audit page (lib/audit-booking.ts). Empty → a pre-filled email to `email`. */
+  auditUrl: '/packages/audit#book',
   /** TODO(owner): PLACEHOLDER links ('#') — replace with the real profile URLs. */
   social: [
     { label: 'Facebook', kind: 'facebook', href: 'https://www.facebook.com/agentiqbd/' },

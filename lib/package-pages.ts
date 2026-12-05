@@ -250,6 +250,14 @@ export const packagePages: PackagePage[] = [
       },
       { q: 'Is the audit really free?', a: 'Yes. There is no fee and no obligation to work with us afterwards. You keep the assessment and the roadmap.' },
       {
+        q: 'Is my business information kept private?',
+        a: 'Yes. What you share in the booking form and on the call is used only to prepare your audit. We never sell it or pass it on, we do not use it to train AI models, and we delete it if you ask.',
+      },
+      {
+        q: 'Can we meet in person?',
+        a: 'If your business is in Bangladesh, you can choose an online call or an in-person meeting when you book. Businesses outside Bangladesh meet us online.',
+      },
+      {
         q: 'When does the 48 hours start?',
         a: 'After the discovery discussion, once we have received the information we need, such as examples of the processes and the tools you use.',
       },

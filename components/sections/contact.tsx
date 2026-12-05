@@ -56,7 +56,7 @@ export function Contact() {
                 </a>
                 <a
                   href={auditHref}
-                  {...(site.auditUrl ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  {...(site.auditUrl.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   className={`${btn} border border-white/25 text-paper hover:border-white/60 hover:bg-white/5`}
                 >
                   <ScanSearch className="h-[18px] w-[18px]" />

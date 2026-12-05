@@ -20,21 +20,24 @@ import {
 import type { ReactNode } from 'react';
 import { Footer } from '@/components/sections/footer';
 import { Navbar } from '@/components/sections/navbar';
-import { CtaButtons, Section, auditMail, bookingMail, emphasize, external, whatsappHref } from '@/components/sections/service-landing';
+import { AuditBookingSection } from '@/components/sections/audit-booking-section';
+import { CtaButtons, Section, bookingMail, emphasize, external, whatsappHref } from '@/components/sections/service-landing';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { coreServices, packages, projects, site } from '@/lib/content';
 import type { Heading, PackagePage, Scene } from '@/lib/package-pages';
 import { promises } from '@/lib/package-pages';
+import { bookAnchor } from '@/lib/audit-booking';
 import { cn } from '@/lib/utils';
 
 export type Pkg = (typeof packages)[number];
 
 const pkgById = (id: string) => packages.find((p) => p.id === id);
+/** Only used on the free audit page, so it jumps to the booking form further down the same page. */
 const auditCta = {
-  label: 'Get your free audit',
-  href: site.auditUrl || auditMail,
-  external: Boolean(site.auditUrl),
+  label: 'Book your free audit',
+  href: `#${bookAnchor}`,
+  external: false,
 };
 const promiseIcons: LucideIcon[] = [ShieldCheck, Eye, Handshake, LifeBuoy];
 /** Each card in the stack steps right a little further, so the deck reads as cards laid over one another. */
@@ -72,6 +75,7 @@ function Hero({ pkg, page }: { pkg: Pkg; page: PackagePage }) {
     ['deliverables', 'What you get'],
     ['pricing', pkg.free ? 'Timeline' : 'Price & timeline'],
     ['how', 'How it works'],
+    ...(pkg.free ? [[bookAnchor, 'Book']] : []),
     ['faq', 'FAQ'],
   ];
   return (
@@ -251,7 +255,7 @@ function Audience({ pkg, page }: { pkg: Pkg; page: PackagePage }) {
             {...(pkg.free ? (auditCta.external ? external : {}) : site.bookingUrl ? external : {})}
             className="group relative mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-signal px-5 py-2.5 text-[15px] font-medium text-paper transition-colors hover:bg-signal-600"
           >
-            {pkg.free ? 'Get your free audit' : 'Talk it through'}
+            {pkg.free ? 'Book your free audit' : 'Talk it through'}
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
           </a>
         </Reveal>
@@ -783,8 +787,9 @@ export function PackageLandingPage({ pkg, page }: { pkg: Pkg; page: PackagePage 
         <Proof page={page} />
         <Pricing pkg={pkg} page={page} tone={tone(0)} />
         <Steps page={page} tone={tone(1)} />
-        <Faq pkg={pkg} items={page.faqs} related={page.relatedServices} tone={tone(2)} />
-        <OtherPackages pkg={pkg} tone={tone(3)} />
+        {pkg.free && <AuditBookingSection tone={tone(2)} />}
+        <Faq pkg={pkg} items={page.faqs} related={page.relatedServices} tone={tone(pkg.free ? 3 : 2)} />
+        <OtherPackages pkg={pkg} tone={tone(pkg.free ? 4 : 3)} />
         <ClosingCta pkg={pkg} />
       </main>
       <Footer />

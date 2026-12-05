@@ -17,7 +17,8 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { ChoiceCard, FieldError, Pill, TextArea, TextField } from '@/components/forms/form-ui';
 import {
   applicationMailto,
   applicationWhatsApp,
@@ -358,6 +359,7 @@ export function PartnerApply() {
                       value={a.clients}
                       onChange={(v) => set('clients', v)}
                       field="clients"
+                      className="sm:col-span-2"
                       placeholder="e.g. clinics and retailers in the UK, garment factories in Dhaka"
                     />
 
@@ -453,161 +455,6 @@ function StepHeading({ index }: { index: number }) {
       </h3>
       <p className="mt-1.5 text-ink/55">{s.hint}.</p>
     </div>
-  );
-}
-
-function ChoiceCard({
-  name,
-  checked,
-  onChange,
-  children,
-  dataField,
-  invalid,
-}: {
-  name: string;
-  checked: boolean;
-  onChange: () => void;
-  children: ReactNode;
-  dataField?: string;
-  invalid?: boolean;
-}) {
-  return (
-    <label
-      className={cn(
-        'relative flex cursor-pointer items-center gap-3.5 rounded-2xl border p-3.5 transition-all has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal/50',
-        checked ? 'border-signal bg-signal/[0.06]' : invalid ? 'border-signal/50 bg-white' : 'border-ink/10 bg-white hover:border-ink/25',
-      )}
-    >
-      <input type="radio" name={name} checked={checked} onChange={onChange} data-field={dataField} className="sr-only" />
-      {children}
-      <span className={cn('ml-auto flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors', checked ? 'border-signal bg-signal text-paper' : 'border-ink/20')}>
-        {checked && <Check className="h-3 w-3" />}
-      </span>
-    </label>
-  );
-}
-
-function Pill({
-  type,
-  name,
-  checked,
-  onChange,
-  children,
-  dataField,
-  invalid,
-}: {
-  type: 'radio' | 'checkbox';
-  name: string;
-  checked: boolean;
-  onChange: () => void;
-  children: ReactNode;
-  dataField?: string;
-  invalid?: boolean;
-}) {
-  return (
-    <label
-      className={cn(
-        'inline-flex cursor-pointer select-none items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-all has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal/50',
-        checked ? 'border-ink bg-ink text-paper' : invalid ? 'border-signal/50 text-ink/75' : 'border-ink/15 text-ink/75 hover:border-ink/35',
-      )}
-    >
-      <input
-        type="checkbox"
-        role={type === 'radio' ? 'radio' : undefined}
-        aria-checked={checked}
-        name={name}
-        checked={checked}
-        onChange={onChange}
-        data-field={dataField}
-        className="sr-only"
-      />
-      {checked && <Check className="h-3.5 w-3.5" />}
-      {children}
-    </label>
-  );
-}
-
-const inputCls = (error?: string) =>
-  cn(
-    'mt-2 block w-full rounded-xl border bg-paper/60 px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-ink/40 focus:bg-white focus:ring-4 focus:ring-signal/10',
-    error ? 'border-signal' : 'border-ink/15',
-  );
-
-function Label({ id, label, required, optional }: { id: string; label: string; required?: boolean; optional?: boolean }) {
-  return (
-    <label htmlFor={id} className="text-[15px] font-semibold text-ink">
-      {label}
-      {required && <span className="text-signal"> *</span>}
-      {optional && <span className="font-normal text-ink/45"> (optional)</span>}
-    </label>
-  );
-}
-
-function TextField({
-  label,
-  value,
-  onChange,
-  error,
-  required,
-  optional,
-  field,
-  type = 'text',
-  ...rest
-}: {
-  label: string;
-  value: string;
-  onChange: (v: string) => void;
-  error?: string;
-  required?: boolean;
-  optional?: boolean;
-  field: string;
-  type?: string;
-  autoComplete?: string;
-  inputMode?: 'email' | 'tel' | 'url' | 'text';
-  placeholder?: string;
-}) {
-  const id = useId();
-  return (
-    <div className={field === 'clients' ? 'sm:col-span-2' : undefined}>
-      <Label id={id} label={label} required={required} optional={optional} />
-      <input
-        id={id}
-        type={type}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        required={required}
-        aria-invalid={Boolean(error) || undefined}
-        aria-describedby={error ? `${id}-err` : undefined}
-        data-field={field}
-        maxLength={200}
-        className={inputCls(error)}
-        {...rest}
-      />
-      <FieldError id={`${id}-err`} msg={error} />
-    </div>
-  );
-}
-
-function TextArea({ label, value, onChange, optional, field, placeholder }: { label: string; value: string; onChange: (v: string) => void; optional?: boolean; field: string; placeholder?: string }) {
-  const id = useId();
-  const max = 800;
-  return (
-    <div>
-      <Label id={id} label={label} optional={optional} />
-      <textarea id={id} rows={4} value={value} maxLength={max} onChange={(e) => onChange(e.target.value)} data-field={field} placeholder={placeholder} className={cn(inputCls(), 'resize-y')} />
-      <p className="mt-1 text-right font-mono text-[11px] text-ink/40">
-        {value.length}/{max}
-      </p>
-    </div>
-  );
-}
-
-function FieldError({ msg, id }: { msg?: string; id?: string }) {
-  if (!msg) return null;
-  return (
-    <p id={id} role="alert" className="mt-2 text-sm font-medium text-signal-600">
-      {msg}
-    </p>
   );
 }
 

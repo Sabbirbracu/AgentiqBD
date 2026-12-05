@@ -23,6 +23,7 @@ services:
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       RESEND_FROM: ${RESEND_FROM:-Agentiq BD Website <noreply@agentiqbd.com>}
       PARTNER_INBOX: ${PARTNER_INBOX:-sales@agentiqbd.com}
+      AUDIT_INBOX: ${AUDIT_INBOX:-sales@agentiqbd.com}
     networks:
       - edge
 
