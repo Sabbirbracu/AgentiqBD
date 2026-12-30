@@ -13,6 +13,7 @@ export function LogoMark({
   hand = '#FCFCF4',
   animateHand = false,
   ring,
+  dot = '#E84F3D',
 }: {
   className?: string;
   style?: React.CSSProperties;
@@ -24,6 +25,8 @@ export function LogoMark({
   animateHand?: boolean;
   /** Fill the cut-out ring around the dot with this colour instead of leaving it transparent. */
   ring?: string;
+  /** Colour of the dot; change it only where the brand red would disappear into the background. */
+  dot?: string;
 }) {
   const id = useId().replace(/:/g, '');
   const viewBox = boxed ? '374 374 820 820' : '480 480 580 580';
@@ -69,7 +72,7 @@ export function LogoMark({
         />
       </g>
       {ring && <circle cx="980" cy="763" r="88" fill={ring} />}
-      <circle cx="980" cy="763" r="66" fill="#E84F3D" />
+      <circle cx="980" cy="763" r="66" fill={dot} />
       <g>
         {animateHand && (
           <animateTransform
@@ -102,13 +105,15 @@ export function Logo({
   size = 'md',
 }: {
   className?: string;
-  tone?: 'ink' | 'paper';
+  /** `brand` is for the brand-red background: all paper, with the red showing through the badge. */
+  tone?: 'ink' | 'paper' | 'brand';
   /** Mark only, no wordmark. */
   compact?: boolean;
   /** `lg` is the header lockup. */
   size?: 'md' | 'lg';
 }) {
-  const isPaper = tone === 'paper';
+  const onBrand = tone === 'brand';
+  const isPaper = tone === 'paper' || onBrand;
   const large = size === 'lg';
   return (
     <span
@@ -118,12 +123,17 @@ export function Logo({
         className,
       )}
     >
-      <LogoMark className={large ? 'h-[42px] w-[42px]' : 'h-9 w-9'} hand={isPaper ? '#0A0A0B' : '#FCFCF4'} />
+      <LogoMark className={large ? 'h-[42px] w-[42px]' : 'h-9 w-9'} hand={onBrand ? '#CC3B2A' : isPaper ? '#0A0A0B' : '#FCFCF4'} dot={onBrand ? '#FCFCF4' : undefined} />
       {!compact &&
         (large ? (
           <span className="flex items-center gap-2 leading-none">
             <span className="font-sans text-[21.5px] font-extrabold uppercase tracking-[0.03em]">Agentiq</span>
-            <span className="rounded-[4px] bg-scarlet px-[5px] py-[3.5px] font-sans text-[12.5px] font-extrabold tracking-wide text-paper">
+            <span
+              className={cn(
+                'rounded-[4px] px-[5px] py-[3.5px] font-sans text-[12.5px] font-extrabold tracking-wide',
+                onBrand ? 'bg-paper text-signal-600' : 'bg-scarlet text-paper',
+              )}
+            >
               BD
             </span>
           </span>

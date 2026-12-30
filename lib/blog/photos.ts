@@ -93,4 +93,9 @@ export const photos = {
   comparingLaptop: unsplash('man-comparing-on-laptop', 'Man reading carefully on a laptop at a desk', 1600, 1067, 'Kelum Chathuranga', 'a-man-sitting-in-front-of-a-laptop-computer-0m-6I48ChD8'),
   budgetCalculator: unsplash('budget-calculator-notebook', 'Hands using a calculator and writing in a notebook', 1600, 1067, 'Jakub Żerdzicki', 'a-person-sitting-at-a-desk-with-a-calculator-and-a-notebook-LNnmSumlwO4'),
   ownerReading: unsplash('owner-reading-laptop', 'Man with glasses and a grey beard reading on a laptop', 1600, 1067, 'litoon dev', 'man-wearing-glasses-looking-down-at-laptop-9LwA7kToz9g'),
+  // Four thumbnails made by us from cut-outs already used above. Editable sources: "Brand Graphics/Blog Thumbnails/<name>.html".
+  thumbReceptionistCost: unsplash('thumb-ai-receptionist-cost', 'Man in glasses thinking next to two price tags, $79 and $1,770, with the words “Same 150 calls?”', 1600, 900, 'Rifki Kurniawan', 'a-man-in-a-blue-shirt-is-holding-a-cell-phone-bQH4_LDfAms'),
+  thumbCallRecording: unsplash('thumb-call-recording-laws', 'Worried woman next to a phone call marked as recording, with the words “Can AI record this?”', 1600, 900, 'Bangun Stock Production', 'a-woman-with-a-surprised-look-on-her-face-IB9kvC98IvM'),
+  thumbHvacScript: unsplash('thumb-hvac-call-script', 'Stressed man gripping his hair next to a thermometer at 104 degrees and an incoming call, with the words “AC dead. Say this.”', 1600, 900, 'Rifki Kurniawan', 'a-man-in-a-denim-jacket-is-holding-his-head-with-his-hands-GynzDJc44pE'),
+  thumbMissedCallText: unsplash('thumb-missed-call-text-back', 'Shocked shop owner holding a phone next to a missed call and a reply text, with the words “Missed call? Text this”', 1600, 900, 'Sewupari Studio', 'a-woman-in-a-hijab-holding-a-cell-phone-4fX3ag9kB1g'),
 } satisfies Record<string, BlogPhoto>;

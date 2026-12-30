@@ -2,15 +2,13 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronRight, Sparkles } from 'lucide-react';
 import { Navbar } from '@/components/sections/navbar';
 import { Footer } from '@/components/sections/footer';
 import { ArticleBody, ArticleFaq } from '@/components/blog/article-body';
-import { ArticleToc, MobileToc } from '@/components/blog/article-toc';
+import { ArticleToc, MobileToc, ShareLinks } from '@/components/blog/article-toc';
 import { BlogCover } from '@/components/blog/blog-cover';
-import { Byline, CategoryPill, PostCard } from '@/components/blog/post-card';
 import { JsonLd } from '@/components/seo/json-ld';
-import { blogAuthor, blogCategories, faqHeading, getPosts, headings, plain, postBySlug, readMinutes, relatedPosts, toCard, wordCount } from '@/lib/blog';
+import { blogAuthor, faqHeading, formatDate, getPosts, headings, plain, postBySlug, readMinutes, relatedPosts, toCard, wordCount } from '@/lib/blog';
 import { coreServices, founder, site } from '@/lib/content';
 import { absoluteUrl, blogPostingJsonLd, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo';
 
@@ -53,11 +51,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-const widget = 'rounded-[22px] border border-ink/10 bg-white p-5';
-/** Shared by the header and body so the title, article card and sidebar line up. */
-const shell = 'mx-auto w-full max-w-[1440px] px-5 sm:px-8';
-const columns = 'xl:grid-cols-[220px_minmax(0,1fr)_300px] xl:gap-10';
-const widgetLabel = 'flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ink/50';
+/**
+ * Reading layout: one 720px column (about 75 characters a line) that everything shares, from breadcrumb to call to
+ * action. Wide screens add the contents on the left; the matching empty track on the right keeps the text centred.
+ * Nothing else sits beside the text, so there is only one thing to look at while reading.
+ */
+const shell = 'mx-auto w-full max-w-[720px] px-5 sm:px-0 xl:max-w-[1280px] xl:px-8';
+const columns = 'xl:grid xl:grid-cols-[208px_minmax(0,720px)_208px] xl:justify-between';
+const textLink = 'font-semibold text-signal-600 underline decoration-signal/40 underline-offset-4 transition-colors hover:text-signal-700 hover:decoration-signal-700';
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -96,189 +97,114 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       />
       <Navbar />
       <main className="bg-white text-ink">
-        {/* Header: aligned with the article column on wide screens */}
-        <header className="relative overflow-hidden pt-28 sm:pt-36">
-          <div className="pointer-events-none absolute -right-40 -top-32 h-[480px] w-[480px] rounded-full bg-signal/[0.07] blur-[120px]" />
-          <div className={`relative ${shell}`}>
-            <div className={`xl:grid ${columns}`}>
-              <div className="hidden pt-1 xl:block">
-                <Link href="/blog" className="group inline-flex items-center gap-2 text-[14px] font-medium text-ink/60 transition-colors hover:text-ink">
-                  <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" /> All articles
-                </Link>
-              </div>
-              <div className="max-w-[900px] xl:col-span-2">
-                <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13.5px] text-ink/50">
-                  <Link href="/" className="transition-colors hover:text-ink">Home</Link>
-                  <ChevronRight className="h-3.5 w-3.5" />
+        <article>
+          <header className={`${shell} pt-28 sm:pt-32`}>
+            <div className={columns}>
+              <div className="xl:col-start-2">
+                <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[15px] text-ink/60">
                   <Link href="/blog" className="transition-colors hover:text-ink">Blog</Link>
-                  <ChevronRight className="h-3.5 w-3.5" />
+                  <span aria-hidden className="text-ink/30">/</span>
                   <Link href={`/blog?category=${post.category}`} className="transition-colors hover:text-ink">{post.category}</Link>
                 </nav>
-                <div className="mt-6">
-                  <CategoryPill>{post.category}</CategoryPill>
+                <h1 className="mt-5 text-balance text-[32px] font-bold leading-[1.15] tracking-[-0.025em] sm:text-[42px] sm:leading-[1.12]">{post.title}</h1>
+                <p className="mt-5 text-pretty text-[18px] leading-[1.6] text-ink/70 sm:text-[20px]">{post.excerpt}</p>
+                <div className="mt-7 flex items-center gap-3">
+                  <Image src={blogAuthor.photo} alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover" />
+                  <div className="text-[15px] leading-snug">
+                    <p className="font-semibold">{blogAuthor.name}</p>
+                    <p className="text-ink/60">
+                      {post.updated && 'Updated '}
+                      <time dateTime={post.updated ?? post.date}>{formatDate(post.updated ?? post.date)}</time>, {minutes} min read
+                    </p>
+                  </div>
                 </div>
-                <h1 className="mt-5 text-balance text-[36px] font-bold leading-[1.08] tracking-[-0.03em] sm:text-[48px] lg:text-[56px]">{post.title}</h1>
-                <p className="mt-5 max-w-[760px] text-pretty text-[18px] leading-relaxed text-ink/65 sm:text-[20px]">{post.excerpt}</p>
-                <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-ink/10 pt-6">
-                  <Byline date={post.date} minutes={minutes} />
-                  <ul className="flex flex-wrap gap-2">
-                    {post.tags.map((t) => (
-                      <li key={t} className="rounded-full border border-ink/10 px-3 py-1 text-[12.5px] text-ink/60">
-                        {t}
-                      </li>
+                <BlogCover cover={post.cover} sizes="(min-width: 768px) 720px, 100vw" priority className="mt-9 aspect-video rounded-xl" />
+              </div>
+            </div>
+          </header>
+
+          <div className={`${shell} pt-10 sm:pt-12`}>
+            <div className={columns}>
+              <aside className="hidden xl:block">
+                <ArticleToc items={toc} />
+              </aside>
+
+              <div className="min-w-0">
+                <MobileToc items={toc} />
+
+                {/* The one tinted panel at the top: a reader in a hurry can stop here */}
+                <section aria-labelledby="in-short" className="mb-10 rounded-xl bg-paper-200/80 px-6 py-6 sm:px-8 sm:py-7">
+                  <h2 id="in-short" className="text-[18px] font-bold">In short</h2>
+                  <ul className="mt-3 list-disc space-y-2.5 pl-5 text-[17px] leading-[1.6] text-ink/85 marker:text-signal">
+                    {post.takeaways.map((t) => (
+                      <li key={t} className="pl-1">{t}</li>
                     ))}
                   </ul>
-                </div>
+                </section>
+
+                <ArticleBody blocks={post.body} />
+
+                {post.faq?.length ? <ArticleFaq title={faqHeading} items={post.faq} /> : null}
+
+                <section aria-labelledby="talk" className="mt-16 rounded-xl bg-ink px-6 py-8 text-paper sm:px-9 sm:py-9">
+                  <h2 id="talk" className="text-balance text-[24px] font-bold leading-tight tracking-[-0.015em] sm:text-[27px]">Talk to the engineer who would build it</h2>
+                  <p className="mt-3 max-w-[56ch] text-[17px] leading-[1.6] text-paper/75">
+                    Describe the bottleneck on a free discovery call. We will tell you honestly whether AI, automation or plain software fits.
+                  </p>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center rounded-full bg-paper px-6 text-[16px] font-semibold text-ink transition-colors hover:bg-white">
+                      Book a call
+                    </a>
+                    <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center rounded-full border border-paper/35 px-6 text-[16px] font-semibold transition-colors hover:bg-white/10">
+                      WhatsApp us
+                    </a>
+                  </div>
+                  {services.length > 0 && (
+                    <p className="mt-6 text-[15.5px] leading-relaxed text-paper/65">
+                      Related services:{' '}
+                      {services.map((v, i) => (
+                        <span key={v.id}>
+                          {i > 0 && ', '}
+                          <Link href={`/services/${v.id}`} className="text-paper underline decoration-paper/40 underline-offset-4 hover:decoration-paper">{v.title}</Link>
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                </section>
+
+                <footer className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="flex gap-4">
+                    <Image src={founder.photo} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-full object-cover" />
+                    <div className="text-[16px] leading-[1.55]">
+                      <p className="font-bold">{founder.name}</p>
+                      <p className="text-ink/65">{founder.title}, Agentiq BD</p>
+                      <Link href="/#why" className={`mt-1 inline-block text-[15.5px] ${textLink}`}>About us</Link>
+                    </div>
+                  </div>
+                  <ShareLinks url={url} title={post.title} />
+                </footer>
               </div>
             </div>
           </div>
-        </header>
+        </article>
 
-        {/* Body: contents | article card | sidebar */}
-        <div className={`${shell} pb-24 pt-10 sm:pt-12`}>
-          <div className={`grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px] ${columns}`}>
-            <aside className="hidden xl:block">
-              <ArticleToc items={toc} url={url} title={post.title} />
-            </aside>
-
-            {/* The card border is the separator from the side columns; on phones there are none, so it drops away */}
-            <article id="article" className="min-w-0 sm:rounded-[28px] sm:border sm:border-ink/10 sm:p-8 lg:p-10 xl:p-12">
-              <div className="mb-10">
-                <BlogCover cover={post.cover} sizes="(min-width: 1280px) 780px, 100vw" priority className="aspect-video rounded-[20px] border border-ink/10" />
-              </div>
-
-              <MobileToc items={toc} />
-
-              <section aria-label="Summary" className="mb-12 rounded-[22px] border border-signal/20 bg-signal/[0.04] p-6 sm:p-7">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-signal-600">Summary</p>
-                <ul className="mt-4 space-y-3">
-                  {post.takeaways.map((t) => (
-                    <li key={t} className="flex gap-3 text-[16px] leading-relaxed text-ink/80">
-                      <span className="mt-[3px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-signal text-white">
-                        <Check className="h-3 w-3" strokeWidth={3.5} />
-                      </span>
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <ArticleBody blocks={post.body} />
-
-              {post.faq?.length ? <ArticleFaq title={faqHeading} items={post.faq} /> : null}
-
-              <div className="mt-16 flex flex-col gap-6 rounded-[24px] border border-ink/10 bg-paper-50 p-6 sm:flex-row sm:items-center sm:p-7">
-                <Image src={founder.photo} alt={founder.name} width={72} height={72} className="h-[72px] w-[72px] shrink-0 rounded-2xl object-cover" />
-                <div className="flex-1">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink/45">Written by</p>
-                  <p className="mt-1 text-[18px] font-bold text-ink">{founder.name}</p>
-                  <p className="text-[14.5px] text-ink/60">{founder.title}, Agentiq BD</p>
-                  <p className="mt-2 text-[15px] text-ink/70">{founder.vision}</p>
-                </div>
-                <Link href="/#why" className="group inline-flex shrink-0 items-center gap-1.5 text-[14px] font-semibold text-signal-600 hover:text-signal-700">
-                  About us <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </Link>
-              </div>
-            </article>
-
-            <aside className="flex flex-col gap-5">
-              <div className={widget}>
-                <p className={widgetLabel}>
-                  <Sparkles className="h-3.5 w-3.5 text-signal" /> Recommended for you
-                </p>
-                <ul className="mt-4 divide-y divide-ink/[0.07]">
-                  {related.map((r) => (
-                    <li key={r.slug}>
-                      <Link href={`/blog/${r.slug}`} className="group flex gap-3.5 py-3.5 first:pt-0 last:pb-0">
-                        <BlogCover cover={r.cover} sizes="96px" className="aspect-[16/10] w-[88px] shrink-0 rounded-lg border border-ink/10" />
-                        <div className="min-w-0">
-                          <p className="line-clamp-3 text-[14px] font-semibold leading-snug text-ink transition-colors group-hover:text-signal-600">{r.title}</p>
-                          <p className="mt-1.5 text-[12px] text-ink/45">
-                            {r.category} · {r.minutes} min
-                          </p>
-                        </div>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {services.length > 0 && (
-                <div className={widget}>
-                  <p className={widgetLabel}>Related services</p>
-                  <ul className="mt-3 space-y-1">
-                    {services.map((s) => (
-                      <li key={s.id}>
-                        <Link href={`/services/${s.id}`} className="group -mx-2 flex items-center justify-between gap-3 rounded-xl px-2 py-2.5 text-[14.5px] font-medium text-ink/80 transition-colors hover:bg-signal/[0.06] hover:text-ink">
-                          {s.title}
-                          <ArrowUpRight className="h-4 w-4 shrink-0 text-ink/35 transition-colors group-hover:text-signal" />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              <div className={widget}>
-                <p className={widgetLabel}>Topics</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {blogCategories.map((c) => (
-                    <Link
-                      key={c}
-                      href={`/blog?category=${c}`}
-                      className={
-                        c === post.category
-                          ? 'rounded-full bg-ink px-3 py-1.5 text-[13px] font-medium text-paper'
-                          : 'rounded-full border border-ink/10 px-3 py-1.5 text-[13px] text-ink/65 transition-colors hover:border-signal/40 hover:text-ink'
-                      }
-                    >
-                      {c}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              <div className="relative overflow-hidden rounded-[22px] bg-signal p-6 text-white lg:sticky lg:top-28">
-                <div className="pointer-events-none absolute -bottom-20 -right-16 h-48 w-48 rounded-full bg-ink/25 blur-[60px]" />
-                <div className="relative">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/70">Free discovery call</p>
-                  <p className="mt-3 text-[21px] font-bold leading-snug tracking-[-0.01em]">Talk to the engineer who would build it.</p>
-                  <p className="mt-2 text-[14.5px] leading-relaxed text-white/80">Describe the bottleneck. We will tell you honestly whether AI, automation or plain software fits.</p>
-                  <a
-                    href={site.bookingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-5 flex h-11 items-center justify-center gap-2 rounded-full bg-white text-[14.5px] font-semibold text-ink transition-colors hover:bg-paper"
-                  >
-                    Book a call <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                  <a
-                    href={`https://wa.me/${site.whatsapp}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2.5 flex h-11 items-center justify-center rounded-full border border-white/40 text-[14.5px] font-semibold text-white transition-colors hover:bg-white/10"
-                  >
-                    WhatsApp us
-                  </a>
-                </div>
-              </div>
-            </aside>
-          </div>
-        </div>
-
-        <section className="border-t border-ink/[0.07] bg-paper-50 py-20">
+        <section aria-labelledby="keep-reading" className="mt-20 border-t border-ink/10 py-16 sm:mt-24">
           <div className="container-x">
-            <div className="mb-8 flex items-end justify-between gap-4">
-              <h2 className="text-[28px] font-bold tracking-[-0.02em] sm:text-[32px]">Keep reading</h2>
-              <Link href="/blog" className="group inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-signal-600 hover:text-signal-700">
-                All articles <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 id="keep-reading" className="text-[26px] font-bold tracking-[-0.02em]">Keep reading</h2>
+              <Link href="/blog" className={`text-[16px] ${textLink}`}>All articles</Link>
             </div>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((r) => (
-                <PostCard key={r.slug} post={r} headingLevel="h3" />
+                <li key={r.slug}>
+                  <Link href={`/blog/${r.slug}`} className="group block">
+                    <BlogCover cover={r.cover} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" className="aspect-video rounded-xl" />
+                    <h3 className="mt-4 text-pretty text-[19px] font-bold leading-snug tracking-[-0.01em] decoration-signal/60 decoration-2 underline-offset-4 group-hover:underline">{r.title}</h3>
+                    <p className="mt-2 text-[15px] text-ink/60">{r.minutes} min read</p>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
       </main>

@@ -1,5 +1,9 @@
 import { founder } from '@/lib/content';
 import type { Block, BlogCategory, Post } from './types';
+import { post as receptionistCost } from './posts/ai-receptionist-cost';
+import { post as recordingLaws } from './posts/ai-receptionist-call-recording-laws';
+import { post as hvacScript } from './posts/hvac-answering-service-script';
+import { post as missedCallTexts } from './posts/missed-call-text-back-templates';
 import { post as websitePriceBd } from './posts/ecommerce-website-price-in-bangladesh';
 import { post as introducing } from './posts/introducing-agentiq-bd';
 import { post as howAgentsWork } from './posts/how-ai-agents-work';
@@ -66,6 +70,11 @@ export type { Block, BlogArtId, BlogCategory, BlogCover, BlogPhoto, Post, Visual
 const allPosts: Post[] = [
   // One post per day from 2026-10-29. US click-focused batch: 2026-11-16 → 2026-11-25 (see `date` in each file).
   // Client-problem batch with photo covers and data visuals: 2026-12-03, then 2026-12-11 → 2026-12-17.
+  // US buyer batch (receptionist cluster): 2026-12-29 → 2027-01-01.
+  missedCallTexts,
+  hvacScript,
+  recordingLaws,
+  receptionistCost,
   websitePriceBd, // 2026-12-03, Bangladesh buyer search
   rescue,
   marketingFirst,

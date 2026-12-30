@@ -107,7 +107,7 @@ export const post: Post = {
       items: [
         { title: 'A callback slot (free)', text: 'Two fixed times a day, say 12:30 and 17:00, when one named person returns every missed call. Put it in the calendar.' },
         { title: 'A better voicemail (free)', text: 'Say when you will call back and offer another route: “Text this number with your name and we will reply today.”' },
-        { title: 'Missed-call text back (low cost)', text: 'Software sends a message within seconds: “Sorry we missed you. What do you need help with?” Check the consent rules for business texts in your country first.' },
+        { title: 'Missed-call text back (low cost)', text: 'Software sends a message within seconds: “Sorry we missed you. What do you need help with?” Copy one of these [12 missed call texts](/blog/missed-call-text-back-templates), and check the consent rules for business texts in your country first.' },
         { title: 'Online booking (low cost)', text: 'Many callers only want a time slot. Put the booking link in your Google profile, website and voicemail.' },
         { title: 'An AI receptionist or answering service', text: 'Every call is answered, including nights. Worth it when the first four are in place and the formula still shows a real loss.' },
       ],

@@ -114,7 +114,7 @@ export const post: Post = {
         ['Handover rules', 'When to transfer, to whom, during which hours, and what to do when nobody is available.'],
         ['Confirmation by text message', 'Callers get the booking in writing; your team gets fewer “what time was it?” calls.'],
         ['AI disclosure', 'A short line at the start, such as “You are speaking with our AI assistant.” Honest, and expected by callers.'],
-        ['Recording and consent rules', 'Rules on recording calls and on AI voice disclosure vary by country and, in the US, by state. Check what applies to you.'],
+        ['Recording and consent rules', 'Rules on recording calls and on AI voice disclosure vary by country and, in the US, by state. See [call recording rules by state](/blog/ai-receptionist-call-recording-laws).'],
         ['Real test calls', 'Your team calls in with the requests, accents and awkward questions your customers really bring.'],
       ],
     },
@@ -127,7 +127,7 @@ export const post: Post = {
     { type: 'h2', text: 'What does it cost to run?' },
     {
       type: 'p',
-      text: 'Ongoing costs are mostly per minute: phone line minutes, speech recognition, the AI model and speech generation. Off-the-shelf AI receptionist products bundle these into a monthly plan with a set number of minutes. A custom-built receptionist costs more upfront but can connect to your own booking system, CRM and rules exactly, and you pay the underlying providers directly. Which is better depends on how standard your calls and tools are; our [AI agent cost guide](/blog/ai-agent-development-cost) explains how to compare them.',
+      text: 'Ongoing costs are mostly per minute: phone line minutes, speech recognition, the AI model and speech generation. Off-the-shelf AI receptionist products bundle these into a monthly plan with a set number of minutes. A custom-built receptionist costs more upfront but can connect to your own booking system, CRM and rules exactly, and you pay the underlying providers directly. Which is better depends on how standard your calls and tools are; our [AI receptionist cost comparison](/blog/ai-receptionist-cost) prices the same 150 calls with four services, and the [AI agent cost guide](/blog/ai-agent-development-cost) covers custom builds.',
     },
     { type: 'h2', text: 'How to measure whether it is working' },
     {

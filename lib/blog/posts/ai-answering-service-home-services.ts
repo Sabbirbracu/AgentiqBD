@@ -73,7 +73,7 @@ export const post: Post = {
     { type: 'h2', text: 'Emergency and safety calls need fixed rules' },
     {
       type: 'p',
-      text: 'This is the part to get right before anything else. The AI should never decide on its own whether a situation is safe. You write the rules; it follows them word for word.',
+      text: 'This is the part to get right before anything else. The AI should never decide on its own whether a situation is safe. You write the rules; it follows them word for word. Our [HVAC call scripts](/blog/hvac-answering-service-script) give you wording to start from.',
     },
     { type: 'photo', photo: photos.panelTest, caption: 'Electrical faults are for a trained technician to judge, never for the AI.' },
     {
@@ -114,7 +114,7 @@ export const post: Post = {
         '**Services you do and do not offer**, for example no commercial refrigeration, or no new construction.',
         '**What can be quoted on the phone** (trip fee, diagnostic fee, maintenance plan price) and what cannot.',
         '**Booking rules**: job lengths, buffer time between jobs, which techs handle which work.',
-        '**Disclosure**: a short line telling callers they are speaking with an AI assistant. Check your state’s rules on call recording consent.',
+        '**Disclosure**: a short line telling callers they are speaking with an AI assistant. Check [your state’s rules on call recording consent](/blog/ai-receptionist-call-recording-laws).',
         '**Handover**: when to transfer to a live person during office hours, and how to reach them.',
       ],
     },

@@ -2,6 +2,9 @@ import { NextResponse } from 'next/server';
 import { site } from '@/lib/content';
 import {
   applicationSubject,
+  commission,
+  models,
+  replyTime,
   applicationText,
   labelOfModel,
   labelOfType,
@@ -12,7 +15,9 @@ import {
 import { clientIp, createRateLimiter, emailShell, esc, inbox, looksLikeBot, rowsTable, sectionLabel, sendEmail } from '@/lib/server/mail';
 
 /**
- * Partner applications from /partners → email to the team through Resend (helpers and env in lib/server/mail.ts).
+ * Partner applications from /partners. Two emails through Resend (helpers and env in lib/server/mail.ts):
+ *   1. to the team, reply-to = the applicant
+ *   2. a confirmation to the applicant, reply-to = site.email. If only this one fails, the application still counts.
  *
  *   PARTNER_INBOX    where applications go (comma-separated for several). Default: site.email.
  *
@@ -48,6 +53,53 @@ function emailHtml(a: PartnerApplication) {
   });
 }
 
+const domain = site.url.replace('https://', '');
+const firstName = (name: string) => name.trim().split(/\s+/)[0] || 'there';
+const nextSteps = [
+  `We read your application and reply by email or WhatsApp${replyTime ? ` ${replyTime}` : ''}.`,
+  'If it looks like a good fit, we set up a short intro call.',
+  'We send you the agreement to read: what you earn, when you are paid and who does what.',
+];
+
+/** How the chosen programme pays, or all three when the applicant is not sure yet. */
+const earnings = (a: PartnerApplication): [string, string][] =>
+  models
+    .filter((m) => a.model === 'not-sure' || m.id === a.model)
+    .map((m) => [
+      m.label,
+      m.id === 'referral'
+        ? `${commission.firstYear}% of the payments we receive from your client in the first year and ${commission.secondYear}% in the second, after agreed third-party costs. Payable within ${commission.payoutDays} days after each client payment clears. Minimum withdrawal $${commission.minWithdrawal}.`
+        : `${m.earnHeadline}. ${m.earnText}`,
+    ]);
+
+function confirmationHtml(a: PartnerApplication) {
+  const p = (html: string) => `<p style="margin:0 0 16px;color:#0a0a0b">${html}</p>`;
+  return emailShell({
+    eyebrow: 'Application received',
+    title: 'Thank you for applying to partner with us',
+    body:
+      p(`Hi ${esc(firstName(a.name))},`) +
+      p('Your partner application is with our team.') +
+      sectionLabel('What happens next') +
+      `<ol style="margin:0;padding-left:20px;color:#0a0a0b">${nextSteps.map((t) => `<li style="margin:0 0 6px">${esc(t)}</li>`).join('')}</ol>` +
+      sectionLabel('How you earn') +
+      rowsTable(earnings(a)) +
+      `<p style="margin:24px 0 0;color:#0a0a0b">Have a client in mind already? Just reply to this email.</p>
+<p style="margin:16px 0 0;color:#0a0a0b">The Agentiq BD team<br><a href="${esc(site.url)}/partners" style="color:#e84f3d">${esc(domain)}/partners</a> · WhatsApp +${esc(site.whatsapp)}</p>`,
+    footer: `You are receiving this because you applied on ${esc(domain)}. Read our <a href="${esc(site.url)}/privacy" style="color:#8a8a92">privacy policy</a>.`,
+  });
+}
+
+const confirmationText = (a: PartnerApplication) =>
+  [
+    `Hi ${firstName(a.name)},`,
+    'Your partner application is with our team.',
+    `WHAT HAPPENS NEXT\n${nextSteps.map((t, i) => `${i + 1}. ${t}`).join('\n')}`,
+    `HOW YOU EARN\n${earnings(a).map(([k, v]) => `${k}: ${v}`).join('\n')}`,
+    'Have a client in mind already? Just reply to this email.',
+    `The Agentiq BD team\n${site.url}/partners`,
+  ].join('\n\n');
+
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
   try {
@@ -81,5 +133,9 @@ export async function POST(req: Request) {
   if (result === 'not_configured') return NextResponse.json({ ok: false, error: 'not_configured' }, { status: 503 });
   if (result === 'failed') return NextResponse.json({ ok: false, error: 'send_failed' }, { status: 502 });
 
-  return NextResponse.json({ ok: true });
+  const confirmation = await sendEmail(
+    { to: [a.email], replyTo: site.email, subject: 'We received your partner application · Agentiq BD', html: confirmationHtml(a), text: confirmationText(a) },
+    'partners:confirmation',
+  );
+  return NextResponse.json({ ok: true, confirmation: confirmation === 'sent' });
 }

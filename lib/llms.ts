@@ -1,3 +1,4 @@
+import { commission } from '@/lib/partners';
 import { coreServices, faqs, founder, packages, processSteps, products, projects, site, whyUs } from '@/lib/content';
 import { getPosts, plain } from '@/lib/blog';
 import { absoluteUrl, contentUpdated } from '@/lib/seo';
@@ -62,7 +63,7 @@ export function buildLlmsTxt() {
     `- [Home](${absoluteUrl('/')}): overview, FAQ and contact options`,
     `- [Services hub](${absoluteUrl('/services')})`,
     `- [Packages & pricing](${absoluteUrl('/packages')})`,
-    `- [Become a partner](${absoluteUrl('/partners')}): partner programme for agencies, consultants and technology companies (refer, co-deliver or white-label)`,
+    `- [Become a partner](${absoluteUrl('/partners')}): partner programme for agencies, consultants and technology companies (refer, co-deliver or white-label). Referral commission: ${commission.firstYear}% of client payments received in the first year and ${commission.secondYear}% in the second, after agreed third-party costs, payable within ${commission.payoutDays} days after each payment clears`,
     `- [Careers](${absoluteUrl('/careers')}): open roles, salary ranges and how to apply`,
     `- [Privacy policy](${absoluteUrl('/privacy')})`,
     `- [Terms & conditions](${absoluteUrl('/terms')})`,

@@ -107,6 +107,16 @@ US had impressions but ~0 clicks: the site sits on page 2 for broad terms that b
 | 2026-11-24 | voice AI latency / reduce voice agent latency | `/blog/voice-ai-agent-latency` |
 | 2026-11-25 | how to build an MCP server / MCP server TypeScript tutorial | `/blog/build-mcp-server-typescript` |
 
+### Blog cluster: US buyers (added 2026-12-29, live 2026-12-29 to 2027-01-01)
+Search Console export of 2026-12-29: US 1,032 impressions / 0 clicks; site average position 25.9. Receptionist queries lead ("ai receptionist for small business" 142, "ai receptionist" 36). These posts take narrower searches where the reader needs to click (prices, state table, scripts, templates) and link to the older receptionist posts. No ServiceTitan or Housecall Pro API angle (owner, 2026-12-29).
+
+| Live date | Target phrase | Page |
+|---|---|---|
+| 2026-12-29 | AI receptionist cost / pricing (recheck vendor prices quarterly) | `/blog/ai-receptionist-cost` |
+| 2026-12-30 | call recording laws by state / is an AI receptionist legal / Texas | `/blog/ai-receptionist-call-recording-laws` |
+| 2026-12-31 | HVAC answering service script / HVAC call script | `/blog/hvac-answering-service-script` |
+| 2027-01-01 | missed call text back templates | `/blog/missed-call-text-back-templates` |
+
 ### Blog cluster: hook titles (added 2026-12-03, live 2026-12-04 to 12-10)
 The owner changed the strategy to get clicks: curiosity titles built on true stories, with a useful payoff (test, checklist, script to copy). Rules: the first paragraph answers the title, the story is sourced, nothing is invented. A title cannot fix a position-50 ranking, so these posts depend on sharing: captions are in `docs/social-captions-2026-12.md`.
 

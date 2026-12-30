@@ -24,6 +24,7 @@ import {
   applicationWhatsApp,
   emptyApplication,
   modelOptions,
+  models,
   partnerTypes,
   replyTime,
   serviceOptions,
@@ -69,6 +70,7 @@ export function PartnerApply() {
   const [sendError, setSendError] = useState<SendError | null>(null);
   const [hp, setHp] = useState('');
   const [submittedEmail, setSubmittedEmail] = useState('');
+  const [confirmed, setConfirmed] = useState(false);
   const startedAt = useRef(0);
   const loaded = useRef(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -157,9 +159,10 @@ export function PartnerApply() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ application: a, hp, startedAt: startedAt.current }),
       });
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: Errors };
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; confirmation?: boolean; error?: string; fields?: Errors };
       if (res.ok && data.ok) {
         setSubmittedEmail(a.email);
+        setConfirmed(Boolean(data.confirmation));
         setSent(true);
         setA(emptyApplication);
         try {
@@ -194,6 +197,7 @@ export function PartnerApply() {
     } catch {}
   };
 
+  const chosen = models.find((m) => m.id === a.model);
   const progress = sent ? 100 : (step / (stepsMeta.length - 1)) * 100;
 
   return (
@@ -249,7 +253,7 @@ export function PartnerApply() {
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
             {sent ? (
-              <Sent email={submittedEmail} onStartOver={startOver} />
+              <Sent email={submittedEmail} confirmed={confirmed} onStartOver={startOver} />
             ) : (
               <form
                 noValidate
@@ -315,6 +319,11 @@ export function PartnerApply() {
                         ))}
                       </div>
                       <FieldError msg={errors.model} />
+                      {chosen && (
+                        <p className="mt-4 rounded-2xl bg-paper-200/60 p-4 text-[15px] leading-relaxed text-ink/70" aria-live="polite">
+                          <span className="font-semibold text-ink">How you earn: {chosen.earnHeadline.charAt(0).toLowerCase() + chosen.earnHeadline.slice(1)}.</span> {chosen.earnText}
+                        </p>
+                      )}
                     </fieldset>
                   </div>
                 )}
@@ -324,7 +333,7 @@ export function PartnerApply() {
                     <TextField label="Your name" required value={a.name} onChange={(v) => set('name', v)} error={errors.name} field="name" autoComplete="name" />
                     <TextField label="Company" optional value={a.company} onChange={(v) => set('company', v)} field="company" autoComplete="organization" />
                     <TextField label="Work email" required type="email" value={a.email} onChange={(v) => set('email', v)} error={errors.email} field="email" autoComplete="email" inputMode="email" />
-                    <TextField label="Phone / WhatsApp" optional type="tel" value={a.phone} onChange={(v) => set('phone', v)} field="phone" autoComplete="tel" inputMode="tel" placeholder="+880 …" />
+                    <TextField label="Phone / WhatsApp" optional type="tel" value={a.phone} onChange={(v) => set('phone', v)} field="phone" autoComplete="tel" inputMode="tel" placeholder="With country code, e.g. +971 …" />
                     <TextField label="Country" required value={a.country} onChange={(v) => set('country', v)} error={errors.country} field="country" autoComplete="country-name" />
                     <TextField label="Website or LinkedIn" optional value={a.website} onChange={(v) => set('website', v)} field="website" autoComplete="url" inputMode="url" placeholder="https://" />
                   </div>
@@ -548,11 +557,11 @@ function SendFailed({ kind, a }: { kind: SendError; a: PartnerApplication }) {
   );
 }
 
-function Sent({ email, onStartOver }: { email: string; onStartOver: () => void }) {
+function Sent({ email, confirmed, onStartOver }: { email: string; confirmed: boolean; onStartOver: () => void }) {
   const next = [
     { title: 'We read it', text: 'A real person on our team reviews every application.' },
     { title: 'We reply', text: email ? `By email to ${email}${replyTime ? `, ${replyTime}` : ''}.` : `By email${replyTime ? `, ${replyTime}` : ''}.` },
-    { title: 'Intro call', text: 'If it’s a fit, we set up a short call to plan your first project.' },
+    { title: 'Intro call', text: 'If it’s a fit, we set up a short call and send you the agreement to read.' },
   ];
   return (
     <div className="py-4 text-center">
@@ -568,7 +577,7 @@ function Sent({ email, onStartOver }: { email: string; onStartOver: () => void }
         Application received. Thank you!
       </h3>
       <p className="mx-auto mt-3 max-w-md text-pretty leading-relaxed text-ink/65">
-        It’s with our team now. There is nothing else you need to do.
+        It’s with our team now.{confirmed ? ` We have sent a confirmation to ${email}.` : ''} There is nothing else you need to do.
       </p>
 
       <ol className="mx-auto mt-8 grid max-w-xl gap-3 text-left sm:grid-cols-3">
