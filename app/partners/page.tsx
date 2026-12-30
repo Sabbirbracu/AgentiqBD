@@ -10,7 +10,6 @@ import {
   Check,
   FileSignature,
   Globe2,
-  Mail,
   MessageCircle,
   Plus,
   ShieldCheck,
@@ -22,12 +21,13 @@ import {
 import { Navbar } from '@/components/sections/navbar';
 import { Footer } from '@/components/sections/footer';
 import { ApplyAsButton, PartnerApply } from '@/components/sections/partner-apply';
+import { ProgrammeStack } from '@/components/sections/programme-stack';
 import { JsonLd } from '@/components/seo/json-ld';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { photos } from '@/lib/blog/photos';
 import { coreServices, site } from '@/lib/content';
-import { commission, baseExamples, commissionExample, models, partnerFaqs, partnerPath, partnerTypes, payoutMethodText, payoutTimeText, promises, referralRules, steps } from '@/lib/partners';
+import { commission, commissionExample, models, partnerFaqs, partnerPath, partnerTypes, payoutMethodText, projectExample, promises, referralRules } from '@/lib/partners';
 import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, webPageJsonLd } from '@/lib/seo';
 import { cn } from '@/lib/utils';
 
@@ -49,20 +49,26 @@ export const metadata: Metadata = {
 
 const whatsapp = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi Agentiq BD, I have a question about becoming a partner.')}`;
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+/** The six services shown to partners, in this order (owner's choice). The rest are one click away on /services. */
+const offered = ['ai-agents', 'chatbots', 'voice', 'business-systems', 'custom-software', 'integrations'].flatMap((id) => coreServices.filter((s) => s.id === id));
+const whatsappService = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi Agentiq BD, one of my clients may need your help with: ')}`;
 const promiseIcons: LucideIcon[] = [UserRound, FileSignature, ShieldCheck, CalendarDays, BadgeCheck, Wrench];
 
-/** Hero example: what one client is worth to a partner. The amounts are calculated from the commission policy. */
-const heroClient = 40000;
-const heroYears = [
-  { when: 'In the first year', rate: commission.firstYear },
-  { when: 'In the second year', rate: commission.secondYear },
-].map((y) => ({ ...y, earned: (heroClient * y.rate) / 100 }));
+/** The example client, grouped by year. The hero and the commission section both show it, so the amounts always match. */
+const exampleYears = [
+  { year: 1, label: 'Year one', rate: commission.firstYear },
+  { year: 2, label: 'Year two', rate: commission.secondYear },
+].map((y) => {
+  const projects = commissionExample.filter((r) => r.year === y.year);
+  return { ...y, projects, paid: projects.reduce((n, r) => n + r.fee, 0), earned: projects.reduce((n, r) => n + r.earned, 0) };
+});
+const exampleTotal = exampleYears.reduce((n, y) => n + y.earned, 0);
 
-/** Three framed photos hung like a gallery wall: one high, one in the middle, one low. Positions are % of the wall. */
+/** The partner's three steps as framed photos on a wall: high, middle, low. Positions are % of the wall. */
 const heroFrames = [
-  { photo: photos.handshake, caption: 'You introduce a client', place: 'left-[8%] top-0 h-[48.5%] w-[49.5%]', crop: 'object-[45%_50%]' },
-  { photo: photos.twoScreens, caption: 'We build it', place: 'left-[60.5%] top-[20%] h-[62%] w-[39.5%]', crop: 'object-[38%_50%]' },
-  { photo: photos.watchingPresentation, caption: 'Your client sees it working', place: 'left-0 top-[51.5%] h-[48.5%] w-[57.5%]', crop: 'object-[80%_50%]' },
+  { photo: photos.handshake, caption: 'You introduce', place: 'left-[7%] top-0 h-[48.5%] w-[51.5%]', crop: 'object-[45%_50%]' },
+  { photo: photos.twoScreens, caption: 'We build', place: 'left-[61%] top-[17%] h-[64%] w-[39%]', crop: 'object-[38%_50%]' },
+  { photo: photos.budgetCalculator, caption: 'You get paid', place: 'left-0 top-[51.5%] h-[48.5%] w-[58.5%]', crop: 'object-[50%_75%]' },
 ];
 
 export default function PartnersPage() {
@@ -80,57 +86,63 @@ export default function PartnersPage() {
           faqJsonLd(partnerFaqs),
         ]}
       />
-      <Navbar overBrand />
+      <Navbar />
       <main>
         {/* ── Hero ─────────────────────────────────────────────── */}
-        <section className="bg-signal-600 pb-16 pt-28 text-paper sm:pb-20 sm:pt-32">
-          <div className="container-x grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:gap-10 xl:gap-16">
+        {/* Same warm white as the home page, with a little of its peach light behind the photos */}
+        <section className="relative overflow-hidden bg-paper-50 pb-16 pt-28 text-ink sm:pb-20 sm:pt-32 lg:pb-24 lg:pt-36">
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(52%_75%_at_82%_52%,rgba(247,178,132,0.2),transparent_100%)]" />
+          <div className="container-x relative grid items-center gap-14 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-10 xl:gap-16">
             <div>
               {/* One sentence per line; the sizes are set so neither line breaks from 640px up */}
-              <h1 className="display text-balance text-[36px] font-semibold leading-[1.12] sm:text-[46px] lg:text-[36px] xl:text-[46px]">
-                <span className="block">Your clients want AI.</span> <span className="block">We help you deliver it.</span>
+              <h1 className="font-display text-[34px] font-bold leading-[1.08] tracking-[-0.022em] sm:text-[52px] lg:text-[39px] xl:text-[49px]">
+                <span className="block">Introduce a client.</span> <span className="block text-balance text-signal-600">Get paid for two years.</span>
               </h1>
-              <p className="mt-5 max-w-[32em] text-pretty text-[18px] leading-[1.55] sm:text-[20px]">
-                Bring us a client who pays {usd(heroClient)} a year for AI or custom software, and this is what you earn:
+              <p className="mt-5 max-w-[33em] text-pretty text-[18px] leading-[1.6] text-[#2B2F3A] xl:text-[19px]">
+                Know a business that needs AI or custom software? Send them our way. We plan, build and support the project, and you earn a share of what they pay.
               </p>
 
-              <dl className="mt-7 grid grid-cols-2 gap-x-5 sm:max-w-[540px] sm:gap-x-10">
-                {heroYears.map((y) => (
-                  <div key={y.when} className="flex flex-col border-t-2 border-paper pt-4">
-                    <dt className="text-[16px] font-semibold sm:text-[18px]">{y.when}</dt>
-                    <dd className="mt-1">
-                      <span className="display block text-[44px] font-semibold leading-[1.1] sm:text-[72px] lg:text-[60px] xl:text-[76px]">{usd(y.earned)}</span>
-                      <span className="mt-1 block text-[16px] sm:text-[18px]">
-                        {y.rate}% of {usd(heroClient)}
-                      </span>
-                    </dd>
-                  </div>
+              <p className="mt-9 text-balance text-[17px] font-semibold">If your client pays us {usd(exampleYears[0].paid)} a year, you earn:</p>
+              <ul className="mt-3 flex">
+                {exampleYears.map((y) => (
+                  <li key={y.year} className="border-ink/15 pr-5 last:border-l last:pl-5 last:pr-0 sm:pr-10 sm:last:pl-10">
+                    <span className="block font-display text-[42px] font-bold leading-[1.1] tracking-[-0.03em] sm:text-[68px] lg:text-[56px] xl:text-[70px]">{usd(y.earned)}</span>{' '}
+                    <span className="mt-1 block text-[15px] text-[#2B2F3A] sm:text-[17px]">
+                      {y.rate}% in {y.label.toLowerCase()}
+                    </span>
+                  </li>
                 ))}
-              </dl>
+              </ul>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href="#apply" className="inline-flex h-[52px] items-center justify-center whitespace-nowrap rounded-full bg-paper px-8 text-[16.5px] font-semibold text-ink transition-colors hover:bg-ink hover:text-paper lg:px-6 xl:px-8">
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <a href="#apply" className="inline-flex h-[52px] items-center justify-center whitespace-nowrap rounded-full bg-signal-600 px-8 text-[16.5px] font-semibold text-white transition-colors hover:bg-signal-700">
                   Apply to partner
                 </a>
-                <a href="#models" className="inline-flex h-[52px] items-center justify-center whitespace-nowrap rounded-full border border-paper/70 px-7 text-[16.5px] font-semibold text-paper transition-colors hover:border-paper hover:bg-ink/15 lg:px-5 xl:px-7">
-                  Compare the 3 programmes
+                <a href="#models" className="inline-flex h-[52px] items-center justify-center whitespace-nowrap rounded-full border border-ink/20 px-7 text-[16.5px] font-semibold text-ink transition-colors hover:border-ink/50">
+                  See all 3 programmes
                 </a>
               </div>
-              <p className="mt-5 max-w-[36em] text-pretty text-[15px] leading-relaxed">
-                Free to join. Paid within {commission.payoutDays} days after each client payment clears, and calculated after any third-party costs agreed in writing.
+              <p className="mt-6 max-w-[38em] text-pretty text-[15px] leading-relaxed text-ink/65">
+                Free to join, and paid within {commission.payoutDays} days after each client payment clears. Your share is calculated after agreed third-party costs, such as hosting.
               </p>
             </div>
 
-            <ul className="relative mx-auto aspect-[1/0.95] w-full max-w-[580px]">
-              {heroFrames.map((f) => (
-                <li key={f.caption} className={cn('absolute flex flex-col bg-paper p-2 shadow-[0_18px_36px_-14px_rgba(60,12,6,0.55)] sm:p-2.5', f.place)}>
-                  <div className="relative min-h-0 flex-1 overflow-hidden">
+            <ol className="relative mx-auto aspect-[1/0.98] w-full max-w-[560px]">
+              {heroFrames.map((f, i) => (
+                <li
+                  key={f.caption}
+                  className={cn('absolute flex flex-col rounded-[18px] border border-ink/[0.07] bg-white p-2 shadow-[0_24px_48px_-24px_rgba(74,32,20,0.35)] sm:p-2.5', f.place)}
+                >
+                  <div className="relative min-h-0 flex-1 overflow-hidden rounded-[11px]">
                     <Image src={f.photo.src} alt={f.photo.alt} fill priority sizes="(min-width: 1024px) 340px, 55vw" className={cn('object-cover', f.crop)} />
                   </div>
-                  <p className="pt-2 text-[13px] font-semibold leading-tight text-ink sm:pt-2.5 sm:text-[15px]">{f.caption}</p>
+                  <p className="flex gap-2 px-1 pb-0.5 pt-2 text-[13px] font-semibold leading-tight sm:pt-2.5 sm:text-[15.5px]">
+                    <span className="text-signal-600">{i + 1}</span>
+                    {f.caption}
+                  </p>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
         </section>
 
@@ -203,155 +215,184 @@ export default function PartnersPage() {
         </section>
 
         {/* ── Referral commission ──────────────────────────────── */}
-        <section id="commission" className="grain relative scroll-mt-16 overflow-hidden bg-ink py-20 text-paper sm:py-28">
-          <div className="container-x relative">
-            <SectionHeading dark label="Referral commission" title={<>One introduction, <span className="accent-serif text-signal">two years of earnings.</span></>}>
-              Every project your client does with us counts for 24 months, not only the first one.
-            </SectionHeading>
+        <section id="commission" className="scroll-mt-16 bg-paper-50 py-20 text-ink sm:py-28">
+          <div className="container-x">
+            <h2 className="display max-w-[17em] text-balance text-[2.4rem] font-semibold leading-[1.06] sm:text-[3.4rem]">
+              How one introduction can earn you <span className="accent-serif text-signal-600">{usd(exampleTotal)}</span>
+            </h2>
+            <p className="mt-5 max-w-[38em] text-pretty text-[18px] leading-[1.6] text-[#2B2F3A] sm:text-[20px]">
+              You introduce a company once. Every payment it makes to us in the next 24 months earns you a share. Here is how that can add up.
+            </p>
 
-            <ol className="mt-14 grid gap-4 lg:grid-cols-[1.4fr_1fr_0.8fr]">
+            {/* The example client: what each payment brings in, and what it adds up to */}
+            <div className="mt-12 grid overflow-hidden rounded-[24px] border border-ink/10 bg-white shadow-[0_30px_60px_-40px_rgba(74,32,20,0.4)] lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+              <div className="px-5 py-7 sm:px-9 sm:py-9">
+                {exampleYears.map((y) => (
+                  <div key={y.year} className="mt-9 first:mt-0">
+                    <h3 className="flex items-baseline justify-between gap-4 text-[19px] font-bold">
+                      {y.label}
+                      <span className="text-[16px] font-semibold text-signal-600">You earn {y.rate}%</span>
+                    </h3>
+                    <ol className="mt-3">
+                      {y.projects.map((r) => (
+                        <li key={r.month} className="flex items-center justify-between gap-4 border-t border-ink/10 py-3.5">
+                          <div className="min-w-0">
+                            <p className="text-[16.5px] font-semibold leading-snug">{r.project}</p>
+                            <p className="mt-0.5 text-[15px] text-ink/65">
+                              Month {r.month}, pays {usd(r.fee)}
+                            </p>
+                          </div>
+                          <p className="shrink-0 font-display text-[22px] font-bold tracking-[-0.02em] sm:text-[26px]">+{usd(r.earned)}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-col justify-center bg-[#FDF1E7] px-5 py-9 sm:px-9">
+                <p className="text-[18px] font-semibold">You earn in total</p>
+                <p className="mt-1 font-display text-[64px] font-bold leading-[1.05] tracking-[-0.035em] sm:text-[80px] lg:text-[66px] xl:text-[82px]">{usd(exampleTotal)}</p>
+                <p className="mt-2 text-[17px] text-[#2B2F3A]">from one client, over 24 months</p>
+                <dl className="mt-7 border-t border-ink/15 text-[17px]">
+                  {exampleYears.map((y) => (
+                    <div key={y.year} className="flex justify-between gap-4 border-b border-ink/15 py-3">
+                      <dt>
+                        {y.label}, {y.rate}% of {usd(y.paid)}
+                      </dt>
+                      <dd className="font-bold">{usd(y.earned)}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <ApplyAsButton detail={{ model: 'referral', type: 'referral' }} className="mt-8 inline-flex h-14 items-center justify-center rounded-full bg-signal-600 px-7 text-[17px] font-semibold text-white transition-colors hover:bg-signal-700">
+                  Become a referral partner
+                </ApplyAsButton>
+                <p className="mt-3 text-center text-[15px] text-ink/70">Free to join. Takes about three minutes.</p>
+              </div>
+            </div>
+            <p className="mt-4 max-w-[60em] text-[15px] leading-relaxed text-ink/65">
+              An example, not a forecast, with no third-party costs. After 24 months the commission for that client ends. Every new client you introduce starts again at {commission.firstYear}%.
+            </p>
+
+            {/* One project, worked out left to right */}
+            <div className="mt-20">
+              <h3 className="display text-balance text-[1.9rem] font-semibold leading-tight sm:text-[2.3rem]">What you earn on a {usd(projectExample.payment)} project</h3>
+              <ol className="mt-7 grid border-y border-ink/15 md:grid-cols-[1fr_1fr_1fr_1.15fr]">
+                {[
+                  { label: 'Your client pays', value: usd(projectExample.payment), note: 'The project price' },
+                  { label: 'Agreed costs come out', value: `−${usd(projectExample.costs)}`, note: 'Hosting and API usage' },
+                  { label: 'Your share is based on', value: usd(projectExample.base), note: 'Taxes are never deducted' },
+                  { label: `You earn ${commission.firstYear}%`, value: usd(projectExample.earned), note: `Paid within ${commission.payoutDays} days`, result: true },
+                ].map((c) => (
+                  <li
+                    key={c.label}
+                    className={cn(
+                      'flex items-center justify-between gap-4 border-t border-ink/15 py-4 first:border-t-0 md:block md:border-l md:border-t-0 md:px-6 md:py-7 md:first:border-l-0 md:first:pl-0',
+                      c.result && 'text-signal-600',
+                    )}
+                  >
+                    <div>
+                      <p className="text-[16.5px] font-semibold">{c.label}</p>
+                      <p className={cn('text-[15px] md:hidden', !c.result && 'text-ink/65')}>{c.note}</p>
+                    </div>
+                    <p className={cn('shrink-0 font-display font-bold leading-none tracking-[-0.025em] md:mt-2 md:flex md:h-[56px] md:items-end', c.result ? 'text-[32px] md:text-[44px] xl:text-[52px]' : 'text-[24px] md:text-[32px] xl:text-[38px]')}>{c.value}</p>
+                    <p className={cn('mt-2.5 hidden text-[15px] md:block', !c.result && 'text-ink/65')}>{c.note}</p>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-4 max-w-[46em] text-pretty text-[17px] leading-relaxed text-[#2B2F3A]">
+                If the project has no third-party costs, you earn the full {commission.firstYear}%, which is {usd(projectExample.earnedWithoutCosts)}.
+              </p>
+            </div>
+
+            {/* What a partner worries about before sending a client */}
+            <ul className="mt-20 grid gap-x-12 gap-y-9 md:grid-cols-3">
               {[
-                { period: 'Year 1', big: `${commission.firstYear}%`, text: 'Of eligible client payments we receive in the first 12 months.', cls: 'bg-signal' },
-                { period: 'Year 2', big: `${commission.secondYear}%`, text: 'Of eligible payments from the same client in months 13 to 24.', cls: 'border border-white/15 bg-white/[0.08]' },
-                { period: 'After 2 years', big: 'Ends', text: 'For that client only. Each new client starts again at year 1.', cls: 'border border-dashed border-white/20' },
-              ].map((c) => (
-                <li key={c.period} className={cn('rounded-[24px] p-6 sm:p-8', c.cls)}>
-                  <p className="font-medium">{c.period}</p>
-                  <p className="display mt-4 text-5xl font-semibold sm:text-6xl">{c.big}</p>
-                  <p className="mt-4 text-pretty leading-relaxed text-paper/85">{c.text}</p>
+                { icon: Banknote, title: 'You are paid fast', text: `Within ${commission.payoutDays} days after each client payment clears. You do not wait for the project to be finished.` },
+                { icon: ShieldCheck, title: 'Your client stays registered to you', text: 'You get a signed agreement and written confirmation, so there is no doubt about who introduced them.' },
+                { icon: FileSignature, title: 'Nothing is deducted by surprise', text: 'Any third-party cost is listed in writing before the project begins. If it is not listed, it is not deducted.' },
+              ].map(({ icon: Icon, title, text }) => (
+                <li key={title}>
+                  <Icon className="h-7 w-7 text-signal-600" strokeWidth={1.75} aria-hidden />
+                  <h3 className="mt-4 text-balance text-[19px] font-bold leading-snug">{title}</h3>
+                  <p className="mt-2 text-pretty text-[17px] leading-relaxed text-ink/70">{text}</p>
                 </li>
               ))}
-            </ol>
+            </ul>
 
-            <div className="mt-16">
-              <h3 className="display text-3xl font-semibold">How one project is calculated</h3>
-              <p className="mt-3 max-w-2xl text-pretty leading-relaxed text-paper/70">
-                Only third-party costs agreed in writing before the project begins are taken out. Taxes are never deducted.
-              </p>
-              <div className="mt-8 grid gap-4 md:grid-cols-2">
-                {baseExamples.map((e) => (
-                  <div key={e.title} className="flex flex-col rounded-[24px] border border-white/15 p-6 sm:p-8">
-                    <h4 className="text-lg font-semibold">{e.title}</h4>
-                    <dl className="mt-5 flex flex-1 flex-col text-[15px]">
-                      {[
-                        ['Client pays', usd(e.payment)],
-                        ...(e.costs.length ? e.costs.map((c) => [c.label, `−${usd(c.amount)}`]) : [['Third-party costs', usd(0)]]),
-                        ['Commission is based on', usd(e.base)],
-                      ].map(([k, v]) => (
-                        <div key={k} className="flex justify-between gap-4 border-b border-white/10 py-3">
-                          <dt className="text-paper/70">{k}</dt>
-                          <dd className="font-medium tabular-nums">{v}</dd>
-                        </div>
-                      ))}
-                      <div className="mt-auto flex items-baseline justify-between gap-4 pt-5">
-                        <dt className="font-semibold">You earn {commission.firstYear}%</dt>
-                        <dd className="display text-3xl font-semibold tabular-nums text-signal-300">{usd(e.earned)}</dd>
-                      </div>
-                    </dl>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-16 grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
-              <div>
-                <h3 className="display text-3xl font-semibold">One client over two years</h3>
-                <table className="mt-6 w-full border-collapse text-left text-[15px]">
-                  <thead className="text-sm text-paper/60">
-                    <tr className="border-b border-white/15">
-                      <th scope="col" className="py-3 pr-3 font-medium">Project</th>
-                      <th scope="col" className="px-2 py-3 text-right font-medium">Paid</th>
-                      <th scope="col" className="px-2 py-3 text-right font-medium">Rate</th>
-                      <th scope="col" className="py-3 pl-2 text-right font-medium">You earn</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {commissionExample.map((r) => (
-                      <tr key={r.when} className="border-b border-white/10">
-                        <td className="py-4 pr-3">
-                          <span className="block font-medium">{r.project}</span>
-                          <span className="text-sm text-paper/60">{r.when}</span>
-                        </td>
-                        <td className="px-2 py-4 text-right tabular-nums">{usd(r.fee)}</td>
-                        <td className="px-2 py-4 text-right tabular-nums">{r.rate}%</td>
-                        <td className="py-4 pl-2 text-right font-semibold tabular-nums">{usd(r.earned)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                  <tfoot>
-                    <tr>
-                      <th scope="row" colSpan={3} className="py-5 pr-3 text-lg font-semibold">Your total from one introduction</th>
-                      <td className="display py-5 pl-2 text-right text-3xl font-semibold tabular-nums text-signal-300">{usd(commissionExample.reduce((n, r) => n + r.earned, 0))}</td>
-                    </tr>
-                  </tfoot>
-                </table>
-                <p className="mt-2 text-sm text-paper/60">Example with no third-party costs. It shows the calculation, not a forecast of earnings.</p>
-              </div>
-              <dl className="space-y-7 self-start rounded-[24px] border border-white/15 p-6 sm:p-8">
-                {[
-                  { icon: CalendarDays, title: 'When you are paid', text: payoutTimeText },
-                  { icon: Banknote, title: 'How you are paid', text: payoutMethodText },
-                  { icon: FileSignature, title: 'What protects you', text: 'A signed referral agreement, and written confirmation that the client is registered to you.' },
-                ].map(({ icon: Icon, title, text }) => (
-                  <div key={title}>
-                    <dt className="flex items-center gap-3 text-lg font-semibold">
-                      <Icon className="h-5 w-5 text-signal-300" aria-hidden />
-                      {title}
-                    </dt>
-                    <dd className="mt-2 text-pretty leading-relaxed text-paper/70">{text}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-
-            <div className="mt-16 border-t border-white/15 pt-10">
-              <h3 className="display text-3xl font-semibold">The rules, in plain words</h3>
-              <dl className="mt-8 grid gap-x-12 gap-y-8 sm:grid-cols-2">
-                {referralRules.map((r) => (
+            {/* Full terms stay on the page, folded away so they do not compete with the offer */}
+            <details className="group mt-14 border-y border-ink/15">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[18px] font-semibold marker:hidden [&::-webkit-details-marker]:hidden">
+                Read all commission terms
+                <Plus className="h-5 w-5 shrink-0 transition-transform group-open:rotate-45" aria-hidden />
+              </summary>
+              <dl className="grid gap-x-14 gap-y-7 pb-9 pt-3 md:grid-cols-2">
+                {[...referralRules, { title: 'How you are paid', text: payoutMethodText }].map((r) => (
                   <div key={r.title}>
-                    <dt className="font-semibold">{r.title}</dt>
-                    <dd className="mt-1.5 text-pretty leading-relaxed text-paper/70">{r.text}</dd>
+                    <dt className="text-[16.5px] font-semibold">{r.title}</dt>
+                    <dd className="mt-1.5 text-pretty text-[16px] leading-relaxed text-ink/70">{r.text}</dd>
                   </div>
                 ))}
               </dl>
-              <ApplyAsButton detail={{ model: 'referral', type: 'referral' }} className="group mt-10 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-signal px-7 text-[15px] font-medium text-paper transition-colors hover:bg-signal-600">
-                Become a referral partner
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </ApplyAsButton>
+            </details>
+
+            <div className="mt-14 flex flex-col gap-8 rounded-[24px] bg-[#FDF1E7] px-6 py-9 sm:px-10 sm:py-11 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+              <div>
+                <h3 className="display text-balance text-[1.9rem] font-semibold leading-tight sm:text-[2.3rem]">Already have a client in mind?</h3>
+                <p className="mt-2 max-w-[34em] text-pretty text-[17px] leading-relaxed text-[#2B2F3A] sm:text-[18px]">Apply today. You read and sign the agreement first, then introduce them, so your commission is protected from day one.</p>
+              </div>
+              <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+                <ApplyAsButton detail={{ model: 'referral', type: 'referral' }} className="inline-flex h-14 items-center justify-center whitespace-nowrap rounded-full bg-signal-600 px-7 text-[17px] font-semibold text-white transition-colors hover:bg-signal-700">
+                  Become a referral partner
+                </ApplyAsButton>
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-ink/25 px-6 text-[17px] font-semibold transition-colors hover:border-ink/60">
+                  <MessageCircle className="h-5 w-5" aria-hidden />
+                  Ask on WhatsApp
+                </a>
+              </div>
             </div>
           </div>
         </section>
 
         {/* ── Each programme, step by step ─────────────────────── */}
-        <section id="process" className="scroll-mt-16 bg-paper py-20 text-ink sm:py-28">
-          <div className="container-x">
-            <SectionHeading label="Step by step" title={<>From first message <span className="accent-serif text-signal">to payment.</span></>}>
-              What happens in each programme, in order, including who pays whom.
-            </SectionHeading>
-            <div className="mt-14">
-              {models.map((m) => (
-                <article key={m.id} className="grid gap-8 border-t border-ink/15 py-12 lg:grid-cols-[0.7fr_1.6fr] lg:gap-16">
-                  <div className="lg:sticky lg:top-28 lg:self-start">
-                    <h3 className="display text-4xl font-semibold">{m.label}</h3>
-                    <p className="mt-2 text-lg text-ink/65">{m.tagline}</p>
-                    <ApplyAsButton detail={{ model: m.id }} className="group mt-6 inline-flex items-center gap-2 text-[15px] font-medium transition-colors hover:text-signal">
-                      Apply for this programme
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                    </ApplyAsButton>
-                  </div>
-                  <ol className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-                    {m.steps.map((st, i) => (
-                      <li key={st.title} className="flex gap-4">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-sm font-semibold text-paper">{i + 1}</span>
-                        <div>
-                          <p className="pt-1 text-lg font-semibold leading-snug">{st.title}</p>
-                          <p className="mt-1.5 text-pretty leading-relaxed text-ink/65">{st.text}</p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                </article>
-              ))}
+        <section id="process" className="relative scroll-mt-16 bg-[#120B09] py-20 text-paper sm:py-28">
+          {/* Dark into brand orange. The layer is one screen tall and stays put, so the light never moves behind the cards. */}
+          <div aria-hidden className="pointer-events-none absolute inset-0">
+            <div className="grain sticky top-0 h-svh max-h-full bg-[radial-gradient(75%_85%_at_100%_100%,#E4532A_0%,rgba(190,62,30,0.8)_26%,rgba(104,34,18,0.55)_54%,transparent_82%),radial-gradient(55%_60%_at_0%_100%,rgba(150,48,24,0.55),transparent_78%)]" />
+          </div>
+          <div className="container-x relative">
+            <h2 className="display max-w-[15em] text-balance text-[2.4rem] font-semibold leading-[1.06] sm:text-[3.4rem]">
+              From first introduction <span className="accent-serif text-[#FF9A73]">to getting paid</span>
+            </h2>
+            <p className="mt-5 max-w-[36em] text-pretty text-[18px] leading-[1.6] text-paper/80 sm:text-[20px]">
+              Every step of each programme, in order. The steps in red are where the money reaches you.
+            </p>
+            <div className="mt-12 lg:mt-14">
+              <ProgrammeStack />
+            </div>
+
+            {/* Comes into view right under the finished stack, when all three options have been seen */}
+            <div className="mt-12 flex flex-col gap-7 lg:mt-14 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+              <div>
+                <h3 className="display text-balance text-[2rem] font-semibold leading-[1.1] sm:text-[2.6rem]">Ready to bring your first client?</h3>
+                <p className="mt-3 max-w-[33em] text-pretty text-[18px] leading-[1.55] text-paper/85">
+                  Apply in about three minutes. If you are not sure which programme fits, choose “Not sure yet” and we will help you decide.
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+                <ApplyAsButton detail={{}} className="inline-flex h-14 items-center justify-center whitespace-nowrap rounded-full bg-paper px-8 text-[17px] font-semibold text-ink transition-colors hover:bg-white">
+                  Apply to partner
+                </ApplyAsButton>
+                <a
+                  href={site.bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-paper/60 bg-ink/25 px-7 text-[17px] font-semibold text-paper transition-colors hover:border-paper hover:bg-ink/45"
+                >
+                  <CalendarDays className="h-5 w-5" aria-hidden />
+                  Book a call first
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -401,19 +442,19 @@ export default function PartnersPage() {
         <section className="grain relative overflow-hidden bg-ink py-20 text-paper sm:py-28">
           <div className="container-x relative">
             <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-              <SectionHeading dark label="What you can offer your clients" title={<>Nine services, <span className="accent-serif text-signal">one engineering team.</span></>}>
-                Everything below can be referred, delivered together or sold under your brand.
+              <SectionHeading dark label="What you can offer your clients" title={<>AI and software, <span className="accent-serif block text-signal">one engineering team.</span></>}>
+                Refer any of these, deliver them with us or sell them under your own brand.
               </SectionHeading>
               <Link href="/services" className="inline-flex shrink-0 items-center gap-2 text-[15px] font-medium text-paper/75 transition-colors hover:text-signal-300">
-                All services
+                See all {coreServices.length} services
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
 
             <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {coreServices.map((s, i) => (
+              {offered.map((s, i) => (
                 <Reveal as="li" key={s.id} delay={(i % 3) * 0.06}>
-                  <Link href={`/services/${s.id}`} className="group block overflow-hidden rounded-[22px] border border-white/10 bg-white/[0.03] transition-colors hover:border-white/25">
+                  <Link href={`/services/${s.id}`} className="group block h-full overflow-hidden rounded-[22px] border border-white/10 bg-white/[0.03] transition-colors hover:border-white/25">
                     <div className="relative aspect-video overflow-hidden">
                       <Image src={`/menu/services-${s.id}.jpg`} alt={`${s.title}: preview`} fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                     </div>
@@ -428,11 +469,29 @@ export default function PartnersPage() {
                 </Reveal>
               ))}
             </ul>
+
+            <div className="mt-10 flex flex-col gap-7 rounded-[24px] bg-[#FDF1E7] px-6 py-9 text-ink sm:px-10 sm:py-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+              <div>
+                <h3 className="display text-balance text-[1.9rem] font-semibold leading-tight sm:text-[2.3rem]">Does a client need one of these?</h3>
+                <p className="mt-2 max-w-[33em] text-pretty text-[17px] leading-relaxed text-[#2B2F3A] sm:text-[18px]">
+                  Tell us which one when you apply. We talk it through with you before you promise your client anything.
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+                <ApplyAsButton detail={{}} className="inline-flex h-14 items-center justify-center whitespace-nowrap rounded-full bg-signal-600 px-8 text-[17px] font-semibold text-white transition-colors hover:bg-signal-700">
+                  Apply to partner
+                </ApplyAsButton>
+                <a href={whatsappService} target="_blank" rel="noopener noreferrer" className="inline-flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-ink/25 px-6 text-[17px] font-semibold transition-colors hover:border-ink/60">
+                  <MessageCircle className="h-5 w-5" aria-hidden />
+                  Ask on WhatsApp
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
         {/* ── What you can count on ────────────────────────────── */}
-        <section className="bg-paper py-20 text-ink sm:py-28">
+        <section className="bg-paper-200/60 py-20 text-ink sm:py-28">
           <div className="container-x grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
             <Reveal className="relative order-2 lg:order-1">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[28px]">
@@ -468,64 +527,19 @@ export default function PartnersPage() {
           </div>
         </section>
 
-        {/* ── How it works ─────────────────────────────────────── */}
-        <section id="how" className="scroll-mt-20 bg-paper-200/60 py-20 text-ink sm:py-28">
-          <div className="container-x">
-            <SectionHeading label="Getting started" title={<>Four steps to <span className="accent-serif text-signal">your first client.</span></>} />
-            <ol className="relative mt-14 grid gap-5 md:grid-cols-4">
-              <div aria-hidden className="absolute left-0 right-0 top-[27px] hidden h-px bg-gradient-to-r from-signal via-ink/20 to-ink/10 md:block" />
-              {steps.map((s, i) => (
-                <Reveal as="li" key={s.title} delay={i * 0.08} className="relative">
-                  <span className={cn('relative z-10 flex h-14 w-14 items-center justify-center rounded-full border-4 border-paper-200 font-mono text-lg font-semibold', i === 0 ? 'bg-signal text-paper' : 'bg-ink text-paper')}>
-                    {i + 1}
-                  </span>
-                  <h3 className="display mt-5 text-2xl font-semibold">{s.title}</h3>
-                  <p className="mt-2 text-pretty leading-relaxed text-ink/60">{s.text}</p>
-                </Reveal>
-              ))}
-            </ol>
-          </div>
-        </section>
 
         {/* ── Apply ────────────────────────────────────────────── */}
-        <section id="apply" className="scroll-mt-16 bg-paper py-20 text-ink sm:py-28">
-          <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-            <div className="lg:sticky lg:top-28 lg:self-start">
-              <p className="eyebrow text-signal">Apply</p>
-              <h2 className="display mt-4 text-balance text-[2.5rem] font-semibold leading-[1.02] sm:text-6xl">
-                Let’s build <span className="accent-serif text-signal">together.</span>
-              </h2>
-              <p className="mt-5 text-pretty text-lg leading-relaxed text-ink/65">
-                Four short steps, about three minutes. No fee, no commitment. We read every application.
-              </p>
-              <div className="relative mt-8 hidden aspect-[16/10] overflow-hidden rounded-[24px] lg:block">
-                <Image src={photos.reviewingScreen.src} alt={photos.reviewingScreen.alt} fill sizes="460px" className="object-cover" />
-              </div>
-              <div className="mt-8 rounded-[22px] border border-ink/10 bg-paper-200/50 p-5">
-                <p className="text-[15px] font-semibold">Prefer to talk first?</p>
-                <ul className="mt-3 space-y-2.5 text-[15px]">
-                  <li>
-                    <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 text-ink/70 transition-colors hover:text-signal">
-                      <MessageCircle className="h-4 w-4" />
-                      Ask on WhatsApp
-                    </a>
-                  </li>
-                  <li>
-                    <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 text-ink/70 transition-colors hover:text-signal">
-                      <CalendarDays className="h-4 w-4" />
-                      Book a call
-                    </a>
-                  </li>
-                  <li>
-                    <a href={`mailto:${site.email}?subject=${encodeURIComponent('Partnership question')}`} className="inline-flex items-center gap-2.5 text-ink/70 transition-colors hover:text-signal">
-                      <Mail className="h-4 w-4" />
-                      {site.email}
-                    </a>
-                  </li>
-                </ul>
-              </div>
+        <section id="apply" className="scroll-mt-16 bg-paper py-16 text-ink sm:py-24">
+          <div className="container-x">
+            <h2 className="display text-[2.5rem] font-semibold leading-[1.05] sm:text-[3.6rem]">
+              Apply to partner <span className="accent-serif block text-signal">in three steps</span>
+            </h2>
+            <p className="mt-5 max-w-[36em] text-pretty text-[18px] leading-[1.6] text-ink/70 sm:text-[20px]">
+              It takes about three minutes. There is no fee and no commitment, and we read every application.
+            </p>
+            <div className="mt-9 sm:mt-12">
+              <PartnerApply />
             </div>
-            <PartnerApply />
           </div>
         </section>
 

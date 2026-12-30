@@ -16,7 +16,7 @@ export const absoluteUrl = (path = '/') => new URL(path, site.url).toString();
  * Date the sitemap reports as "last modified". Search engines ignore lastmod when it is always "today", so
  * bump this only when page content really changes.
  */
-export const contentUpdated = '2026-12-04';
+export const contentUpdated = '2026-12-30';
 
 /**
  * Every public, indexable route. /brand/* is internal and is excluded here and in robots.ts. A function, so scheduled

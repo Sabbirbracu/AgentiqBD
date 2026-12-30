@@ -13,23 +13,28 @@ import {
   type PartnerApplication,
 } from '@/lib/partners';
 import { clientIp, createRateLimiter, emailShell, esc, inbox, looksLikeBot, rowsTable, sectionLabel, sendEmail } from '@/lib/server/mail';
+import { saveApplication } from '@/lib/server/save-application';
 
 /**
- * Partner applications from /partners. Two emails through Resend (helpers and env in lib/server/mail.ts):
+ * Partner applications from /partners. Each one is saved in our dashboard (lib/server/save-application.ts) and sent as
+ * two emails through Resend (helpers and env in lib/server/mail.ts):
  *   1. to the team, reply-to = the applicant
  *   2. a confirmation to the applicant, reply-to = site.email. If only this one fails, the application still counts.
  *
  *   PARTNER_INBOX    where applications go (comma-separated for several). Default: site.email.
  *
- * Nothing is stored here. Spam guards: a hidden honeypot field, a minimum fill time and a per-IP rate limit.
+ * The application counts when it reached us at least one way, saved or emailed. Spam guards: a hidden honeypot field, a minimum fill time and a per-IP rate limit.
  */
 
 export const dynamic = 'force-dynamic';
 
 const rateLimited = createRateLimiter(5, 10 * 60 * 1000);
 
-function emailHtml(a: PartnerApplication) {
+const notSaved = 'This application could not be saved in the dashboard. This email is the only copy.';
+
+function emailHtml(a: PartnerApplication, saveFailed: boolean) {
   const body =
+    (saveFailed ? `<p style="margin:0 0 16px;color:#b3261e"><strong>${notSaved}</strong></p>` : '') +
     rowsTable([
       ['Partner type', labelOfType(a.type)],
       ['Preferred model', labelOfModel(a.model)],
@@ -120,18 +125,24 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: 'invalid', fields: errors }, { status: 422 });
   }
 
-  const result = await sendEmail(
+  const saved = await saveApplication(a);
+  const saveFailed = saved === 'failed';
+
+  const emailed = await sendEmail(
     {
       to: inbox(process.env.PARTNER_INBOX, site.email),
       replyTo: a.email,
       subject: applicationSubject(a),
-      html: emailHtml(a),
-      text: applicationText(a),
+      html: emailHtml(a, saveFailed),
+      text: saveFailed ? `${notSaved}\n\n${applicationText(a)}` : applicationText(a),
     },
     'partners',
   );
-  if (result === 'not_configured') return NextResponse.json({ ok: false, error: 'not_configured' }, { status: 503 });
-  if (result === 'failed') return NextResponse.json({ ok: false, error: 'send_failed' }, { status: 502 });
+  if (saved !== 'saved' && emailed !== 'sent') {
+    return emailed === 'not_configured'
+      ? NextResponse.json({ ok: false, error: 'not_configured' }, { status: 503 })
+      : NextResponse.json({ ok: false, error: 'send_failed' }, { status: 502 });
+  }
 
   const confirmation = await sendEmail(
     { to: [a.email], replyTo: site.email, subject: 'We received your partner application · Agentiq BD', html: confirmationHtml(a), text: confirmationText(a) },

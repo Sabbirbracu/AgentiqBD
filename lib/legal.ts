@@ -38,7 +38,7 @@ export const privacyPolicy: LegalDoc = {
   description:
     'How Agentiq BD collects, uses, shares and protects personal information when you visit agentiqbd.com, contact us, book a call or work with us.',
   effective: '2026-10-30',
-  updated: '2026-12-29',
+  updated: '2026-12-30',
   intro:
     'This policy explains what personal information Agentiq BD collects, why we collect it, who we share it with and the choices you have. It covers our website at agentiqbd.com, enquiries, discovery calls, the free AI Business Audit and the projects we deliver for clients.',
   summary: [
@@ -71,7 +71,7 @@ export const privacyPolicy: LegalDoc = {
           ],
         },
         'Job applications. If you apply for a role, we receive your CV, your note and anything else you send, such as work samples or a voice or video recording. We use these only to assess your application.',
-        'Partner applications. If you apply through the form on our partner page, we receive the answers you enter: your name, email address, country, and optionally your company, phone or WhatsApp number, website, the services your clients ask for and your message. The form sends them to us by email through our email delivery provider, Resend, which also delivers a confirmation email to you. Our website does not store them. We use them to assess your application and reply to you.',
+        'Partner applications. If you apply through the form on our partner page, we receive the answers you enter: your name, email address, country, and optionally your company, phone or WhatsApp number, website, the services your clients ask for and your message. The form sends them to us by email through our email delivery provider, Resend, which also delivers a confirmation email to you. We may also save them in our own partner system, which only our team can open. If you become a partner, your account there uses these details. We use them to assess your application, reply to you and run the partnership.',
         'Audit bookings. If you book the free AI Business Audit through the form on our audit page, we receive the answers you enter: your name, position, email address, phone or WhatsApp number, where your business is based, the business name, website, industry, team size and overview, the areas you want to improve, the tools you use, how and when you would like to meet, and your time zone, which your browser provides. The form sends them to us by email through Resend, and Resend also delivers a confirmation email to you. Our website does not store them. We use them only to prepare your audit and contact you about it, and we do not use them to train AI models.',
         'Bookings. If you book a discovery call through our scheduling link, the scheduling provider shares your name, email address, the time you chose and any answers you give with us.',
         'Information collected automatically. Like almost every website, our server records basic technical details for each request: IP address, browser and device type, the page requested, the referring page, and the date and time. We use these logs to keep the site secure and to fix problems, not to build profiles of visitors.',
@@ -174,6 +174,7 @@ export const privacyPolicy: LegalDoc = {
           list: [
             'Enquiries that do not lead to a project: up to 24 months after our last contact.',
             'Job applications that do not lead to a hire: up to 12 months after the role is filled, so we can contact you about future roles. Ask us and we will delete yours sooner.',
+            'Partner applications that do not lead to a partnership: up to 24 months after our last contact. Ask us and we will delete yours sooner.',
             'Client and project records: for the length of the relationship, and afterwards for as long as tax, accounting or other laws require.',
             'Server logs: normally no longer than 90 days, unless needed to investigate a security issue.',
           ],

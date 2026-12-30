@@ -1,3 +1,4 @@
+import { countryOptions } from '@/lib/audit-booking';
 import { photos } from '@/lib/blog/photos';
 import { coreServices, site } from '@/lib/content';
 
@@ -20,7 +21,7 @@ import { coreServices, site } from '@/lib/content';
  *   - `replyTime`: how fast you answer applications (empty = not shown)
  *
  * Applications are submitted to /api/partners, which emails them to the team and a confirmation to the applicant
- * through Resend (nothing is stored on our server). Keep the privacy policy in step if the form changes.
+ * through Resend and saves them in our dashboard (lib/server/save-application.ts). Keep the privacy policy in step if the form changes.
  */
 
 export const partnerPath = '/partners';
@@ -45,21 +46,30 @@ export const payoutTimeText = `Within ${payoutDays} days after each client payme
 
 export const payoutMethodText = `We agree the payment method, and any transfer fee, with you in the agreement before you introduce a client. The minimum withdrawal is $${minWithdrawal}.`;
 
-/** How the commission base is worked out (the owner's own two examples). */
-export const baseExamples = [
-  { title: 'With third-party costs', payment: 5000, costs: [{ label: 'Server and hosting', amount: 600 }, { label: 'API usage', amount: 200 }] },
-  { title: 'Without third-party costs', payment: 5000, costs: [] },
-].map((e) => {
-  const base = e.payment - e.costs.reduce((n, c) => n + c.amount, 0);
-  return { ...e, base, earned: (base * firstYear) / 100 };
-});
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
-/** Two-year example on the page. Invented payments without third-party costs; commission is calculated from the policy. */
+/** One project with agreed third-party costs, worked out step by step on the page and in the FAQ. */
+export const projectExample = (() => {
+  const payment = 20000;
+  const costs = 1000;
+  const base = payment - costs;
+  return { payment, costs, base, earned: (base * firstYear) / 100, earnedWithoutCosts: (payment * firstYear) / 100 };
+})();
+
+/**
+ * Two-year example on the page. Invented payments without third-party costs; commission is calculated from the policy.
+ * The hero reads its "$40,000 a year" from here too, so keep both years at the same total.
+ */
 export const commissionExample = [
-  { when: 'Month 1', project: 'AI chatbot for the website', fee: 2000, rate: firstYear },
-  { when: 'Month 8', project: 'Order and inventory system', fee: 5000, rate: firstYear },
-  { when: 'Month 16', project: 'Workflow automation', fee: 2500, rate: secondYear },
-].map((r) => ({ ...r, earned: (r.fee * r.rate) / 100 }));
+  { year: 1, month: 1, project: 'Order and inventory system', fee: 20000 },
+  { year: 1, month: 5, project: 'AI agent for customer support', fee: 10000 },
+  { year: 1, month: 10, project: 'Customer web portal', fee: 10000 },
+  { year: 2, month: 15, project: 'HR and payroll system', fee: 20000 },
+  { year: 2, month: 21, project: 'Accounting and reporting system', fee: 20000 },
+].map((r) => {
+  const rate = r.year === 1 ? firstYear : secondYear;
+  return { ...r, rate, earned: (r.fee * rate) / 100 };
+});
 
 /** The small print, in plain words. */
 export const referralRules: { title: string; text: string }[] = [
@@ -163,7 +173,10 @@ export const models: {
   youDo: string;
   weDo: string;
   bestFor: string;
-  steps: { title: string; text: string }[];
+  /** Apply button on the step-by-step card. */
+  cta: string;
+  /** `paid` marks the steps where money reaches the partner. */
+  steps: { title: string; text: string; paid?: boolean }[];
 }[] = [
   {
     id: 'referral',
@@ -177,13 +190,14 @@ export const models: {
     youDo: 'Make a warm introduction',
     weDo: 'Scope, build, launch and support',
     bestFor: 'You want to help a client without running a software project.',
+    cta: 'Apply to refer',
     steps: [
-      { title: 'We sign a referral agreement', text: `It states your ${firstYear}% and ${secondYear}%, the 24-month period, how you are paid and any transfer fee.` },
-      { title: 'You introduce the client', text: 'By email, WhatsApp or a short call. We confirm in writing that the client is registered to you.' },
-      { title: 'We scope and quote', text: 'We speak with the client, understand the problem and send a proposal. Any third-party cost is listed before the project begins.' },
-      { title: 'The client pays, we build', text: 'We tell you when a payment clears and how much it was. You do not have to manage anything.' },
-      { title: 'You receive your commission', text: payoutTimeText },
-      { title: 'The client comes back, you earn again', text: `Repeat projects count too: ${firstYear}% of payments in the first year and ${secondYear}% in the second. You do not need to introduce them again.` },
+      { title: 'Sign the agreement', text: `Your ${firstYear}%, ${secondYear}%, 24 months and payment method, all in writing.` },
+      { title: 'Introduce the client', text: 'By email, WhatsApp or a call. We confirm in writing that they are registered to you.' },
+      { title: 'We scope and quote', text: 'We meet the client and send a proposal, with any third-party cost listed.' },
+      { title: 'Client pays, we build', text: 'We tell you when each payment clears and how much it was.' },
+      { title: 'You get paid', text: `Within ${payoutDays} days after each client payment clears, not at the end of the project.`, paid: true },
+      { title: 'New project, paid again', text: 'Repeat work within the 24 months pays you too, with no new introduction.', paid: true },
     ],
   },
   {
@@ -198,12 +212,13 @@ export const models: {
     youDo: 'Strategy, design or account management',
     weDo: 'Engineering, AI and integrations',
     bestFor: 'Your client wants to meet the engineers directly.',
+    cta: 'Apply to deliver together',
     steps: [
-      { title: 'We split the work', text: 'You choose what your team handles. We take engineering, AI and integrations.' },
-      { title: 'Each team prices its own part', text: 'You decide your fee. We give you ours in writing, so the full price is clear before the client sees it.' },
-      { title: 'We agree who invoices', text: 'One invoice from you, one from us, or one each. The choice and the payment dates go into the project agreement.' },
-      { title: 'We deliver side by side', text: 'Both teams join client calls, and everyone sees the same progress.' },
-      { title: 'Each team is paid for its part', text: 'On the dates written in the agreement. Later projects are quoted the same way.' },
+      { title: 'Split the work', text: 'You choose what your team handles. We take engineering, AI and integrations.' },
+      { title: 'Price your part', text: 'You set your fee. We give you ours in writing before the client sees a total.' },
+      { title: 'Agree who invoices', text: 'One invoice or two. The payment dates go into the project agreement.' },
+      { title: 'Deliver side by side', text: 'Both teams join client calls, and everyone sees the same progress.' },
+      { title: 'You get paid', text: 'You receive the fee for your part on the agreed dates.', paid: true },
     ],
   },
   {
@@ -218,12 +233,13 @@ export const models: {
     youDo: 'Own the client and the relationship',
     weDo: 'Build behind the scenes, under your name',
     bestFor: 'You want AI as part of your own service list.',
+    cta: 'Apply for white-label',
     steps: [
-      { title: 'You bring the brief', text: 'Tell us what your client needs. We ask the technical questions through you.' },
-      { title: 'We quote you a build price', text: 'A written scope, timeline and price, sent to you only.' },
-      { title: 'You set the client price', text: 'Add your margin and send the proposal under your own name. What you charge is your decision.' },
-      { title: 'We build under your brand', text: 'Your client only sees your name. You get working demos to present.' },
-      { title: 'Your client pays you, you pay us', text: 'You pay our build price on the dates in our agreement and keep the rest.' },
+      { title: 'Bring the brief', text: 'Tell us what your client needs. We ask our technical questions through you.' },
+      { title: 'Get our build price', text: 'Scope, timeline and price in writing, sent only to you.' },
+      { title: 'Set your own price', text: 'Add your margin and send the proposal under your own name.' },
+      { title: 'We build as your team', text: 'Your client sees only your brand. You get working demos to present.' },
+      { title: 'You keep the difference', text: 'Your client pays you, you pay our build price, and the rest is yours.', paid: true },
     ],
   },
 ];
@@ -264,13 +280,6 @@ export const promises: { title: string; text: string; confirm?: boolean }[] = [
   },
 ];
 
-export const steps: { title: string; text: string }[] = [
-  { title: 'Apply', text: 'Answer a few short questions on this page. It takes about three minutes.' },
-  { title: 'Intro call', text: 'A short call to understand your clients, what they ask for and how you like to work.' },
-  { title: 'Agree terms', text: 'Choose a programme and sign a simple agreement: what you earn, when you are paid and who does what.' },
-  { title: 'First client', text: 'Introduce a client or bring a brief. We start scoping it with you.' },
-];
-
 export const partnerFaqs: { q: string; a: string }[] = [
   {
     q: 'How much commission do I earn for referring a client?',
@@ -286,7 +295,7 @@ export const partnerFaqs: { q: string; a: string }[] = [
   },
   {
     q: 'What is deducted before my commission is calculated?',
-    a: `Only third-party costs, such as hosting or API usage, that were listed in the onboarding agreement before the project began. Taxes are never deducted. For example, on a $5,000 project with $800 of agreed third-party costs, your ${firstYear}% is calculated on $4,200, which is $${(4200 * firstYear) / 100}.`,
+    a: `Only third-party costs, such as hosting or API usage, that were listed in the onboarding agreement before the project began. Taxes are never deducted. For example, on a ${usd(projectExample.payment)} project with ${usd(projectExample.costs)} of agreed third-party costs, your ${firstYear}% is calculated on ${usd(projectExample.base)}, which is ${usd(projectExample.earned)}.`,
   },
   {
     q: 'What happens if the client gets a refund?',
@@ -364,28 +373,34 @@ export const emptyApplication: PartnerApplication = {
 export const serviceOptions = coreServices.map((s) => s.title);
 export const volumeOptions = ['1–2 a year', '3–5 a year', '6 or more a year', 'Not sure yet'];
 
+/** Same countries as the audit booking form, in A to Z order. */
+export const partnerCountries = [...countryOptions].sort((a, b) => a.localeCompare(b, 'en'));
+
 export const limits = { short: 200, message: 800 } as const;
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const isEmail = (v: string) => emailRe.test(v.trim());
 
 export type ApplicationErrors = Partial<Record<keyof PartnerApplication, string>>;
 
+/** The form step each required answer is on: 0 programme, 1 clients, 2 contact details. */
+export const stepWithError = (e: ApplicationErrors) => (e.model || e.type ? 0 : e.services ? 1 : 2);
+
 /** Field checks shared by the form (per step) and the API route (all at once). */
 export function validateApplication(a: PartnerApplication, step?: number): ApplicationErrors {
   const e: ApplicationErrors = {};
   const all = step === undefined;
   if (all || step === 0) {
+    if (!modelOptions.some((m) => m.id === a.model)) e.model = 'Choose a programme, or “Not sure yet”.';
     if (!partnerTypes.some((t) => t.id === a.type)) e.type = 'Choose the option that describes you best.';
-    if (!modelOptions.some((m) => m.id === a.model)) e.model = 'Pick a model, or “Not sure yet”.';
   }
   if (all || step === 1) {
+    if (!a.services.length) e.services = 'Pick at least one, or the closest match.';
+  }
+  if (all || step === 2) {
     if (!a.name.trim()) e.name = 'Please enter your name.';
     if (!a.email.trim()) e.email = 'We need an email address to reply.';
     else if (!isEmail(a.email)) e.email = 'This email address does not look right.';
-    if (!a.country.trim()) e.country = 'Which country are you based in?';
-  }
-  if (all || step === 2) {
-    if (!a.services.length) e.services = 'Pick at least one, or the closest match.';
+    if (!partnerCountries.includes(a.country)) e.country = 'Please choose your country.';
   }
   return e;
 }
@@ -405,7 +420,7 @@ export function sanitizeApplication(raw: unknown): PartnerApplication {
     company: str('company'),
     email: str('email'),
     phone: str('phone'),
-    country: str('country'),
+    country: partnerCountries.includes(str('country')) ? str('country') : '',
     website: str('website'),
     services,
     clients: str('clients'),

@@ -301,17 +301,15 @@ const SCROLL_INTENT = 8;
  * Transparent at the top of every page and a floating dark pill once scrolled, as on the home page.
  * The pill slides away while the reader scrolls down and returns as soon as they scroll up.
  * `overDark` is for pages whose top is dark: the transparent header then uses light text and logo.
- * `overBrand` is the same for a brand-red top, where the red parts of the logo turn light too.
  */
-export function Navbar({ overDark = false, overBrand = false }: { overDark?: boolean; overBrand?: boolean }) {
+export function Navbar({ overDark = false }: { overDark?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const lastY = useRef(0);
   // Read inside the scroll listener without re-subscribing it.
   const pinned = useRef(false);
   // Light text and logo: on the dark pill, or over a dark page top.
-  const light = scrolled || overDark || overBrand;
-  const onBrand = overBrand && !scrolled;
+  const light = scrolled || overDark;
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState<MenuId | null>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -380,7 +378,7 @@ export function Navbar({ overDark = false, overBrand = false }: { overDark?: boo
 
   const linkCls = cn(
     'whitespace-nowrap rounded-full px-[14px] py-2 text-[14.8px] transition-colors xl:px-[17px]',
-    onBrand ? 'text-paper hover:bg-ink/15' : light ? 'text-paper/65 hover:bg-white/[0.06] hover:text-paper' : 'text-[#2C313B] hover:bg-ink/[0.05] hover:text-ink',
+    light ? 'text-paper/65 hover:bg-white/[0.06] hover:text-paper' : 'text-[#2C313B] hover:bg-ink/[0.05] hover:text-ink',
   );
 
   const trigger = (id: MenuId, label: string) => (
@@ -396,7 +394,7 @@ export function Navbar({ overDark = false, overBrand = false }: { overDark?: boo
       className={cn(
         'inline-flex items-center gap-1 whitespace-nowrap rounded-full px-[14px] py-2 text-[14.8px] transition-colors xl:px-[17px]',
         menu === id && (light ? 'bg-white/[0.06] text-paper' : 'bg-ink/[0.05] text-ink'),
-        onBrand ? 'text-paper hover:bg-ink/15' : light ? 'text-paper/65 hover:bg-white/[0.06] hover:text-paper' : 'text-[#2C313B] hover:bg-ink/[0.05] hover:text-ink',
+        light ? 'text-paper/65 hover:bg-white/[0.06] hover:text-paper' : 'text-[#2C313B] hover:bg-ink/[0.05] hover:text-ink',
       )}
     >
       {label}
@@ -436,7 +434,7 @@ export function Navbar({ overDark = false, overBrand = false }: { overDark?: boo
         )}
       >
         <Link href="/#top" aria-label="Agentiq BD home" className="flex" onClick={() => setOpen(false)}>
-          <Logo tone={onBrand ? 'brand' : light ? 'paper' : 'ink'} size="lg" />
+          <Logo tone={light ? 'paper' : 'ink'} size="lg" />
         </Link>
 
         <nav className="hidden items-center lg:flex" aria-label="Primary">
@@ -457,7 +455,6 @@ export function Navbar({ overDark = false, overBrand = false }: { overDark?: boo
             className={cn(
               'group hidden h-11 whitespace-nowrap items-center gap-2.5 rounded-full px-[25px] text-[15px] font-medium transition-colors hover:bg-flame hover:text-paper sm:inline-flex',
               light ? 'bg-paper text-ink' : 'bg-ink text-paper',
-              onBrand && 'hover:bg-ink',
             )}
           >
             Start a Project
@@ -467,7 +464,7 @@ export function Navbar({ overDark = false, overBrand = false }: { overDark?: boo
             type="button"
             className={cn(
               'inline-flex h-10 w-10 items-center justify-center rounded-full border lg:hidden',
-              onBrand ? 'border-paper/50 text-paper' : light ? 'border-white/15 text-paper' : 'border-ink/20 text-ink',
+              light ? 'border-white/15 text-paper' : 'border-ink/20 text-ink',
             )}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}

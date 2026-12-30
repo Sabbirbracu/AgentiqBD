@@ -51,6 +51,7 @@ export function Pill({
   children,
   dataField,
   invalid,
+  large,
 }: {
   type: 'radio' | 'checkbox';
   name: string;
@@ -59,11 +60,15 @@ export function Pill({
   children: ReactNode;
   dataField?: string;
   invalid?: boolean;
+  /** Bigger text and a 44px touch area. */
+  large?: boolean;
 }) {
   return (
     <label
       className={cn(
-        'inline-flex cursor-pointer select-none items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-all has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal/50',
+        'inline-flex cursor-pointer select-none items-center gap-1.5 rounded-full border font-medium',
+        large ? 'min-h-11 px-[18px] py-2 text-[16px]' : 'px-4 py-2 text-sm',
+        'transition-all has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal/50',
         checked ? 'border-ink bg-ink text-paper' : invalid ? 'border-signal/50 text-ink/75' : 'border-ink/15 text-ink/75 hover:border-ink/35',
       )}
     >
@@ -85,7 +90,7 @@ export function Pill({
 
 export const inputCls = (error?: string) =>
   cn(
-    'mt-2 block w-full rounded-xl border bg-paper/60 px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-ink/40 focus:bg-white focus:ring-4 focus:ring-signal/10',
+    'mt-2 block w-full rounded-xl border bg-paper/60 px-4 py-3 text-base text-ink outline-none transition-colors placeholder:text-ink/50 focus:border-ink/40 focus:bg-white focus:ring-4 focus:ring-signal/10',
     error ? 'border-signal' : 'border-ink/15',
   );
 
@@ -94,7 +99,7 @@ export function Label({ id, label, required, optional }: { id: string; label: st
     <label htmlFor={id} className="text-[15px] font-semibold text-ink">
       {label}
       {required && <span className="text-signal"> *</span>}
-      {optional && <span className="font-normal text-ink/45"> (optional)</span>}
+      {optional && <span className="font-normal text-ink/60"> (optional)</span>}
     </label>
   );
 }
@@ -199,7 +204,7 @@ export function Select({
           aria-describedby={error ? `${id}-err` : hint ? `${id}-hint` : undefined}
           data-field={field}
           autoComplete={autoComplete}
-          className={cn(inputCls(error), 'cursor-pointer appearance-none pr-11', !value && 'text-ink/35')}
+          className={cn(inputCls(error), 'cursor-pointer appearance-none pr-11', !value && 'text-ink/50')}
         >
           <option value="" disabled>
             {placeholder}
