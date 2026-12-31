@@ -2,24 +2,62 @@
 
 Captions for Facebook, LinkedIn and Instagram, in posting order. Images are in `Brand Graphics/5 New Year 2027/` (one folder per platform). Blog posts use their thumbnail from `AgentiqBD OS/frontend/public/blog/`.
 
-Before you start: the website must be live with the new pages, so open each link once before posting. A blog link works only from its own date. On LinkedIn, post the text first and put the link in the first comment if link posts get little reach. On Instagram, set the bio link to https://www.agentiqbd.com/offers.
+Before you start: the website must be live with the new pages, so open each link once before posting. The 12-month plan, AI budget and Ramadan sale posts are dated 31 December, chatbot laws 1 January and patient no-shows 2 January; a blog link works only from its date. On LinkedIn, post the text first and put the link in the first comment if link posts get little reach. On Instagram, set the bio link to https://www.agentiqbd.com/offers.
 
 | When | Post | Facebook / LinkedIn image | Instagram |
 |---|---|---|---|
+| Thu 31 Dec, evening | Blog: 12-month plan | thumb-automation-plan-2027.jpg | thumb-automation-plan-2027.jpg (as a Story) |
 | Fri 1 Jan, morning | Happy New Year | 0-happy-new-year.png | 0-happy-new-year.png + story |
 | Fri 1 Jan, evening | Blog: chatbot laws | thumb-ai-chatbot-laws-2027.jpg | thumb-ai-chatbot-laws-2027.jpg (as a Story) |
 | Sat 2 Jan, morning | Offer: free 2027 audit | 1-free-audit.png | 1-free-audit/ (4 slides) |
-| Sat 2 Jan, evening | Blog: 12-month plan | thumb-automation-plan-2027.jpg | thumb-automation-plan-2027.jpg (as a Story) |
 | Sun 3 Jan, morning | Offer: clinics | 2-clinics.png | 2-clinics/ (4 slides) |
 | Sun 3 Jan, evening | Blog: patient no-shows | thumb-patient-no-shows.jpg | thumb-patient-no-shows.jpg (as a Story) |
 | Mon 4 Jan, morning | Offer: online stores | 3-online-stores.png | 3-online-stores/ (4 slides) |
-| Mon 4 Jan, evening | Blog: Eid 2027 checklist | thumb-eid-2027-online-shop.jpg | thumb-eid-2027-online-shop.jpg (as a Story) |
+| Mon 4 Jan, evening | Blog: Ramadan sale 2027 | thumb-ramadan-sale-2027.jpg | thumb-ramadan-sale-2027.jpg (as a Story) |
 | Tue 5 Jan, morning | Offer: home services | 4-home-services.png | 4-home-services/ (4 slides) |
 | Tue 5 Jan, evening | Blog: AI budget | thumb-ai-budget-2027.jpg | thumb-ai-budget-2027.jpg (as a Story) |
 | Wed 6 Jan | Offer: real estate | 5-real-estate.png | 5-real-estate/ (4 slides) |
 | Thu 7 Jan | Offer: education | 6-education.png | 6-education/ (4 slides) |
 | Fri 8 Jan | Offer: manufacturers | 7-manufacturers.png | 7-manufacturers/ (4 slides) |
 | Mon 25 Jan | Reminder: one week left | 1-free-audit.png | 1-free-audit/ (4 slides) |
+
+## Thu 31 Dec, evening · Blog: 12-month plan
+
+**Facebook**
+
+A mother in Japan sorted cucumbers by hand, up to eight hours a day in the busy season.
+
+Her son didn’t try to modernise the whole farm. He picked that one job and built a small machine to help her.
+
+That is our plan for 2027 too. Find the one job that is wearing somebody out. Fix it this month. Then pick the next one.
+
+Which job do you do with a sigh?
+
+https://www.agentiqbd.com/blog/business-automation-plan-2027?utm_source=facebook&utm_medium=social&utm_campaign=newyear-2027&utm_content=automation-plan
+
+**LinkedIn**
+
+In 1951, a British tea shop company built its own computer.
+
+Its first job? Working out what the cakes cost. Payroll came two years later. Tea shop orders came after that.
+
+One dull job at a time.
+
+Now compare that with today. In a 2025 S&P Global survey, 42% of companies had dropped most of their AI projects before anyone used them. A year earlier it was 17%.
+
+For 2027 we suggest doing it the cake company’s way: one boring job a month, starting with the one that tires somebody out the most. The month-by-month plan is in the article.
+
+Which job would you start with?
+
+https://www.agentiqbd.com/blog/business-automation-plan-2027?utm_source=linkedin&utm_medium=social&utm_campaign=newyear-2027&utm_content=automation-plan
+
+**Instagram**
+
+One boring job a month. That’s the plan for 2027.
+
+Start with the job that makes someone on your team sigh. The month-by-month plan is in the link in bio.
+
+#Automation #Productivity #BusinessPlan2027
 
 ## Fri 1 Jan, morning · Happy New Year
 
@@ -123,42 +161,6 @@ Swipe to see how it works. Open until 31 January. Link in bio.
 
 #BusinessAudit #Automation #SmallBusiness #AI2027
 
-## Sat 2 Jan, evening · Blog: 12-month plan
-
-**Facebook**
-
-Forget the big AI plan.
-
-Pick one boring job in January. Fix it. Pick another one in February.
-
-We wrote the whole year out, month by month, with a simple five-question test to find your first job.
-
-https://www.agentiqbd.com/blog/business-automation-plan-2027?utm_source=facebook&utm_medium=social&utm_campaign=newyear-2027&utm_content=automation-plan
-
-**LinkedIn**
-
-Big AI plans often fail for a dull reason: by the time something is ready, nobody remembers which problem it was for.
-
-A smaller plan for 2027:
-
-January: first reply to every enquiry
-February: reminders
-March: follow-up on open quotes
-…
-June: stop, and switch off anything nobody uses
-
-The full 12-month table and the five-question test are in the article.
-
-https://www.agentiqbd.com/blog/business-automation-plan-2027?utm_source=linkedin&utm_medium=social&utm_campaign=newyear-2027&utm_content=automation-plan
-
-**Instagram**
-
-One boring job a month. That’s the plan for 2027.
-
-Save this, and find your January job with our five-question test. Link in bio.
-
-#Automation #Productivity #BusinessPlan2027
-
 ## Sun 3 Jan, morning · Offer: clinics
 
 **Facebook**
@@ -242,7 +244,7 @@ If you sell from your inbox, you know this feeling.
 
 Our 2027 offer gives you your own store, with checkout, payment and courier connected. From $800, usually 2 to 6 weeks.
 
-Eid is expected around 10 or 11 March, so January is the month to start. The audit is free.
+Ramadan is expected to begin around 8 or 9 February, so January is the month to start. The audit is free.
 
 https://www.agentiqbd.com/offers/online-stores?utm_source=facebook&utm_medium=social&utm_campaign=newyear-2027&utm_content=online-stores
 
@@ -264,41 +266,45 @@ https://www.agentiqbd.com/offers/online-stores?utm_source=linkedin&utm_medium=so
 
 Get your own store with checkout, payment and courier connected. From $800.
 
-Eid comes early this year, so start now. Link in bio.
+Ramadan is only weeks away, so start now. Link in bio.
 
 #OnlineBusinessBD #EcommerceBangladesh #FacebookSeller #Fcommerce
 
-## Mon 4 Jan, evening · Blog: Eid 2027 checklist
+## Mon 4 Jan, evening · Blog: Ramadan sale 2027
 
 **Facebook**
 
-Eid comes about 10 days earlier this year.
+Still 100% offline?
 
-If you follow last year’s calendar, you will be late.
+One Ramadan, online sales on two big marketplaces jumped 10 times in the hour before dawn. Every normal shop was closed.
 
-We made a week-by-week checklist for online shops in Bangladesh: when to order stock, when to stop changing your website, and how to set your last order date.
+Ramadan is expected around 8 or 9 February. That leaves about five weeks to open a second door for your shop: one that never closes.
 
-Tag a friend who runs a page.
+Here is a simple plan, and a true story about an owner who kept putting it off.
 
-https://www.agentiqbd.com/blog/eid-2027-online-shop-checklist-bangladesh?utm_source=facebook&utm_medium=social&utm_campaign=newyear-2027&utm_content=eid-checklist
+https://www.agentiqbd.com/blog/ramadan-sale-2027-online-store?utm_source=facebook&utm_medium=social&utm_campaign=newyear-2027&utm_content=ramadan-sale
 
 **LinkedIn**
 
-Ramadan is expected on 9 February 2027 and Eid-ul-Fitr on 10 or 11 March, depending on the moon.
+A boutique owner had been meaning to build a website for a long time. Her customers preferred the shop, so it could wait.
 
-That is about 10 days earlier than last year. For online shops in Bangladesh, January is the preparation month.
+Then 2020 came, and her online sales grew tenfold.
 
-Our checklist covers stock, payments, courier cut-off dates and the one message that cuts returned parcels: confirming the order before you ship it.
+Most shop owners I meet are where she was before that. The website is on the list. It has been on the list for years.
 
-https://www.agentiqbd.com/blog/eid-2027-online-shop-checklist-bangladesh?utm_source=linkedin&utm_medium=social&utm_campaign=newyear-2027&utm_content=eid-checklist
+Ramadan 2027 is expected to begin around 8 or 9 February. A small store takes 2 to 6 weeks, so the first week of January is the time to decide.
+
+We wrote a short plan, with the numbers and where they come from. No promise of 10x, because nobody honest can make one.
+
+https://www.agentiqbd.com/blog/ramadan-sale-2027-online-store?utm_source=linkedin&utm_medium=social&utm_campaign=newyear-2027&utm_content=ramadan-sale
 
 **Instagram**
 
-Eid is about 10 days earlier in 2027 🌙
+Your customers are awake at 4am in Ramadan. Your shop is not. 🌙
 
-Is your shop ready? Save this and get the week-by-week checklist. Link in bio.
+Still 100% offline? There is time to open your online store before the Ramadan sale. The plan is in the link in bio.
 
-#Eid2027 #OnlineShopBD #Ramadan2027 #SmallBusinessBD
+#Ramadan2027 #RamadanSale #OnlineStore #SmallBusiness #Ecommerce
 
 ## Tue 5 Jan, morning · Offer: home services
 

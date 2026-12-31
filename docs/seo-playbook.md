@@ -117,15 +117,15 @@ Search Console export of 2026-12-29: US 1,032 impressions / 0 clicks; site avera
 | 2026-12-31 | HVAC answering service script / HVAC call script | `/blog/hvac-answering-service-script` |
 | 2027-01-01 | missed call text back templates | `/blog/missed-call-text-back-templates` |
 
-### Blog cluster: New Year 2027 (live 2027-01-01 to 2027-01-05)
+### Blog cluster: New Year 2027 (live 2026-12-31 to 2027-01-02)
 
 | Date | Target searches | Page |
 |---|---|---|
+| 2026-12-31 | business automation plan 2027 | `/blog/business-automation-plan-2027` |
+| 2026-12-31 | AI budget 2027 small business | `/blog/ai-budget-2027-small-business` |
+| 2026-12-31 | Ramadan sale 2027, online store for Ramadan | `/blog/ramadan-sale-2027-online-store` |
 | 2027-01-01 | AI chatbot laws 2027 / chatbot disclosure law | `/blog/ai-chatbot-laws-2027` |
-| 2027-01-02 | business automation plan 2027 | `/blog/business-automation-plan-2027` |
-| 2027-01-03 | reduce patient no-shows / appointment reminder messages | `/blog/reduce-patient-no-shows-reminders` |
-| 2027-01-04 | Eid 2027 online shop checklist Bangladesh | `/blog/eid-2027-online-shop-checklist-bangladesh` |
-| 2027-01-05 | AI budget 2027 small business | `/blog/ai-budget-2027-small-business` |
+| 2027-01-02 | reduce patient no-shows / appointment reminder messages | `/blog/reduce-patient-no-shows-reminders` |
 
 Offers: `/offers` and six `/offers/<slug>` pages, live until 2027-01-31 (`lib/offers.ts`), then they redirect to `/packages`.
 

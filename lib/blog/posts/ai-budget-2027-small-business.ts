@@ -18,7 +18,7 @@ export const post: Post = {
     'custom software cost 2027',
     'AI implementation cost',
   ],
-  date: '2027-01-05',
+  date: '2026-12-31',
   cover: photos.thumbAiBudget,
   takeaways: [
     'Around $500 buys one workflow, done properly. It does not buy an “AI transformation”.',
@@ -44,7 +44,7 @@ export const post: Post = {
         ['About $1,500', 'A first version of a small app with one main job, or several connected workflows', 'A full product with every feature on your list'],
         ['About $5,000', 'One business module, such as inventory or purchasing, with roles and reports', 'A complete ERP for several branches'],
       ],
-      caption: 'Based on our package starting prices in January 2027: automation from $500, software and SaaS from $1,500, business systems from $3,000.',
+      caption: 'Based on our package starting prices as of 31 December 2026: automation from $500, software and SaaS from $1,500, business systems from $3,000.',
     },
     {
       type: 'callout',

@@ -25,6 +25,7 @@ import {
 import { Logo } from '@/components/brand/logo';
 import { serviceIcons } from '@/components/brand/service-icons';
 import { coreServices, moreMenu, packages } from '@/lib/content';
+import { offersLive } from '@/lib/offers';
 import { cn } from '@/lib/utils';
 
 type MenuId = 'services' | 'packages' | 'more';
@@ -312,6 +313,9 @@ export function Navbar({ overDark = false }: { overDark?: boolean }) {
   const light = scrolled || overDark;
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState<MenuId | null>(null);
+  // Checked in the browser, so the link also goes away after the last day on pages built before it.
+  const [showOffer, setShowOffer] = useState(true);
+  useEffect(() => setShowOffer(offersLive()), []);
   const headerRef = useRef<HTMLElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const { scrollYProgress } = useScroll();
@@ -377,7 +381,7 @@ export function Navbar({ overDark = false }: { overDark?: boolean }) {
   useEffect(() => () => clearTimeout(closeTimer.current), []);
 
   const linkCls = cn(
-    'whitespace-nowrap rounded-full px-[14px] py-2 text-[14.8px] transition-colors xl:px-[17px]',
+    'whitespace-nowrap rounded-full px-[10px] py-2 text-[14.8px] transition-colors xl:px-[17px]',
     light ? 'text-paper/65 hover:bg-white/[0.06] hover:text-paper' : 'text-[#2C313B] hover:bg-ink/[0.05] hover:text-ink',
   );
 
@@ -392,7 +396,7 @@ export function Navbar({ overDark = false }: { overDark?: boolean }) {
       onFocus={() => openMenu(id)}
       onClick={() => openMenu(id)}
       className={cn(
-        'inline-flex items-center gap-1 whitespace-nowrap rounded-full px-[14px] py-2 text-[14.8px] transition-colors xl:px-[17px]',
+        'inline-flex items-center gap-1 whitespace-nowrap rounded-full px-[10px] py-2 text-[14.8px] transition-colors xl:px-[17px]',
         menu === id && (light ? 'bg-white/[0.06] text-paper' : 'bg-ink/[0.05] text-ink'),
         light ? 'text-paper/65 hover:bg-white/[0.06] hover:text-paper' : 'text-[#2C313B] hover:bg-ink/[0.05] hover:text-ink',
       )}
@@ -440,6 +444,15 @@ export function Navbar({ overDark = false }: { overDark?: boolean }) {
         <nav className="hidden items-center lg:flex" aria-label="Primary">
           {trigger('services', 'Services')}
           {trigger('packages', 'Packages')}
+          {showOffer && (
+            <a
+              href="/offers"
+              onMouseEnter={close}
+              className={cn(linkCls, 'font-semibold', light ? 'text-signal-300' : 'text-signal-700')}
+            >
+              2027 Offer
+            </a>
+          )}
           <a href="/products" onMouseEnter={close} className={linkCls}>
             Products
           </a>
@@ -519,6 +532,16 @@ export function Navbar({ overDark = false }: { overDark?: boolean }) {
             className="mx-auto mt-2 max-h-[calc(100svh-6rem)] max-w-[1240px] overflow-y-auto rounded-3xl border border-white/10 bg-ink/95 p-3 backdrop-blur-xl lg:hidden"
           >
             <nav className="flex flex-col" aria-label="Mobile">
+              {showOffer && (
+                <a
+                  href="/offers"
+                  onClick={() => setOpen(false)}
+                  className="flex items-center justify-between rounded-2xl border border-signal/50 bg-signal/15 px-4 py-3.5 font-display text-xl text-paper transition-colors hover:bg-signal/25"
+                >
+                  2027 Offer
+                  <ArrowUpRight className="h-5 w-5 text-signal-300" />
+                </a>
+              )}
               <p className="eyebrow px-4 pb-1 pt-3 text-paper/35">Services</p>
               {menuServices.map((s) => (
                 <a

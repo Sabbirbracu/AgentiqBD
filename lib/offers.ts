@@ -117,7 +117,7 @@ export const offers: Offer[] = [
     audit: ['How an order moves today, from the first message to delivery', 'Where orders, payments or parcels go missing', 'What to launch first and what can wait'],
     note: 'Payment gateways and couriers approve accounts on their own schedule. If you want to be live before Eid, start those applications early.',
     faqs: [
-      { q: 'Can the store be ready before Eid 2027?', a: 'A starting scope can take as little as two weeks once the scope, products and accounts are ready, and larger stores take up to six. Eid-ul-Fitr is expected around 10 or 11 March 2027, so start in January. We confirm a date in your quote.' },
+      { q: 'Can the store be ready before Eid 2027?', a: 'A starting scope can take as little as two weeks once the scope, products and accounts are ready, and larger stores take up to six. Eid-ul-Fitr is expected between 9 and 11 March 2027, so start in January. We confirm a date in your quote.' },
       { q: 'Do I have to leave Facebook?', a: 'No. Keep selling there. The store gives you one place for orders, and customers you can reach without depending on one page.' },
       { q: 'What does it cost?', a: 'Stores start from $800 and go up to $3,000 for the full scope. Domain, hosting, gateway and courier charges are separate, and we list them in your quote.' },
       { q: 'Who owns the store and customer data?', a: 'You do. The accounts are in your name, and we hand over access and documentation at launch.' },

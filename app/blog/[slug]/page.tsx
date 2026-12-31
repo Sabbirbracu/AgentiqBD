@@ -10,6 +10,7 @@ import { BlogCover } from '@/components/blog/blog-cover';
 import { JsonLd } from '@/components/seo/json-ld';
 import { blogAuthor, faqHeading, formatDate, getPosts, headings, plain, postBySlug, readMinutes, relatedPosts, toCard, wordCount } from '@/lib/blog';
 import { coreServices, founder, site } from '@/lib/content';
+import { offers, offersEndLabel, offersLive } from '@/lib/offers';
 import { absoluteUrl, blogPostingJsonLd, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo';
 
 /**
@@ -70,6 +71,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const toc = headings(post);
   const minutes = readMinutes(post);
   const related = relatedPosts(post, 3).map(toCard);
+  const offer = offersLive() ? offers.find((o) => o.slug === post.offer) : undefined;
   const services = post.services.flatMap((id) => coreServices.filter((c) => c.id === id));
 
   return (
@@ -147,14 +149,24 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 {post.faq?.length ? <ArticleFaq title={faqHeading} items={post.faq} /> : null}
 
                 <section aria-labelledby="talk" className="mt-16 rounded-xl bg-ink px-6 py-8 text-paper sm:px-9 sm:py-9">
-                  <h2 id="talk" className="text-balance text-[24px] font-bold leading-tight tracking-[-0.015em] sm:text-[27px]">Talk to the engineer who would build it</h2>
+                  <h2 id="talk" className="text-balance text-[24px] font-bold leading-tight tracking-[-0.015em] sm:text-[27px]">
+                    {offer ? `${offer.name}, ${offer.start.price}` : 'Talk to the engineer who would build it'}
+                  </h2>
                   <p className="mt-3 max-w-[56ch] text-[17px] leading-[1.6] text-paper/75">
-                    Describe the bottleneck on a free discovery call. We will tell you honestly whether AI, automation or plain software fits.
+                    {offer
+                      ? `${offer.short} Starts with a free audit, open until ${offersEndLabel}.`
+                      : 'Describe the bottleneck on a free discovery call. We will tell you honestly whether AI, automation or plain software fits.'}
                   </p>
                   <div className="mt-6 flex flex-wrap gap-3">
-                    <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center rounded-full bg-paper px-6 text-[16px] font-semibold text-ink transition-colors hover:bg-white">
-                      Book a call
-                    </a>
+                    {offer ? (
+                      <Link href={`/offers/${offer.slug}`} className="inline-flex h-12 items-center rounded-full bg-signal px-6 text-[16px] font-semibold text-paper transition-colors hover:bg-signal-600">
+                        See the 2027 offer
+                      </Link>
+                    ) : (
+                      <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center rounded-full bg-paper px-6 text-[16px] font-semibold text-ink transition-colors hover:bg-white">
+                        Book a call
+                      </a>
+                    )}
                     <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center rounded-full border border-paper/35 px-6 text-[16px] font-semibold transition-colors hover:bg-white/10">
                       WhatsApp us
                     </a>

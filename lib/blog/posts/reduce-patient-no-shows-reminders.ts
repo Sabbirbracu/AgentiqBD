@@ -19,7 +19,7 @@ export const post: Post = {
     'dental appointment reminder text',
     'clinic appointment automation',
   ],
-  date: '2027-01-03',
+  date: '2027-01-02',
   cover: photos.thumbNoShows,
   takeaways: [
     'In a 2016 review of 21 studies, no-shows were 15% with electronic reminders and 21% without.',

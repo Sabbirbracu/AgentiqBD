@@ -103,6 +103,8 @@ export type Post = {
   cover: BlogCover;
   /** "Summary" box at the top of the article; also used in llms-full.txt. */
   takeaways: string[];
+  /** Slug from lib/offers.ts. While the offers run, it replaces the closing call to action of the article. */
+  offer?: string;
   /** Service page ids (lib/service-pages.ts) this article supports; shown in the sidebar. */
   services: string[];
   body: Block[];
