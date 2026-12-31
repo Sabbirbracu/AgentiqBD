@@ -45,7 +45,7 @@ export const inbox = (value: string | undefined, fallback: string) =>
 export type SendResult = 'sent' | 'not_configured' | 'failed';
 
 export async function sendEmail(
-  msg: { to: string[]; subject: string; html: string; text: string; replyTo?: string },
+  msg: { to: string[]; subject: string; html: string; text: string; replyTo?: string; from?: string },
   tag: string,
 ): Promise<SendResult> {
   const key = process.env.RESEND_API_KEY;
@@ -58,7 +58,7 @@ export async function sendEmail(
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: process.env.RESEND_FROM || DEFAULT_FROM,
+        from: msg.from || process.env.RESEND_FROM || DEFAULT_FROM,
         to: msg.to,
         ...(msg.replyTo ? { reply_to: msg.replyTo } : {}),
         subject: msg.subject,

@@ -103,7 +103,7 @@ export function PartnerApply() {
   const scrollToTop = () => {
     const el = rootRef.current;
     if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY - 96;
+    const top = el.getBoundingClientRect().top + window.scrollY - 88;
     if (window.scrollY > top) window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
   };
 
@@ -190,12 +190,12 @@ export function PartnerApply() {
   return (
     <div
       ref={rootRef}
-      className="grid overflow-hidden rounded-[28px] border border-ink/10 bg-white shadow-[0_40px_80px_-50px_rgba(10,10,11,0.45)] lg:grid-cols-[minmax(0,1fr)_370px] xl:grid-cols-[minmax(0,1fr)_410px]"
+      className="grid overflow-hidden rounded-[28px] border border-ink/10 bg-white shadow-[0_40px_80px_-50px_rgba(10,10,11,0.45)] lg:grid-cols-[minmax(0,1fr)_310px] xl:grid-cols-[minmax(0,1fr)_370px]"
     >
-      <div className="px-5 pb-7 pt-6 sm:px-9 sm:pb-9 sm:pt-8 xl:px-11">
+      <div className="px-5 py-6 sm:px-8 lg:px-6 xl:px-10">
         {!sent && <Progress step={step} onGoTo={goTo} />}
 
-        <div ref={panelRef} className={cn('relative', !sent && 'mt-8 sm:mt-10')}>
+        <div ref={panelRef} className={cn('relative', !sent && 'mt-6')}>
           <AnimatePresence mode="wait" initial={false} custom={dir}>
             <motion.div
               key={sent ? 'sent' : step}
@@ -225,12 +225,15 @@ export function PartnerApply() {
                     </label>
                   </div>
 
-                  <h3 data-step-heading tabIndex={-1} className="display text-balance text-[1.75rem] font-semibold leading-[1.15] text-ink outline-none sm:text-[2.1rem]">
-                    {steps[step].heading}
-                  </h3>
+                  <div className="flex flex-wrap items-baseline gap-x-4">
+                    <h3 data-step-heading tabIndex={-1} className="display text-balance text-[1.65rem] font-semibold leading-[1.15] text-ink outline-none sm:text-[1.9rem] lg:text-[1.65rem] xl:text-[1.9rem]">
+                      {steps[step].heading}
+                    </h3>
+                    {step === 1 && <p className="text-[16px] text-ink/65">Pick all that apply.</p>}
+                  </div>
 
                   {step === 0 && (
-                    <div className="mt-6 space-y-9">
+                    <div className="mt-4 space-y-5">
                       <fieldset>
                         <legend className="sr-only">Programme</legend>
                         <div className="grid gap-3 sm:grid-cols-2">
@@ -248,34 +251,24 @@ export function PartnerApply() {
                         <FieldError msg={errors.model} />
                       </fieldset>
 
-                      <fieldset>
-                        <legend className="text-[17px] font-semibold text-ink">What describes you best?</legend>
-                        <div className="mt-3.5 flex flex-wrap gap-2.5">
-                          {partnerTypes.map((t, i) => (
-                            <Pill
-                              key={t.id}
-                              large
-                              type="radio"
-                              name="type"
-                              checked={a.type === t.id}
-                              onChange={() => set('type', t.id)}
-                              dataField={i === 0 ? 'type' : undefined}
-                              invalid={Boolean(errors.type)}
-                            >
-                              {t.label}
-                            </Pill>
-                          ))}
-                        </div>
-                        <FieldError msg={errors.type} />
-                      </fieldset>
+                      <Select
+                        inline
+                        label="What describes you best?"
+                        value={partnerTypes.find((t) => t.id === a.type)?.label ?? ''}
+                        onChange={(label) => set('type', partnerTypes.find((t) => t.label === label)?.id ?? '')}
+                        options={partnerTypes.map((t) => t.label)}
+                        placeholder="Choose one"
+                        error={errors.type}
+                        field="type"
+                      />
                     </div>
                   )}
 
                   {step === 1 && (
-                    <div className="mt-2 space-y-8">
+                    <div className="mt-3 space-y-4">
                       <fieldset>
-                        <legend className="text-[17px] text-ink/65">Pick all that apply.</legend>
-                        <div className="mt-4 flex flex-wrap gap-2.5">
+                        <legend className="sr-only">What your clients need. Pick all that apply.</legend>
+                        <div className="flex flex-wrap gap-2">
                           {serviceOptions.map((s, i) => (
                             <Pill
                               key={s}
@@ -294,37 +287,28 @@ export function PartnerApply() {
                         <FieldError msg={errors.services} />
                       </fieldset>
 
-                      <TextField label="Who are your clients?" optional value={a.clients} onChange={(v) => set('clients', v)} field="clients" placeholder="For example, clinics and retailers in the UK" />
-
-                      <fieldset>
-                        <legend className="text-[15px] font-semibold text-ink">
-                          How many projects could you bring? <span className="font-normal text-ink/60">(optional)</span>
-                        </legend>
-                        <div className="mt-3 flex flex-wrap gap-2.5">
-                          {volumeOptions.map((v) => (
-                            <Pill key={v} large type="radio" name="volume" checked={a.volume === v} onChange={() => set('volume', a.volume === v ? '' : v)}>
-                              {v}
-                            </Pill>
-                          ))}
+                      <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
+                        <div className="space-y-4">
+                          <TextField label="Who are your clients?" optional value={a.clients} onChange={(v) => set('clients', v)} field="clients" placeholder="Clinics in the UK, for example" />
+                          <Select label="Projects you could bring" optional value={a.volume} onChange={(v) => set('volume', v)} options={volumeOptions} placeholder="Choose one" field="volume" />
                         </div>
-                      </fieldset>
-
-                      <TextArea
-                        label="Is there a client who needs help now?"
-                        optional
-                        hint="Tell us what they need, or ask us anything."
-                        rows={3}
-                        value={a.message}
-                        onChange={(v) => set('message', v)}
-                        field="message"
-                      />
+                        <TextArea
+                          label="Does a client need help now?"
+                          optional
+                          rows={4}
+                          value={a.message}
+                          onChange={(v) => set('message', v)}
+                          field="message"
+                          placeholder="Tell us what they need, or ask us anything."
+                        />
+                      </div>
                     </div>
                   )}
 
                   {step === 2 && (
                     <>
                       <Recap a={a} onEdit={goTo} />
-                      <div className="mt-6 grid gap-x-5 gap-y-5 sm:grid-cols-2">
+                      <div className="mt-4 grid gap-x-5 gap-y-3.5 sm:grid-cols-2">
                         <TextField label="Your name" required value={a.name} onChange={(v) => set('name', v)} error={errors.name} field="name" autoComplete="name" />
                         <TextField label="Email" required type="email" value={a.email} onChange={(v) => set('email', v)} error={errors.email} field="email" autoComplete="email" inputMode="email" />
                         <Select label="Country" required value={a.country} onChange={(v) => set('country', v)} options={partnerCountries} placeholder="Choose your country" error={errors.country} field="country" autoComplete="country-name" />
@@ -336,11 +320,11 @@ export function PartnerApply() {
                   )}
 
                   {/* Navigation */}
-                  <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
                     <button
                       type="submit"
                       disabled={sending}
-                      className="inline-flex h-14 items-center justify-center gap-2 rounded-full bg-signal-600 px-8 text-[17px] font-semibold text-white transition-colors hover:bg-signal-700 disabled:cursor-wait disabled:opacity-80"
+                      className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-signal-600 px-7 text-[17px] font-semibold text-white transition-colors hover:bg-signal-700 disabled:cursor-wait disabled:opacity-80"
                     >
                       {sending && <Loader2 className="h-5 w-5 animate-spin" aria-hidden />}
                       {sending ? 'Sending…' : step < lastStep ? steps[step].next : 'Send application'}
@@ -351,21 +335,21 @@ export function PartnerApply() {
                         Back
                       </button>
                     )}
+                    <p className="text-pretty text-[15px] leading-snug text-ink/60 sm:ml-auto sm:max-w-[15em] sm:text-right">
+                      {step < lastStep ? (
+                        'Your answers stay on this device until you send them.'
+                      ) : (
+                        <>
+                          See how we handle your details in our{' '}
+                          <a href="/privacy" target="_blank" className="underline underline-offset-4 hover:text-ink">
+                            privacy policy
+                          </a>
+                          .
+                        </>
+                      )}
+                    </p>
                   </div>
                   {step === lastStep && sendError && <SendFailed kind={sendError} a={a} />}
-                  <p className="mt-4 text-[15px] leading-relaxed text-ink/60">
-                    {step < lastStep ? (
-                      'Your answers stay on this device until you send them.'
-                    ) : (
-                      <>
-                        See how we handle your details in our{' '}
-                        <a href="/privacy" target="_blank" className="underline underline-offset-4 hover:text-ink">
-                          privacy policy
-                        </a>
-                        .
-                      </>
-                    )}
-                  </p>
                 </form>
               )}
             </motion.div>
@@ -404,7 +388,7 @@ function ProgrammeOption({
   return (
     <label
       className={cn(
-        'relative flex cursor-pointer gap-3.5 rounded-2xl border-2 p-4 transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-signal/30 sm:p-5',
+        'relative flex cursor-pointer gap-3 rounded-2xl border-2 px-4 py-3 transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-signal/30',
         checked ? 'border-signal-600 bg-[#FDF1E7]' : invalid ? 'border-signal/50' : 'border-ink/10 hover:border-ink/30',
       )}
     >
@@ -413,10 +397,10 @@ function ProgrammeOption({
         {checked && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
       </span>
       <span>
-        <span className="block text-[18px] font-bold leading-7 text-ink">{label}</span>
+        <span className="block text-[17px] font-bold leading-7 text-ink">{label}</span>
         <span className="block text-pretty text-[16px] leading-snug text-ink/70">{text}</span>
         {earn && (
-          <span className="mt-2 block text-[16px] leading-snug text-ink/70">
+          <span className="mt-1 block text-[16px] leading-snug text-ink/70">
             You earn: <strong className="font-semibold text-ink">{earn.charAt(0).toLowerCase() + earn.slice(1)}</strong>
           </span>
         )}
@@ -463,8 +447,8 @@ function Recap({ a, onEdit }: { a: PartnerApplication; onEdit: (step: number) =>
   const more = a.services.length - 1;
   const change = 'font-medium text-signal-600 underline underline-offset-4 hover:text-signal-700';
   return (
-    <dl className="mt-5 divide-y divide-ink/10 rounded-2xl bg-paper-200/70 px-5 text-[16px]">
-      <div className="flex items-baseline justify-between gap-4 py-3">
+    <dl className="mt-3 grid gap-x-8 rounded-xl bg-paper-200/70 px-4 py-1 text-[16px] sm:grid-cols-2">
+      <div className="flex items-baseline justify-between gap-3 py-2">
         <dt className="sr-only">Programme</dt>
         <dd>
           <strong className="font-semibold">{programme}</strong>, {type}
@@ -475,7 +459,7 @@ function Recap({ a, onEdit }: { a: PartnerApplication; onEdit: (step: number) =>
           </button>
         </dd>
       </div>
-      <div className="flex items-baseline justify-between gap-4 py-3">
+      <div className="flex items-baseline justify-between gap-3 py-2">
         <dt className="sr-only">What your clients need</dt>
         <dd>
           {a.services[0]}
@@ -497,9 +481,9 @@ const firstYearPaid = firstYearProjects.reduce((n, r) => n + r.fee, 0);
 const firstYearEarned = firstYearProjects.reduce((n, r) => n + r.earned, 0);
 
 const afterApply: { icon: LucideIcon; text: string }[] = [
-  { icon: Mail, text: `We read your application and reply by email or WhatsApp${replyTime ? ` ${replyTime}` : ''}.` },
-  { icon: CalendarDays, text: 'If it looks like a good fit, we set up a short intro call.' },
-  { icon: FileSignature, text: 'You read the agreement before you introduce anyone.' },
+  { icon: Mail, text: `We reply by email or WhatsApp${replyTime ? ` ${replyTime}` : ''}.` },
+  { icon: CalendarDays, text: 'If it is a good fit, we have a call.' },
+  { icon: FileSignature, text: 'You read the agreement first.' },
 ];
 
 /** Beside the form (under it on phones): what the chosen programme pays, what happens next, and other ways to reach us. */
@@ -515,36 +499,36 @@ function SidePanel({ model, sent }: { model: ModelId | ''; sent: boolean }) {
     : model === 'not-sure'
       ? { label: 'Not sure yet', title: 'We will help you choose', text: 'Tell us about your clients, and we go through the three programmes with you on the intro call.', note: '' }
       : { label: 'What you earn', title: 'Pick a programme to see what it pays', text: '', note: '' };
-  const link = 'inline-flex min-h-11 items-center gap-3 text-[17px] font-medium text-white underline-offset-4 hover:underline';
+  const link = 'inline-flex min-h-10 items-center gap-2.5 whitespace-nowrap text-[16px] font-medium text-white underline-offset-4 hover:underline';
 
   return (
-    <aside className="flex flex-col bg-[#1A0E0A] bg-[radial-gradient(110%_60%_at_100%_100%,#B23A1B_0%,rgba(140,44,20,0.75)_38%,transparent_85%)] px-6 py-8 text-paper sm:px-9 sm:py-10">
+    <aside className="flex flex-col justify-between gap-6 bg-[#1A0E0A] bg-[radial-gradient(110%_60%_at_100%_100%,#B23A1B_0%,rgba(140,44,20,0.75)_38%,transparent_85%)] px-6 py-6 text-paper sm:px-8 lg:px-6 xl:px-8">
       {!sent && (
-        <div aria-live="polite" className="border-b border-paper/20 pb-8">
+        <div aria-live="polite" className="border-b border-paper/20 pb-6">
           <motion.div key={earn.title} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}>
             <p className="text-[16px] text-paper/75">{earn.label}</p>
-            <p className="display mt-2 text-balance text-[2.1rem] font-semibold leading-[1.1]">{earn.title}</p>
-            {earn.text && <p className="mt-3 text-pretty text-[17px] leading-relaxed text-paper/90">{earn.text}</p>}
-            {earn.note && <p className="mt-3 text-pretty text-[16px] leading-relaxed text-paper/75">{earn.note}</p>}
+            <p className="display mt-2 text-balance text-[1.5rem] font-semibold leading-[1.15]">{earn.title}</p>
+            {earn.text && <p className="mt-2 text-pretty text-[16px] leading-normal text-paper/90">{earn.text}</p>}
+            {earn.note && <p className="mt-2 text-pretty text-[16px] leading-normal text-paper/75">{earn.note}</p>}
           </motion.div>
         </div>
       )}
 
-      <div className={cn(!sent && 'pt-8')}>
-        <h3 className="text-[18px] font-bold">{sent ? 'What happens next' : 'After you apply'}</h3>
-        <ul className="mt-4 space-y-4">
+      <div>
+        <h3 className="text-[17px] font-bold">{sent ? 'What happens next' : 'After you apply'}</h3>
+        <ul className="mt-3 space-y-2.5">
           {afterApply.map(({ icon: Icon, text }) => (
-            <li key={text} className="flex gap-3.5 text-[17px] leading-relaxed text-paper/90">
-              <Icon className="mt-[3px] h-[22px] w-[22px] shrink-0 text-[#FF9A73]" strokeWidth={1.75} aria-hidden />
+            <li key={text} className="flex gap-3 text-[16px] leading-normal text-paper/90">
+              <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[#FF9A73]" strokeWidth={1.75} aria-hidden />
               <span className="text-pretty">{text}</span>
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="mt-auto pt-10">
-        <h3 className="text-[18px] font-bold">{sent ? 'Have a question?' : 'Prefer to talk first?'}</h3>
-        <ul className="mt-2">
+      <div>
+        <h3 className="text-[17px] font-bold">{sent ? 'Have a question?' : 'Prefer to talk first?'}</h3>
+        <ul className="mt-1.5 flex flex-wrap gap-x-6">
           <li>
             <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi Agentiq BD, I have a question about becoming a partner.')}`} target="_blank" rel="noopener noreferrer" className={link}>
               <MessageCircle className="h-5 w-5" aria-hidden />
@@ -606,7 +590,7 @@ function SendFailed({ kind, a }: { kind: SendError; a: PartnerApplication }) {
 
 function Sent({ email, confirmed, onStartOver }: { email: string; confirmed: boolean; onStartOver: () => void }) {
   return (
-    <div className="flex min-h-[340px] flex-col items-start justify-center py-6 lg:min-h-[520px]">
+    <div className="flex min-h-[340px] flex-col items-start justify-center py-6 lg:min-h-[430px]">
       <motion.span
         initial={{ scale: 0.6, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}

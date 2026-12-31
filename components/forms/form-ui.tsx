@@ -60,14 +60,14 @@ export function Pill({
   children: ReactNode;
   dataField?: string;
   invalid?: boolean;
-  /** Bigger text and a 44px touch area. */
+  /** Bigger text and a 44px touch area on phones. */
   large?: boolean;
 }) {
   return (
     <label
       className={cn(
         'inline-flex cursor-pointer select-none items-center gap-1.5 rounded-full border font-medium',
-        large ? 'min-h-11 px-[18px] py-2 text-[16px]' : 'px-4 py-2 text-sm',
+        large ? 'min-h-11 px-[18px] py-1.5 text-[16px] sm:min-h-10' : 'px-4 py-2 text-sm',
         'transition-all has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal/50',
         checked ? 'border-ink bg-ink text-paper' : invalid ? 'border-signal/50 text-ink/75' : 'border-ink/15 text-ink/75 hover:border-ink/35',
       )}
@@ -170,6 +170,7 @@ export function Select({
   hint,
   className,
   autoComplete,
+  inline,
 }: {
   label: string;
   value: string;
@@ -184,6 +185,8 @@ export function Select({
   hint?: string;
   className?: string;
   autoComplete?: string;
+  /** Label beside the box instead of above it, from tablet width up. */
+  inline?: boolean;
 }) {
   const id = useId();
   const opt = (o: string) => (
@@ -192,7 +195,7 @@ export function Select({
     </option>
   );
   return (
-    <div className={className}>
+    <div className={cn(inline && 'sm:grid sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center sm:gap-x-5 sm:[&>p]:col-start-2', className)}>
       <Label id={id} label={label} required={required} optional={optional} />
       <div className="relative">
         <select
@@ -204,7 +207,7 @@ export function Select({
           aria-describedby={error ? `${id}-err` : hint ? `${id}-hint` : undefined}
           data-field={field}
           autoComplete={autoComplete}
-          className={cn(inputCls(error), 'cursor-pointer appearance-none pr-11', !value && 'text-ink/50')}
+          className={cn(inputCls(error), 'cursor-pointer appearance-none pr-11', inline && 'sm:mt-0', !value && 'text-ink/50')}
         >
           <option value="" disabled>
             {placeholder}
@@ -219,7 +222,7 @@ export function Select({
             ),
           )}
         </select>
-        <ChevronDown aria-hidden className="pointer-events-none absolute right-4 top-1/2 mt-1 h-4 w-4 -translate-y-1/2 text-ink/45" />
+        <ChevronDown aria-hidden className={cn('pointer-events-none absolute right-4 top-1/2 mt-1 h-4 w-4 -translate-y-1/2 text-ink/45', inline && 'sm:mt-0')} />
       </div>
       {hint && !error && (
         <p id={`${id}-hint`} className="mt-2 text-sm text-ink/55">

@@ -186,7 +186,7 @@ export const models: {
     earnText: `Then ${secondYear}% in the client’s second year.`,
     clientTalksTo: 'Agentiq BD, after your introduction',
     clientPays: 'Agentiq BD',
-    youGetPaid: `By us, within ${payoutDays} days after each client payment clears`,
+    youGetPaid: `By us, within ${payoutDays} days of each cleared payment`,
     youDo: 'Make a warm introduction',
     weDo: 'Scope, build, launch and support',
     bestFor: 'You want to help a client without running a software project.',
@@ -290,52 +290,20 @@ export const partnerFaqs: { q: string; a: string }[] = [
     a: `${payoutTimeText} If a client pays in three parts, you are paid three times.`,
   },
   {
-    q: 'How will the money reach me in the UAE, Pakistan or another country?',
-    a: payoutMethodText,
-  },
-  {
     q: 'What is deducted before my commission is calculated?',
     a: `Only third-party costs, such as hosting or API usage, that were listed in the onboarding agreement before the project began. Taxes are never deducted. For example, on a ${usd(projectExample.payment)} project with ${usd(projectExample.costs)} of agreed third-party costs, your ${firstYear}% is calculated on ${usd(projectExample.base)}, which is ${usd(projectExample.earned)}.`,
-  },
-  {
-    q: 'What happens if the client gets a refund?',
-    a: 'The commission on the refunded amount is adjusted. The commission on the rest stays the same.',
-  },
-  {
-    q: 'My client came back with a second project. Do I earn again?',
-    a: `Yes. Every project from that client counts for 24 months from their first payment. Payments we receive in the first year earn ${firstYear}%, and payments in the second year earn ${secondYear}%. You do not need to introduce them again.`,
   },
   {
     q: 'How do I know a client is counted as mine?',
     a: 'When you introduce a client, we confirm in writing that they are registered to you. If we were already talking to that company, we tell you straight away.',
   },
   {
-    q: 'How will I know what the client paid?',
-    a: 'We tell you the amount each time a client payment clears, and any third-party costs are already listed in the agreement, so you can check the commission yourself. If a number looks wrong, ask us and we will go through it with you.',
-  },
-  {
-    q: 'Do I earn commission in Deliver together or White-label?',
-    a: `The ${firstYear}% and ${secondYear}% are for referrals. In the other two programmes you earn from your own price: your fee when we deliver together, or your margin when you sell our work under your brand.`,
-  },
-  {
     q: 'Does it cost anything to become a partner?',
     a: 'No. There is no fee to apply or to become a partner, and no minimum number of clients.',
   },
   {
-    q: 'Do I need technical knowledge?',
-    a: 'Not to refer. You make the introduction, and our engineers handle the questions, the proposal and the build.',
-  },
-  {
     q: 'Will you contact our clients directly?',
     a: 'In white-label work, never: your client only deals with you. When we deliver together, we speak to the client alongside you. When you refer a client, we work with them directly after your introduction.',
-  },
-  {
-    q: 'Do you work with partners outside Bangladesh?',
-    a: 'Yes. We are based in Dhaka and work with partners in any country. Calls, documents and delivery are in English.',
-  },
-  {
-    q: 'What happens after I apply?',
-    a: 'We read every application and reply by email or WhatsApp. If it looks like a good fit, we set up a short intro call and send you the agreement to read before you introduce anyone.',
   },
 ];
 

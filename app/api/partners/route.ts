@@ -19,7 +19,7 @@ import { saveApplication } from '@/lib/server/save-application';
  * Partner applications from /partners. Each one is saved in our dashboard (lib/server/save-application.ts) and sent as
  * two emails through Resend (helpers and env in lib/server/mail.ts):
  *   1. to the team, reply-to = the applicant
- *   2. a confirmation to the applicant, reply-to = site.email. If only this one fails, the application still counts.
+ *   2. a confirmation to the applicant, from and reply-to = partners@agentiqbd.com. If only this one fails, the application still counts.
  *
  *   PARTNER_INBOX    where applications go (comma-separated for several). Default: site.email.
  *
@@ -27,6 +27,9 @@ import { saveApplication } from '@/lib/server/save-application';
  */
 
 export const dynamic = 'force-dynamic';
+
+const partnersEmail = 'partners@agentiqbd.com';
+const partnersFrom = `Agentiq BD Partners <${partnersEmail}>`;
 
 const rateLimited = createRateLimiter(5, 10 * 60 * 1000);
 
@@ -63,7 +66,8 @@ const firstName = (name: string) => name.trim().split(/\s+/)[0] || 'there';
 const nextSteps = [
   `We read your application and reply by email or WhatsApp${replyTime ? ` ${replyTime}` : ''}.`,
   'If it looks like a good fit, we set up a short intro call.',
-  'We send you the agreement to read: what you earn, when you are paid and who does what.',
+  'If we both want to go ahead, we email you a private link to your agreement. You read it and sign it online.',
+  'After you sign, you get your copy as a PDF and your partner dashboard opens.',
 ];
 
 /** How the chosen programme pays, or all three when the applicant is not sure yet. */
@@ -89,11 +93,15 @@ function confirmationHtml(a: PartnerApplication) {
       `<ol style="margin:0;padding-left:20px;color:#0a0a0b">${nextSteps.map((t) => `<li style="margin:0 0 6px">${esc(t)}</li>`).join('')}</ol>` +
       sectionLabel('How you earn') +
       rowsTable(earnings(a)) +
-      `<p style="margin:24px 0 0;color:#0a0a0b">Have a client in mind already? Just reply to this email.</p>
-<p style="margin:16px 0 0;color:#0a0a0b">The Agentiq BD team<br><a href="${esc(site.url)}/partners" style="color:#e84f3d">${esc(domain)}/partners</a> · WhatsApp +${esc(site.whatsapp)}</p>`,
+      sectionLabel('Want to talk now?') +
+      p('Reply to this email, or message us on WhatsApp, which is faster.') +
+      `<p style="margin:0"><a href="${esc(whatsappLink)}" style="display:inline-block;background:#cc3b2a;color:#ffffff;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:999px">Continue on WhatsApp</a></p>
+<p style="margin:28px 0 0;color:#0a0a0b">The Agentiq BD team<br><a href="${esc(site.url)}/partners" style="color:#e84f3d">${esc(domain)}/partners</a></p>`,
     footer: `You are receiving this because you applied on ${esc(domain)}. Read our <a href="${esc(site.url)}/privacy" style="color:#8a8a92">privacy policy</a>.`,
   });
 }
+
+const whatsappLink = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi Agentiq BD, I just applied to become a partner.')}`;
 
 const confirmationText = (a: PartnerApplication) =>
   [
@@ -101,7 +109,7 @@ const confirmationText = (a: PartnerApplication) =>
     'Your partner application is with our team.',
     `WHAT HAPPENS NEXT\n${nextSteps.map((t, i) => `${i + 1}. ${t}`).join('\n')}`,
     `HOW YOU EARN\n${earnings(a).map(([k, v]) => `${k}: ${v}`).join('\n')}`,
-    'Have a client in mind already? Just reply to this email.',
+    `WANT TO TALK NOW?\nReply to this email, or message us on WhatsApp, which is faster: ${whatsappLink}`,
     `The Agentiq BD team\n${site.url}/partners`,
   ].join('\n\n');
 
@@ -145,7 +153,7 @@ export async function POST(req: Request) {
   }
 
   const confirmation = await sendEmail(
-    { to: [a.email], replyTo: site.email, subject: 'We received your partner application · Agentiq BD', html: confirmationHtml(a), text: confirmationText(a) },
+    { to: [a.email], from: partnersFrom, replyTo: partnersEmail, subject: 'We received your partner application · Agentiq BD', html: confirmationHtml(a), text: confirmationText(a) },
     'partners:confirmation',
   );
   return NextResponse.json({ ok: true, confirmation: confirmation === 'sent' });

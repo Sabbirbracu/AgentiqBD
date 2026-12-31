@@ -21,13 +21,14 @@ import {
 import { Navbar } from '@/components/sections/navbar';
 import { Footer } from '@/components/sections/footer';
 import { ApplyAsButton, PartnerApply } from '@/components/sections/partner-apply';
+import { ProgrammeCards } from '@/components/sections/programme-cards';
 import { ProgrammeStack } from '@/components/sections/programme-stack';
 import { JsonLd } from '@/components/seo/json-ld';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { photos } from '@/lib/blog/photos';
 import { coreServices, site } from '@/lib/content';
-import { commission, commissionExample, models, partnerFaqs, partnerPath, partnerTypes, payoutMethodText, projectExample, promises, referralRules } from '@/lib/partners';
+import { commission, commissionExample, partnerFaqs, partnerPath, partnerTypes, payoutMethodText, projectExample, promises, referralRules } from '@/lib/partners';
 import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, webPageJsonLd } from '@/lib/seo';
 import { cn } from '@/lib/utils';
 
@@ -147,70 +148,19 @@ export default function PartnersPage() {
         </section>
 
         {/* ── Three ways to partner ────────────────────────────── */}
-        <section id="models" className="scroll-mt-20 bg-paper-200/60 py-20 text-ink sm:py-28">
+        <section id="models" className="bg-paper-200/60 py-16 lg:scroll-mt-[-80px] lg:py-20 text-ink">
           <div className="container-x">
-            <SectionHeading align="center" className="mx-auto" label="Three programmes" title={<>Choose how you want <span className="accent-serif text-signal">to earn.</span></>}>
-              Refer clients, work alongside us, or sell under your own name. You can use a different programme for each client.
-            </SectionHeading>
-
-            <ul className="mt-14 grid gap-5 lg:grid-cols-3">
-              {models.map((m, i) => {
-                const featured = m.id === 'referral';
-                return (
-                  <Reveal as="li" key={m.id} delay={i * 0.08}>
-                    <article
-                      className={cn(
-                        'relative flex h-full flex-col rounded-[28px] border p-7 sm:p-8',
-                        featured ? 'border-ink bg-ink text-paper shadow-[0_40px_80px_-40px_rgba(10,10,11,0.6)]' : 'border-ink/10 bg-white',
-                      )}
-                    >
-                      {featured && (
-                        <span className="absolute -top-3 right-7 rounded-full bg-signal px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-paper">Easiest start</span>
-                      )}
-                      <p className={cn('font-mono text-sm', featured ? 'text-signal-300' : 'text-signal')}>0{i + 1}</p>
-                      <h3 className="display mt-3 text-3xl font-semibold">{m.label}</h3>
-                      <p className={cn('mt-1 text-lg', featured ? 'text-paper/65' : 'text-ink/60')}>{m.tagline}</p>
-
-                      <div className={cn('mt-6 rounded-2xl p-5', featured ? 'bg-signal text-paper' : 'bg-signal/10')}>
-                        <p className={cn('text-sm', featured ? 'text-paper/85' : 'text-ink/60')}>You earn</p>
-                        <p className="display mt-1 text-2xl font-semibold">{m.earnHeadline}</p>
-                        <p className={cn('mt-1 text-[15px]', featured ? 'text-paper/90' : 'text-ink/65')}>{m.earnText}</p>
-                      </div>
-
-                      <RelationshipDiagram model={m.id} dark={featured} />
-
-                      <dl className={cn('mt-6 space-y-4 border-t pt-6', featured ? 'border-white/10' : 'border-ink/10')}>
-                        {[
-                          ['Your client talks to', m.clientTalksTo],
-                          ['The client pays', m.clientPays],
-                          ['You get paid', m.youGetPaid],
-                          ['You do', m.youDo],
-                          ['We do', m.weDo],
-                        ].map(([k, v]) => (
-                          <div key={k}>
-                            <dt className={cn('eyebrow', featured ? 'text-paper/45' : 'text-ink/45')}>{k}</dt>
-                            <dd className="mt-1 font-medium">{v}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                      <p className={cn('mt-6 text-pretty text-[15px] leading-relaxed', featured ? 'text-paper/60' : 'text-ink/60')}>
-                        <span className="font-semibold">Best when:</span> {m.bestFor.charAt(0).toLowerCase() + m.bestFor.slice(1)}
-                      </p>
-                      <ApplyAsButton
-                        detail={{ model: m.id }}
-                        className={cn(
-                          'group mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium transition-colors',
-                          featured ? 'bg-signal text-paper hover:bg-signal-600' : 'border border-ink/15 text-ink hover:border-ink hover:bg-ink hover:text-paper',
-                        )}
-                      >
-                        Choose {m.label.toLowerCase()}
-                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                      </ApplyAsButton>
-                    </article>
-                  </Reveal>
-                );
-              })}
-            </ul>
+            <div className="mx-auto max-w-5xl text-center">
+              <h2 className="display text-balance text-[2.5rem] font-semibold leading-[1.05] sm:text-[3rem]">
+                Choose how you want <span className="accent-serif text-signal">to earn</span>
+              </h2>
+              <p className="mt-3 text-balance text-[18px] leading-[1.6] text-ink/70">
+                Refer clients, work alongside us, or sell under your own name. You can use a different programme for each client.
+              </p>
+            </div>
+            <div className="mt-8">
+              <ProgrammeCards />
+            </div>
           </div>
         </section>
 
@@ -529,15 +479,16 @@ export default function PartnersPage() {
 
 
         {/* ── Apply ────────────────────────────────────────────── */}
-        <section id="apply" className="scroll-mt-16 bg-paper py-16 text-ink sm:py-24">
+        {/* On short laptop screens, links to #apply land on the form itself so all of it is in view */}
+        <section id="apply" className="bg-paper py-16 text-ink lg:scroll-mt-[-52px] lg:[@media(max-height:765px)]:scroll-mt-[-181px]">
           <div className="container-x">
-            <h2 className="display text-[2.5rem] font-semibold leading-[1.05] sm:text-[3.6rem]">
-              Apply to partner <span className="accent-serif block text-signal">in three steps</span>
+            <h2 className="display text-balance text-[2.5rem] font-semibold leading-[1.05] sm:text-[3rem]">
+              Apply to partner <span className="accent-serif text-signal">in three steps</span>
             </h2>
-            <p className="mt-5 max-w-[36em] text-pretty text-[18px] leading-[1.6] text-ink/70 sm:text-[20px]">
+            <p className="mt-3 text-pretty text-[18px] leading-[1.6] text-ink/70">
               It takes about three minutes. There is no fee and no commitment, and we read every application.
             </p>
-            <div className="mt-9 sm:mt-12">
+            <div className="mt-7">
               <PartnerApply />
             </div>
           </div>
@@ -596,65 +547,5 @@ export default function PartnersPage() {
       </main>
       <Footer />
     </>
-  );
-}
-
-/** Who talks to whom in each model: You, your client and Agentiq BD. */
-function RelationshipDiagram({ model, dark }: { model: 'referral' | 'co-delivery' | 'white-label'; dark?: boolean }) {
-  const node = (label: string, tone: 'client' | 'you' | 'us', muted?: boolean) => (
-    <span
-      className={cn(
-        'inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full px-3 text-[13px] font-semibold',
-        tone === 'client' && (dark ? 'bg-paper text-ink' : 'bg-ink text-paper'),
-        tone === 'you' && 'bg-signal text-paper',
-        tone === 'us' && (dark ? 'border border-white/25 text-paper' : 'border border-ink/20 text-ink'),
-        muted && 'opacity-50',
-      )}
-    >
-      {label}
-    </span>
-  );
-  const line = (dashed?: boolean) => (
-    <span aria-hidden className={cn('h-px min-w-[10px] flex-1', dashed ? 'border-t border-dashed' : 'border-t', dark ? 'border-white/30' : 'border-ink/25')} />
-  );
-  const caption = {
-    referral: 'You introduce. The client works with us.',
-    'co-delivery': 'Everyone in the same room.',
-    'white-label': 'We stay behind your brand.',
-  }[model];
-
-  return (
-    <figure className={cn('mt-6 rounded-2xl p-4', dark ? 'bg-white/[0.05]' : 'bg-paper')}>
-      <div className="flex items-center gap-2">
-        {model === 'referral' && (
-          <>
-            {node('You', 'you')}
-            {line(true)}
-            {node('Client', 'client')}
-            {line()}
-            {node('Agentiq BD', 'us')}
-          </>
-        )}
-        {model === 'co-delivery' && (
-          <>
-            {node('You', 'you')}
-            {line()}
-            {node('Client', 'client')}
-            {line()}
-            {node('Agentiq BD', 'us')}
-          </>
-        )}
-        {model === 'white-label' && (
-          <>
-            {node('Client', 'client')}
-            {line()}
-            {node('You', 'you')}
-            {line(true)}
-            {node('Agentiq BD', 'us', true)}
-          </>
-        )}
-      </div>
-      <figcaption className={cn('mt-3 text-xs', dark ? 'text-paper/50' : 'text-ink/50')}>{caption}</figcaption>
-    </figure>
   );
 }
