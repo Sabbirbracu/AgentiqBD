@@ -1,4 +1,5 @@
 import { CalendarDays, Lock, Mail, MessageCircle, ShieldCheck } from 'lucide-react';
+import type { ComponentProps } from 'react';
 import { AuditBookingForm } from '@/components/sections/audit-booking-form';
 import { Section } from '@/components/sections/service-landing';
 import { bookAnchor, privacyPromises } from '@/lib/audit-booking';
@@ -6,8 +7,8 @@ import { site } from '@/lib/content';
 
 const whatsapp = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi Agentiq BD, I have a question about the free AI Business Audit.')}`;
 
-/** Booking form for the free audit, with the privacy promise beside it. Lives on /packages/audit at #book. */
-export function AuditBookingSection({ tone }: { tone: 'paper' | 'tint' }) {
+/** Booking form for the free audit, with the privacy promise beside it. On /packages/audit and the 2027 offer pages, at #book. */
+export function AuditBookingSection({ tone, preset }: { tone: 'paper' | 'tint'; preset?: ComponentProps<typeof AuditBookingForm>['preset'] }) {
   // Items still waiting for the owner's confirmation (see lib/audit-booking.ts) are not shown yet.
   const promises = privacyPromises.filter((p) => !p.confirm);
   return (
@@ -67,7 +68,7 @@ export function AuditBookingSection({ tone }: { tone: 'paper' | 'tint' }) {
             </ul>
           </div>
         </div>
-        <AuditBookingForm />
+        <AuditBookingForm preset={preset} />
       </div>
     </Section>
   );

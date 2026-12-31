@@ -117,6 +117,18 @@ Search Console export of 2026-12-29: US 1,032 impressions / 0 clicks; site avera
 | 2026-12-31 | HVAC answering service script / HVAC call script | `/blog/hvac-answering-service-script` |
 | 2027-01-01 | missed call text back templates | `/blog/missed-call-text-back-templates` |
 
+### Blog cluster: New Year 2027 (live 2027-01-01 to 2027-01-05)
+
+| Date | Target searches | Page |
+|---|---|---|
+| 2027-01-01 | AI chatbot laws 2027 / chatbot disclosure law | `/blog/ai-chatbot-laws-2027` |
+| 2027-01-02 | business automation plan 2027 | `/blog/business-automation-plan-2027` |
+| 2027-01-03 | reduce patient no-shows / appointment reminder messages | `/blog/reduce-patient-no-shows-reminders` |
+| 2027-01-04 | Eid 2027 online shop checklist Bangladesh | `/blog/eid-2027-online-shop-checklist-bangladesh` |
+| 2027-01-05 | AI budget 2027 small business | `/blog/ai-budget-2027-small-business` |
+
+Offers: `/offers` and six `/offers/<slug>` pages, live until 2027-01-31 (`lib/offers.ts`), then they redirect to `/packages`.
+
 ### Blog cluster: hook titles (added 2026-12-03, live 2026-12-04 to 12-10)
 The owner changed the strategy to get clicks: curiosity titles built on true stories, with a useful payoff (test, checklist, script to copy). Rules: the first paragraph answers the title, the story is sourced, nothing is invented. A title cannot fix a position-50 ranking, so these posts depend on sharing: captions are in `docs/social-captions-2026-12.md`.
 

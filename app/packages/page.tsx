@@ -6,7 +6,12 @@ import { PackageCards } from '@/components/sections/package-landing';
 import { SolutionShell } from '@/components/sections/solution-shell';
 import { JsonLd } from '@/components/seo/json-ld';
 import { packages } from '@/lib/content';
+import { OfferCards } from '@/components/sections/offer-landing';
+import { offersEndLabel, offersLive } from '@/lib/offers';
 import { absoluteUrl, breadcrumbJsonLd } from '@/lib/seo';
+
+/** Hourly, so the 2027 offers section goes away when the offers end. */
+export const revalidate = 3600;
 
 const description =
   'Fixed-scope packages from Agentiq BD with starting prices and timelines: a free 48-hour AI business audit, AI e-commerce, SaaS MVPs, AI workflow automation and custom business software.';
@@ -82,6 +87,16 @@ export default function PackagesIndex() {
         </Link>
 
         <PackageCards items={paid} className="mt-5" />
+
+        {offersLive() && (
+          <div className="mt-20">
+            <h2 className="display text-3xl font-semibold sm:text-4xl">2027 offers by industry</h2>
+            <p className="mt-3 max-w-2xl text-pretty text-lg text-ink/65">
+              Ready-made scopes for six kinds of business, each starting with a free audit. Open until {offersEndLabel}.
+            </p>
+            <OfferCards className="mt-10" />
+          </div>
+        )}
       </section>
     </SolutionShell>
   );

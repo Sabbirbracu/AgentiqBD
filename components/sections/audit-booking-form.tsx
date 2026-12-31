@@ -53,7 +53,8 @@ const today = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 
-export function AuditBookingForm() {
+/** `preset` fills in answers the page already knows: the 2027 offer pages set the industry and the offer name. */
+export function AuditBookingForm({ preset }: { preset?: Partial<Pick<AuditBooking, 'industry' | 'offer'>> }) {
   const [b, setB] = useState<AuditBooking>(emptyBooking);
   const [step, setStep] = useState(0);
   const [dir, setDir] = useState(1);
@@ -75,12 +76,13 @@ export function AuditBookingForm() {
     } catch {}
     try {
       const raw = sessionStorage.getItem(DRAFT_KEY);
-      setB({ ...emptyBooking, ...(raw ? JSON.parse(raw) : {}), timezone, consent: false });
+      setB({ ...emptyBooking, ...(raw ? JSON.parse(raw) : {}), offer: '', ...preset, timezone, consent: false });
     } catch {
-      setB((prev) => ({ ...prev, timezone }));
+      setB((prev) => ({ ...prev, ...preset, timezone }));
     }
     loaded.current = true;
     startedAt.current = Date.now();
+    // Only on load: `preset` never changes while a page is open.
   }, []);
 
   useEffect(() => {

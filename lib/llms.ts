@@ -6,6 +6,17 @@ import { serviceLanding } from '@/lib/service-landing';
 import { packagePages } from '@/lib/package-pages';
 import { servicePages } from '@/lib/service-pages';
 import { openJobs } from '@/lib/careers';
+import { offerPackage, offers, offersEndLabel, offersLive } from '@/lib/offers';
+
+/** The 2027 industry offers, while they run. */
+const offerLines = () =>
+  offersLive()
+    ? [
+        '',
+        `## 2027 industry offers (until ${offersEndLabel})`,
+        ...offers.map((o) => `- [${o.name}](${absoluteUrl(`/offers/${o.slug}`)}): ${o.industry}. ${o.short} ${o.start.price}, ${offerPackage(o).timeline}, with a free audit first.`),
+      ]
+    : [];
 
 /**
  * Plain-text / markdown summaries for AI assistants (llms.txt and llms-full.txt), built from the same data as
@@ -50,6 +61,7 @@ export function buildLlmsTxt() {
     '',
     '## Packages',
     ...packages.map((p) => `- [${p.title}](${absoluteUrl(`/packages/${p.id}`)}): ${p.price}, ${p.timeline}. ${p.description}`),
+    ...offerLines(),
     '',
     '## Work and products',
     ...projects.map((p) => `- [${p.title}](${absoluteUrl(`/work/${p.id}`)}): ${p.summary}`),
@@ -98,6 +110,7 @@ export function buildLlmsFullTxt() {
       `- **${p.title}** (${p.price}, ${p.timeline}): ${p.description}${p.audience ? ` For: ${p.audience}` : ''} ${absoluteUrl(`/packages/${p.id}`)}`,
       ...(p.includes ?? []).map((x) => `  - ${x.title}: ${x.text}`),
     ]),
+    ...offerLines(),
     '',
     '## Services',
     '',

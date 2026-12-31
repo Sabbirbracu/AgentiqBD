@@ -4,6 +4,7 @@ import { productPageById } from '@/lib/product-pages';
 import { servicePages } from '@/lib/service-pages';
 import { getPosts } from '@/lib/blog';
 import { jobs, type JobPost } from '@/lib/careers';
+import { offers, offersLive } from '@/lib/offers';
 
 /**
  * Search and AI-assistant visibility helpers: canonical URLs, the sitemap route list and JSON-LD builders.
@@ -28,6 +29,7 @@ export const sitemapRoutes = (): { path: string; priority: number; lastModified?
   ...servicePages.map((s) => ({ path: `/services/${s.id}`, priority: 0.8 })),
   { path: '/packages', priority: 0.9 },
   ...packagePages.map((p) => ({ path: `/packages/${p.id}`, priority: 0.8 })),
+  ...(offersLive() ? ['/offers', ...offers.map((o) => `/offers/${o.slug}`)].map((path) => ({ path, priority: 0.8 })) : []),
   { path: '/products', priority: 0.8 },
   ...products.map((p) => ({ path: `/products/${p.id}`, priority: 0.8 })),
   ...projects.map((p) => ({ path: `/work/${p.id}`, priority: 0.7 })),

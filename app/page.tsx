@@ -17,6 +17,9 @@ import { FAQ } from '@/components/sections/faq';
 import { Contact } from '@/components/sections/contact';
 import { Footer } from '@/components/sections/footer';
 
+/** Hourly, so the 2027 offer link in the hero goes away when the offer ends. */
+export const revalidate = 3600;
+
 export default function Home() {
   return (
     <>

@@ -308,6 +308,8 @@ export type AuditBooking = {
   date: string;
   timeOfDay: string[];
   timezone: string;
+  /** Name of the 2027 offer page the form was opened on (lib/offers.ts); empty on the audit page. Not a question. */
+  offer: string;
   // Review
   consent: boolean;
 };
@@ -337,6 +339,7 @@ export const emptyBooking: AuditBooking = {
   date: '',
   timeOfDay: [],
   timezone: '',
+  offer: '',
   consent: false,
 };
 
@@ -440,6 +443,7 @@ export function sanitizeBooking(raw: unknown): AuditBooking {
     date: dateRe.test(date) ? date : '',
     timeOfDay: many('timeOfDay', timeOfDayOptions),
     timezone: str('timezone', 64),
+    offer: str('offer', 80),
     consent: r.consent === true,
   };
   // The country decides the location; outside Bangladesh the meeting is always online.
@@ -508,6 +512,7 @@ export function bookingGroups(b: AuditBooking): { title: string; step: number; r
         ['AI use so far', b.aiUse],
         ['A good result would be', b.goal],
         ['Timeline', b.timeline],
+        ['Interested in', b.offer],
       ],
     },
     {

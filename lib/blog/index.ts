@@ -1,5 +1,10 @@
 import { founder } from '@/lib/content';
 import type { Block, BlogCategory, Post } from './types';
+import { post as chatbotLaws2027 } from './posts/ai-chatbot-laws-2027';
+import { post as automationPlan2027 } from './posts/business-automation-plan-2027';
+import { post as noShows } from './posts/reduce-patient-no-shows-reminders';
+import { post as eid2027 } from './posts/eid-2027-online-shop-checklist-bangladesh';
+import { post as aiBudget2027 } from './posts/ai-budget-2027-small-business';
 import { post as receptionistCost } from './posts/ai-receptionist-cost';
 import { post as recordingLaws } from './posts/ai-receptionist-call-recording-laws';
 import { post as hvacScript } from './posts/hvac-answering-service-script';
@@ -70,6 +75,12 @@ export type { Block, BlogArtId, BlogCategory, BlogCover, BlogPhoto, Post, Visual
 const allPosts: Post[] = [
   // One post per day from 2026-10-29. US click-focused batch: 2026-11-16 → 2026-11-25 (see `date` in each file).
   // Client-problem batch with photo covers and data visuals: 2026-12-03, then 2026-12-11 → 2026-12-17.
+  // New Year batch, linked to the 2027 offers (lib/offers.ts): 2027-01-01 → 2027-01-05.
+  aiBudget2027,
+  eid2027,
+  noShows,
+  automationPlan2027,
+  chatbotLaws2027,
   // US buyer batch (receptionist cluster): 2026-12-29 → 2027-01-01.
   missedCallTexts,
   hvacScript,
